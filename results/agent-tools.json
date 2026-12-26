@@ -1,0 +1,70 @@
+{
+	"kind": "agent-tools",
+	"title": "Tools an agent uses a browser with",
+	"trial": true,
+	"measured": "2026-12-26",
+	"model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+	"jobs": [
+		"sign in and read",
+		"choose from a list",
+		"use a dialog"
+	],
+	"rounds": 3,
+	"candidates": [
+		{
+			"name": "playwright-mcp",
+			"version": "0.0.88",
+			"done": 9,
+			"of": 9,
+			"seconds": 6,
+			"calls": 6,
+			"tokens": 34970,
+			"fresh": 1201,
+			"cents": 0.092
+		},
+		{
+			"name": "playwright-cli",
+			"version": "0.1.27",
+			"done": 9,
+			"of": 9,
+			"seconds": 10.7,
+			"calls": 7.3,
+			"tokens": 19833,
+			"fresh": 1425,
+			"cents": 0.092
+		},
+		{
+			"name": "agent-browser",
+			"version": "0.45.1",
+			"done": 9,
+			"of": 9,
+			"seconds": 8.1,
+			"calls": 10.3,
+			"tokens": 60268,
+			"fresh": 1077,
+			"cents": 0.149
+		},
+		{
+			"name": "stagehand",
+			"version": "4.5.0",
+			"done": 9,
+			"of": 9,
+			"seconds": 15.5,
+			"calls": 13.8,
+			"tokens": 10015,
+			"fresh": 2030,
+			"cents": 0.202
+		},
+		{
+			"name": "browser-use",
+			"version": "1.0.12",
+			"done": 8,
+			"of": 9,
+			"seconds": 10.4,
+			"calls": 8.6,
+			"tokens": 34358,
+			"fresh": 4711,
+			"cents": 0.344
+		}
+	]
+}
