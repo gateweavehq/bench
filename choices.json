@@ -192,14 +192,18 @@
     },
     { "need": "Tests",
       "kind": "architecture",
+      "race": "test-runners",
+      "use_in_race": "vitest",
       "use": "Vitest 5, with @cloudflare/vitest-plugin for code that runs on Workers",
       "instead_of": [
         "jest",
+        "bun test",
+        "node --test",
         "@cloudflare/vitest-pool-workers"
       ],
-      "status": "open",
-      "rule": "A repair comes with a test that fails without it.",
-      "why": "Tests run in the runtime the code runs in."
+      "status": "measured",
+      "rule": "A repair comes with a test that fails without it. Plain code and pages run in Vitest; a page comes from happy-dom, but the size of a box and a modal dialog are tested in a real browser, because happy-dom and jsdom both answer them wrong. Code that runs on Workers runs in @cloudflare/vitest-plugin: bun test cannot run there.",
+      "why": "Only Vitest did all five things a test runner must in our race. bun test runs the same suite twelve times as fast, but passes a file without tests and lets one file's globals and fake clock into the next; Jest and node --test never end when a test leaves a timer running. happy-dom answers like the browser in 8 of 10 checks, jsdom in 7, and is quicker."
     },
     { "need": "Database access",
       "kind": "architecture",
