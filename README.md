@@ -153,6 +153,20 @@ The same small site and the same 10 jobs for all, driven by puppeteer-core 26.3.
 | puppeteer-core 26.3.0 | 157.9 ms |
 
 Measured 2026-12-26, 5 rounds, AMD EPYC 9V45 96-Core Processor, linux, Node 24.24.0. Whether a browser gets past a bot check is not measured here.
+
+### Tools an agent uses a browser with, a first trial
+
+The same model (`@cf/deepseek-ai/deepseek-v4.1-flash-1214`), the same Chrome, the same tasks: sign in and read, choose from a list, use a dialog. A judge in the page decides whether the job is done, not the agent. Tokens and prices are counted between the tool and the model. New tokens are those the model had not kept from the call before.
+
+| Tool | Jobs done | Time for a job | Model calls | Tokens | New tokens | Cost of a job |
+|---|---|---|---|---|---|---|
+| **playwright-mcp** 0.0.88 | 9 of 9 | 6 s | 6 | 34,970 | 1,201 | 0.092 cents |
+| **playwright-cli** 0.1.27 | 9 of 9 | 10.7 s | 7.3 | 19,833 | 1,425 | 0.092 cents |
+| **agent-browser** 0.45.1 | 9 of 9 | 8.1 s | 10.3 | 60,268 | 1,077 | 0.149 cents |
+| **stagehand** 4.5.0 | 9 of 9 | 15.5 s | 13.8 | 10,015 | 2,030 | 0.202 cents |
+| **browser-use** 1.0.12 | 8 of 9 | 10.4 s | 8.6 | 34,358 | 4,711 | 0.344 cents |
+
+Measured 2026-12-26, 3 rounds of each job. The jobs are easy and few, so this shows price and speed, not which tool is the most able. Stagehand 4 has no agent of its own: our loop calls its act and extract, and both kinds of model calls count.
 <!-- races:end -->
 
 ## CI
