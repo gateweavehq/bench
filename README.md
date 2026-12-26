@@ -174,6 +174,22 @@ Measured 2026-12-26, 3 rounds of each job. The jobs are easy and few, so this sh
 The same work in every way, one thing changed at a time. We read the clock of the provider, not our own. A provider is measured only if its terms allow the results to be published. A sponsor can be named here, but cannot buy a place, a word or another run.
 
 <!-- ci:start -->
+### The same jobs on each Node
+
+| Job | v24.24.0 | v26.15.1 | v27.0.0-alpha.0.5.0 |
+|---|---|---|---|
+| start, empty program | 18.78 ms | 20.28 ms | **18.2 ms** |
+| start, TypeScript file | 49.29 ms | 44.46 ms | **41.71 ms** |
+| 300 tests with node --test | 107.21 ms | 106.32 ms | **98.38 ms** |
+| JSON there and back, 5,000 rows | 2.41 ms | 1.77 ms | **1.65 ms** |
+| check 5,000 rows with Valibot | 1.93 ms | 1.86 ms | **1.76 ms** |
+| React page with 2,000 rows | 17.17 ms | 14.33 ms | **11.08 ms** |
+| search and replace in a long text | 3.6 ms | 3.67 ms | **3.23 ms** |
+| SHA-256 of a long text | **0.45 ms** | 0.46 ms | **0.45 ms** |
+| memory at the end | 246 MB | 218 MB | **191 MB** |
+
+Measured 2026-12-26 on 5 machines of GitHub, 15 turns for each Node in changing order. The middle value counts. We build and run with Node 26: it is the newest version with long support. 27 is a test version and waits until it is stable.
+
 ### Ways to run CI
 
 | Question | Way | The step itself | First job starts to last job ends | Waits for a machine | Minutes paid for | Rounds that failed |

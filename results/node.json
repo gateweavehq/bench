@@ -1,0 +1,96 @@
+{
+	"kind": "node",
+	"measured": "2026-12-26",
+	"machines": 5,
+	"we_use": "Node 26",
+	"why": "it is the newest version with long support. 27 is a test version and waits until it is stable.",
+	"nodes": [
+		"v24.24.0",
+		"v26.15.1",
+		"v27.0.0-alpha.0.5.0"
+	],
+	"turns": 15,
+	"jobs": [
+		{
+			"job": "start, empty program",
+			"unit": "ms",
+			"by": {
+				"v24.24.0": 18.78,
+				"v26.15.1": 20.28,
+				"v27.0.0-alpha.0.5.0": 18.2
+			}
+		},
+		{
+			"job": "start, TypeScript file",
+			"unit": "ms",
+			"by": {
+				"v24.24.0": 49.29,
+				"v26.15.1": 44.46,
+				"v27.0.0-alpha.0.5.0": 41.71
+			}
+		},
+		{
+			"job": "300 tests with node --test",
+			"unit": "ms",
+			"by": {
+				"v24.24.0": 107.21,
+				"v26.15.1": 106.32,
+				"v27.0.0-alpha.0.5.0": 98.38
+			}
+		},
+		{
+			"job": "JSON there and back, 5,000 rows",
+			"unit": "ms",
+			"by": {
+				"v24.24.0": 2.41,
+				"v26.15.1": 1.77,
+				"v27.0.0-alpha.0.5.0": 1.65
+			}
+		},
+		{
+			"job": "check 5,000 rows with Valibot",
+			"unit": "ms",
+			"by": {
+				"v24.24.0": 1.93,
+				"v26.15.1": 1.86,
+				"v27.0.0-alpha.0.5.0": 1.76
+			}
+		},
+		{
+			"job": "React page with 2,000 rows",
+			"unit": "ms",
+			"by": {
+				"v24.24.0": 17.17,
+				"v26.15.1": 14.33,
+				"v27.0.0-alpha.0.5.0": 11.08
+			}
+		},
+		{
+			"job": "search and replace in a long text",
+			"unit": "ms",
+			"by": {
+				"v24.24.0": 3.6,
+				"v26.15.1": 3.67,
+				"v27.0.0-alpha.0.5.0": 3.23
+			}
+		},
+		{
+			"job": "SHA-256 of a long text",
+			"unit": "ms",
+			"by": {
+				"v24.24.0": 0.45,
+				"v26.15.1": 0.46,
+				"v27.0.0-alpha.0.5.0": 0.45
+			}
+		},
+		{
+			"job": "memory at the end",
+			"unit": "MB",
+			"by": {
+				"v24.24.0": 246,
+				"v26.15.1": 218,
+				"v27.0.0-alpha.0.5.0": 191
+			}
+		}
+	]
+}
