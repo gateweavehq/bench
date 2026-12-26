@@ -3,7 +3,7 @@
   "title": "Turn Markdown into HTML",
   "kind": "function",
   "measured": "2026-12-26",
-  "machine": "AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0",
+  "machine": "AMD EPYC 9V45 96-Core Processor, linux, Node 24.24.0",
   "rounds": 9,
   "chosen": "marked",
   "proposal": {
@@ -19,23 +19,23 @@
       "right": true,
       "problem": null,
       "size": 19218,
-      "start": 12767,
-      "time": 43.8,
-      "noise": 0.01,
-      "score": 0.76
+      "start": 9370.7,
+      "time": 16.9,
+      "noise": 0.02,
+      "score": 0.82
     },
     {
       "name": "markdown-it",
       "versions": {
-        "markdown-it": "15.2.0"
+        "markdown-it": "15.2.1"
       },
       "right": true,
       "problem": null,
-      "size": 37404,
-      "start": 6562,
-      "time": 30.5,
-      "noise": 0.03,
-      "score": 0.69
+      "size": 37670,
+      "start": 4918.9,
+      "time": 14.9,
+      "noise": 0.01,
+      "score": 0.7
     },
     {
       "name": "micromark",
@@ -45,10 +45,10 @@
       "right": true,
       "problem": null,
       "size": 23962,
-      "start": 4548.4,
-      "time": 374.1,
-      "noise": 0.02,
-      "score": 0.68
+      "start": 3647.5,
+      "time": 189.1,
+      "noise": 0.01,
+      "score": 0.67
     },
     {
       "name": "react-markdown",
@@ -58,10 +58,10 @@
       "right": true,
       "problem": null,
       "size": 42893,
-      "start": 45205.8,
-      "time": 761.5,
-      "noise": 0.01,
-      "score": 0.27
+      "start": 33949,
+      "time": 534.5,
+      "noise": 0.02,
+      "score": 0.26
     }
   ]
 }

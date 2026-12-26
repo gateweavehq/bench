@@ -3,7 +3,7 @@
   "title": "Check data from a form or an API",
   "kind": "function",
   "measured": "2026-12-26",
-  "machine": "AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0",
+  "machine": "AMD EPYC 9V45 96-Core Processor, linux, Node 24.24.0",
   "rounds": 9,
   "chosen": "valibot",
   "proposal": {
@@ -19,10 +19,10 @@
       "right": true,
       "problem": null,
       "size": 1822,
-      "start": 1097.8,
-      "time": 1.2,
+      "start": 757.6,
+      "time": 0.7,
       "noise": 0.01,
-      "score": 0.85
+      "score": 0.86
     },
     {
       "name": "zod-mini",
@@ -32,9 +32,9 @@
       "right": true,
       "problem": null,
       "size": 6328,
-      "start": 4694.1,
-      "time": 4.2,
-      "noise": 0.02,
+      "start": 3028.7,
+      "time": 2.9,
+      "noise": 0.03,
       "score": 0.28
     },
     {
@@ -45,9 +45,9 @@
       "right": true,
       "problem": null,
       "size": 112035,
-      "start": 26930,
-      "time": 0.5,
-      "noise": 0,
+      "start": 20026.7,
+      "time": 0.3,
+      "noise": 0.01,
       "score": 0.27
     },
     {
@@ -58,8 +58,8 @@
       "right": true,
       "problem": null,
       "size": 31112,
-      "start": 12667.5,
-      "time": 10.3,
+      "start": 9418.6,
+      "time": 6.4,
       "noise": 0.01,
       "score": 0.08
     },
@@ -71,10 +71,10 @@
       "right": true,
       "problem": null,
       "size": 76739,
-      "start": 27505.8,
-      "time": 3.9,
-      "noise": 0.02,
-      "score": 0.06
+      "start": 20580.7,
+      "time": 2.9,
+      "noise": 0.03,
+      "score": 0.05
     }
   ]
 }

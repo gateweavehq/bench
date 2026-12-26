@@ -1,0 +1,94 @@
+{
+  "race": "agent-browsers",
+  "kind": "agent-browser",
+  "title": "A browser for an agent to drive",
+  "measured": "2026-12-26",
+  "machine": "AMD EPYC 9V45 96-Core Processor, linux, Node 24.24.0",
+  "rounds": 5,
+  "pages": 100,
+  "tabs": 8,
+  "driver": "puppeteer-core 26.3.0",
+  "checks": [
+    "read text that a script loads",
+    "sign in with a form",
+    "press a button",
+    "choose from a list",
+    "press a button in a web component",
+    "read a page inside a page",
+    "remember between two pages",
+    "know what a style sheet hides",
+    "take a picture",
+    "use a dialog made with React"
+  ],
+  "candidates": [
+    {
+      "name": "obscura",
+      "version": "v0.2.9",
+      "can": 10,
+      "of": 10,
+      "start": 40.5,
+      "pages": 100.3,
+      "memory": 73.1,
+      "problem": null,
+      "missing": []
+    },
+    {
+      "name": "chrome",
+      "version": "Google Chrome 159.0.8154.58",
+      "can": 10,
+      "of": 10,
+      "start": 614,
+      "pages": 23.4,
+      "memory": 970.5,
+      "problem": null,
+      "missing": []
+    },
+    {
+      "name": "clearcote",
+      "version": "v0.1.0-pre.25",
+      "can": 10,
+      "of": 10,
+      "start": 596.5,
+      "pages": 19,
+      "memory": 1266,
+      "problem": null,
+      "missing": []
+    },
+    {
+      "name": "lightpanda",
+      "version": "1.0.10",
+      "can": 7,
+      "of": 10,
+      "start": 32.8,
+      "pages": 244.4,
+      "memory": 56.4,
+      "problem": null,
+      "missing": [
+        {
+          "what": "read a page inside a page",
+          "why": "Timed out after waiting 4000ms"
+        },
+        {
+          "what": "know what a style sheet hides",
+          "why": "reads hidden text as visible"
+        },
+        {
+          "what": "take a picture",
+          "why": "the picture is not of the page"
+        }
+      ]
+    }
+  ],
+  "drivers": [
+    {
+      "name": "playwright-core",
+      "version": "1.66.1",
+      "time": 189.7
+    },
+    {
+      "name": "puppeteer-core",
+      "version": "26.3.0",
+      "time": 157.9
+    }
+  ]
+}

@@ -54,68 +54,105 @@ Size counts for half of the score, start and run time for a quarter each. The be
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **no-library** | 1 | 0.3 kB |  | 14.9 ms | yes |
-| visx 4.0.0, 4.0.0 | 0.39 | 13.1 kB |  | 13.1 ms | yes |
-| chart.js 4.6.3 | 0.35 | 45.0 kB |  | 14.2 ms | yes |
-| uplot 1.6.32 | 0.22 | 20.5 kB |  | 24.4 ms | yes |
-| recharts 3.11.3 | 0.06 | 90.3 kB |  | 93.2 ms | yes |
+| **no-library** | 1 | 0.3 kB |  | 10.5 ms | yes |
+| visx 4.0.0, 4.0.0 | 0.39 | 13.1 kB |  | 11.8 ms | yes |
+| uplot 1.6.32 | 0.21 | 20.5 kB |  | 20.2 ms | yes |
+| chart.js 4.6.3 | 0.11 | 45.0 kB |  | 36.9 ms | yes |
+| recharts 3.11.3 | 0.06 | 90.3 kB |  | 68.3 ms | yes |
 
-Measured 2026-12-26, 9 rounds, AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0. no-library leads.
+The same in other browsers. Phone is Chrome with a processor four times slower, webkit is the engine of Safari.
+
+| Candidate | chrome | phone | firefox | webkit |
+|---|---|---|---|---|
+| no-library | 10.5 ms | 35.5 ms | 10.0 ms | 33.0 ms |
+| visx | 11.8 ms | 39.6 ms | 6.0 ms | 28.0 ms |
+| uplot | 20.2 ms | 67.0 ms | 10.0 ms | 31.0 ms |
+| chart.js | 36.9 ms | 34.7 ms | 16.0 ms | 46.0 ms |
+| recharts | 68.3 ms | 236.0 ms | 55.0 ms | 93.0 ms |
+
+Measured 2026-12-26, 9 rounds, AMD EPYC 9V45 96-Core Processor, linux, Node 24.24.0. no-library leads.
 
 ### Join Tailwind class names, the last one wins
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **clsx+tailwind-merge** 2.1.1, 3.7.3 | 0.75 | 7.8 kB | 2.0 ms | 0.2 µs | yes |
-| cnfast 0.2.0 | 0.75 | 11.8 kB | 3.4 ms | 0 µs | yes |
-| tailwind-variants 4.1.0 | 0.35 | 15.4 kB | 6.6 ms | 0.1 µs | yes |
+| **clsx+tailwind-merge** 2.1.1, 3.7.3 | 0.75 | 7.8 kB | 1.4 ms | 0.1 µs | yes |
+| cnfast 0.2.0 | 0.73 | 11.8 kB | 2.6 ms | 0 µs | yes |
+| tailwind-variants 4.1.0 | 0.6 | 15.4 kB | 4.6 ms | 0 µs | yes |
 
-Measured 2026-12-26, 9 rounds, AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0. clsx+tailwind-merge leads.
+Measured 2026-12-26, 9 rounds, AMD EPYC 9V45 96-Core Processor, linux, Node 24.24.0. clsx+tailwind-merge leads.
 
 ### Work with a calendar date
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **no-library** | 0.77 | 0.2 kB | 14.8 ms | 1.9 µs | yes |
-| dayjs 1.11.23 | 0.45 | 3.1 kB | 1.5 ms | 8 µs | yes |
-| date-fns 4.4.0 | 0.33 | 6.0 kB | 1.9 ms | 9.9 µs | yes |
-| luxon 3.7.2 | 0.13 | 19.3 kB | 3.9 ms | 38.3 µs | yes |
+| **no-library** | 0.77 | 0.2 kB | 10.5 ms | 1.3 µs | yes |
+| dayjs 1.11.23 | 0.46 | 3.1 kB | 929.6 µs | 4.8 µs | yes |
+| date-fns 4.4.0 | 0.33 | 6.0 kB | 1.2 ms | 6.2 µs | yes |
+| luxon 3.7.2 | 0.13 | 19.3 kB | 2.8 ms | 15.4 µs | yes |
 
-Measured 2026-12-26, 9 rounds, AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0. no-library leads.
+Measured 2026-12-26, 9 rounds, AMD EPYC 9V45 96-Core Processor, linux, Node 24.24.0. no-library leads.
 
 ### Open a dialog
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **native** | 1 | 0.2 kB |  | 3.0 ms | yes |
-| radix-ui 1.9.1 | 0.12 | 15.8 kB |  | 14.9 ms | yes |
-| base-ui 1.10.0 | 0.1 | 22.1 kB |  | 15.5 ms | yes |
-| react-aria 1.23.0 | 0.1 | 25.2 kB |  | 13.7 ms | yes |
+| **native** | 1 | 0.2 kB |  | 2.4 ms | yes |
+| radix-ui 1.9.1 | 0.12 | 15.8 kB |  | 11.7 ms | yes |
+| base-ui 1.10.0 | 0.1 | 22.1 kB |  | 13.0 ms | yes |
+| react-aria 1.23.0 | 0.1 | 25.2 kB |  | 10.9 ms | yes |
 
-Measured 2026-12-26, 9 rounds, AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0. native leads.
+The same in other browsers. Phone is Chrome with a processor four times slower, webkit is the engine of Safari.
+
+| Candidate | chrome | phone | firefox | webkit |
+|---|---|---|---|---|
+| native | 2.4 ms | 9.4 ms | 4.0 ms | 4.0 ms |
+| radix-ui | 11.7 ms | 42.6 ms | 12.0 ms | 19.0 ms |
+| base-ui | 13.0 ms | 45.1 ms | 12.0 ms | 18.0 ms |
+| react-aria | 10.9 ms | 42.4 ms | 12.0 ms | 18.0 ms |
+
+Measured 2026-12-26, 9 rounds, AMD EPYC 9V45 96-Core Processor, linux, Node 24.24.0. native leads.
 
 ### Turn Markdown into HTML
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **marked** 18.4.4 | 0.76 | 18.8 kB | 12.8 ms | 43.8 µs | yes |
-| markdown-it 15.2.0 | 0.69 | 36.5 kB | 6.6 ms | 30.5 µs | yes |
-| micromark 4.0.3 | 0.68 | 23.4 kB | 4.5 ms | 374.1 µs | yes |
-| react-markdown 10.1.0 | 0.27 | 41.9 kB | 45.2 ms | 761.5 µs | yes |
+| **marked** 18.4.4 | 0.82 | 18.8 kB | 9.4 ms | 16.9 µs | yes |
+| markdown-it 15.2.1 | 0.7 | 36.8 kB | 4.9 ms | 14.9 µs | yes |
+| micromark 4.0.3 | 0.67 | 23.4 kB | 3.6 ms | 189.1 µs | yes |
+| react-markdown 10.1.0 | 0.26 | 41.9 kB | 33.9 ms | 534.5 µs | yes |
 
-Measured 2026-12-26, 9 rounds, AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0. marked leads.
+Measured 2026-12-26, 9 rounds, AMD EPYC 9V45 96-Core Processor, linux, Node 24.24.0. marked leads.
 
 ### Check data from a form or an API
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **valibot** 1.6.0 | 0.85 | 1.8 kB | 1.1 ms | 1.2 µs | yes |
-| zod-mini 4.6.7 | 0.28 | 6.2 kB | 4.7 ms | 4.2 µs | yes |
-| arktype 3.0.11 | 0.27 | 109.4 kB | 26.9 ms | 0.5 µs | yes |
-| typebox 1.4.12 | 0.08 | 30.4 kB | 12.7 ms | 10.3 µs | yes |
-| zod 4.6.7 | 0.06 | 74.9 kB | 27.5 ms | 3.9 µs | yes |
+| **valibot** 1.6.0 | 0.86 | 1.8 kB | 757.6 µs | 0.7 µs | yes |
+| zod-mini 4.6.7 | 0.28 | 6.2 kB | 3.0 ms | 2.9 µs | yes |
+| arktype 3.0.11 | 0.27 | 109.4 kB | 20.0 ms | 0.3 µs | yes |
+| typebox 1.4.12 | 0.08 | 30.4 kB | 9.4 ms | 6.4 µs | yes |
+| zod 4.6.7 | 0.05 | 74.9 kB | 20.6 ms | 2.9 µs | yes |
 
-Measured 2026-12-26, 9 rounds, AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0. valibot leads.
+Measured 2026-12-26, 9 rounds, AMD EPYC 9V45 96-Core Processor, linux, Node 24.24.0. valibot leads.
+
+### A browser for an agent to drive
+
+The same small site and the same 10 jobs for all, driven by puppeteer-core 26.3.0. Speed is 100 pages in 8 tabs at once, memory is what all processes of the browser hold together right after it, with the tabs still open.
+
+| Browser | Jobs it can do | Start to first text | Pages a second | Memory | Cannot |
+|---|---|---|---|---|---|
+| **obscura** v0.2.9 | 10 of 10 | 40.5 ms | 100.3 | 73.1 MB |  |
+| **chrome** Google Chrome 159.0.8154.58 | 10 of 10 | 614 ms | 23.4 | 970.5 MB |  |
+| **clearcote** v0.1.0-pre.25 | 10 of 10 | 596.5 ms | 19 | 1266 MB |  |
+| **lightpanda** 1.0.10 | 7 of 10 | 32.8 ms | 244.4 | 56.4 MB | read a page inside a page; know what a style sheet hides; take a picture |
+
+| Driver, same Chrome | One round: sign in, read, choose |
+|---|---|
+| playwright-core 1.66.1 | 189.7 ms |
+| puppeteer-core 26.3.0 | 157.9 ms |
+
+Measured 2026-12-26, 5 rounds, AMD EPYC 9V45 96-Core Processor, linux, Node 24.24.0. Whether a browser gets past a bot check is not measured here.
 <!-- races:end -->
 
 ## CI
@@ -123,6 +160,20 @@ Measured 2026-12-26, 9 rounds, AMD EPYC 7763 64-Core Processor, linux, Node 24.2
 The same work in every way, one thing changed at a time. We read the clock of the provider, not our own. A provider is measured only if its terms allow the results to be published. A sponsor can be named here, but cannot buy a place, a word or another run.
 
 <!-- ci:start -->
+### Ways to run CI
+
+| Question | Way | The step itself | First job starts to last job ends | Waits for a machine | Minutes paid for | Rounds that failed |
+|---|---|---|---|---|---|---|
+| install packages | bun | 1 s | 11 s | 3 s | 1 | 0 of 5 |
+| install packages | bun with a cache | 2 s | 11 s | 2 s | 1 | 0 of 5 |
+| install packages | npm | 6 s | 24 s | 31 s | 1 | 0 of 5 |
+| install packages | npm with a cache | 7 s | 29 s | 48 s | 1 | 0 of 5 |
+| run every race | ARM |  | 60 s | 16 s | 1 | 0 of 3 |
+| run every race | x64 in 3 jobs |  | 68 s | 17 s | 4 | 0 of 3 |
+| run every race | x64 |  | 78 s | 3 s | 2 | 0 of 3 |
+
+Measured 2026-12-26 on GitHub Actions, the middle of all rounds, by [the provider's own clock](https://github.com/gateweavehq/bench/actions/runs/51895215695).
+
 ### Where CI can run
 
 | Provider | A minute, 2 CPUs | A minute, 4 CPUs | Free | Measured here | Note |
