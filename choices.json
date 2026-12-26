@@ -178,7 +178,7 @@
       ],
       "status": "open",
       "rule": "Hooks, accessibility and promises nobody waits for are errors, not warnings.",
-      "why": "On one of our apps it took a third of the time of Biome with as many rules, and found all of 14 planted faults to its 13. A race here is on its way."
+      "why": "It found all of 14 planted faults, Biome 13: only Oxlint sees a promise nobody waits for. That needs types and costs time: 7.5 s on one of our apps, against 1.1 s for Biome. A race here is on its way."
     },
     { "need": "Format code",
       "kind": "architecture",
