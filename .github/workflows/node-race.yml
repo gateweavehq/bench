@@ -1,4 +1,4 @@
-# The same jobs on every Node that is out: 24, 25 (no longer looked after), 26 and the test version of 27.
+# The same jobs on every Node that is out: 24, 26 and the test version of 27.
 name: Node race
 on:
   workflow_dispatch:
@@ -30,7 +30,7 @@ jobs:
       - name: Get the newest of each Node and check its sum
         run: |
           curl -fsS https://nodejs.org/dist/index.json -o index.json
-          for major in 24 25 26 27; do
+          for major in 24 26 27; do
             v=$(jq -r --arg m "v$major." '[.[] | select(.version | startswith($m))][0].version' index.json)
             f="node-$v-linux-x64.tar.xz"
             curl -fsSO "https://nodejs.org/dist/$v/$f"
@@ -39,7 +39,7 @@ jobs:
           done
       - name: Three turns each, in changing order, on the same machine
         run: |
-          for order in "24 25 26 27" "27 26 25 24" "26 24 27 25"; do
+          for order in "24 26 27" "27 24 26" "26 27 24"; do
             for major in $order; do PATH="$PWD/.nodes/$major/bin:$PATH" node lib/node-race.mjs | tee -a node-race.jsonl; done
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
