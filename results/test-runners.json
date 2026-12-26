@@ -18,7 +18,7 @@
     },
     {
       "id": "leaked-timer",
-      "need": "ends by itself when a test leaves a timer running",
+      "need": "exits within 30 s in our one-file probe when a test leaves a timer running",
       "hard": false
     },
     {
@@ -27,8 +27,8 @@
       "hard": false
     },
     {
-      "id": "mock-leak",
-      "need": "keeps one file's mock out of the next file",
+      "id": "global-leak",
+      "need": "keeps a global one file sets out of the next file",
       "hard": false
     }
   ],
@@ -51,18 +51,24 @@
         "unawaited-promise": true,
         "leaked-timer": true,
         "empty-file": false,
-        "mock-leak": false
+        "global-leak": false
+      },
+      "why": {
+        "empty-file": "passed",
+        "global-leak": "the second file saw the first file's global"
       },
       "tests": 300,
       "files": 30,
-      "cold": 10.1,
-      "whole": 189.7,
-      "one": 10.8,
+      "rounds": 9,
+      "dropped": 0,
+      "cold": 11.4,
+      "whole": 207,
+      "one": 13.5,
       "memory": 71,
-      "noise": 0.03,
+      "noise": 0.06,
       "missed": [
         "fails on a test file without tests",
-        "keeps one file's mock out of the next file"
+        "keeps a global one file sets out of the next file"
       ],
       "costs": 0.3,
       "right": true,
@@ -80,15 +86,18 @@
         "unawaited-promise": true,
         "leaked-timer": true,
         "empty-file": true,
-        "mock-leak": true
+        "global-leak": true
       },
+      "why": {},
       "tests": 300,
       "files": 30,
-      "cold": 434.9,
-      "whole": 2333.5,
-      "one": 458.4,
-      "memory": 440,
-      "noise": 0.03,
+      "rounds": 9,
+      "dropped": 0,
+      "cold": 488,
+      "whole": 2683,
+      "one": 500,
+      "memory": 435,
+      "noise": 0.04,
       "missed": [],
       "costs": 0,
       "right": true,
@@ -106,17 +115,22 @@
         "unawaited-promise": true,
         "leaked-timer": false,
         "empty-file": true,
-        "mock-leak": true
+        "global-leak": true
+      },
+      "why": {
+        "leaked-timer": "did not exit within 30 s"
       },
       "tests": 300,
       "files": 30,
-      "cold": 408.7,
-      "whole": 1348.6,
-      "one": 420.4,
-      "memory": 586,
-      "noise": 0.04,
+      "rounds": 9,
+      "dropped": 0,
+      "cold": 444.8,
+      "whole": 1550.9,
+      "one": 465.8,
+      "memory": 588,
+      "noise": 0.01,
       "missed": [
-        "ends by itself when a test leaves a timer running"
+        "exits within 30 s in our one-file probe when a test leaves a timer running"
       ],
       "costs": 0.15,
       "right": true,
@@ -134,17 +148,23 @@
         "unawaited-promise": true,
         "leaked-timer": false,
         "empty-file": false,
-        "mock-leak": true
+        "global-leak": true
+      },
+      "why": {
+        "leaked-timer": "did not exit within 30 s",
+        "empty-file": "passed"
       },
       "tests": 300,
       "files": 30,
-      "cold": 109,
-      "whole": 1280.3,
-      "one": 116,
-      "memory": 335,
-      "noise": 0.04,
+      "rounds": 9,
+      "dropped": 0,
+      "cold": 119.7,
+      "whole": 1482,
+      "one": 140.2,
+      "memory": 342,
+      "noise": 0.03,
       "missed": [
-        "ends by itself when a test leaves a timer running",
+        "exits within 30 s in our one-file probe when a test leaves a timer running",
         "fails on a test file without tests"
       ],
       "costs": 0.3,

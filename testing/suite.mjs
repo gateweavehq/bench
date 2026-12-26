@@ -70,15 +70,68 @@ export function suite() {
 	return files;
 }
 
-/** What a runner must do. Each runs alone; `fails` says whether the run must end with an error.
- * `hard`: a runner that misses it tells you something false, and is not scored. Any other miss costs points (MISS in testing-score.mjs). */
+// A probe file writes a mark when its test has run, so a crash or a file that does not load is not read as a result.
+const MARK = 'import { writeFileSync } from "node:fs";\nconst mark = (name, value) => writeFileSync(`mark-${name}`, String(value));\n';
+
+/**
+ * What a runner must do, each in a folder of its own, run once. `judge` gets the run, its control (the same file
+ * with the bug taken out, where there is one) and the marks, and says whether the runner did it; `valid: false`
+ * when the probe itself did not run as meant.
+ * `hard`: a runner that misses it tells you something false, and is not scored. Any other miss costs points (MISS in testing-score.mjs).
+ */
 export const MUST = [
-	{ id: "broken-assertion", need: "fails on a broken assertion", hard: true, fails: true, files: { "a.test.mjs": 'describe("x", () => { it("one is two", () => eq(1, 2)); });\n' } },
-	{ id: "unawaited-promise", need: "fails on a promise nobody awaits that goes wrong", hard: true, fails: true, files: { "a.test.mjs": 'describe("x", () => { it("forgets to wait", () => { (async () => { await null; eq(1, 2); })(); }); });\n' } },
-	{ id: "leaked-timer", need: "ends by itself when a test leaves a timer running", ends: true, files: { "a.test.mjs": 'describe("x", () => { it("leaves a timer", () => { setInterval(() => {}, 1000); eq(1, 1); }); });\n' } },
-	{ id: "empty-file", need: "fails on a test file without tests", fails: true, files: { "a.test.mjs": "// nothing here\n" } },
-	{ id: "mock-leak", need: "keeps one file's mock out of the next file", fails: false, files: {
-		"a.test.mjs": 'describe("a", () => { it("leaves a global and a fake clock behind", () => { globalThis.leftBehind = fn(() => "a"); clock.install(); eq(typeof globalThis.leftBehind, "function"); }); });\n',
-		"b.test.mjs": 'describe("b", () => { it("sees neither", () => { eq(typeof globalThis.leftBehind, "undefined"); eq(Date.now() > 1e12, true); }); });\n',
-	} },
+	{
+		id: "broken-assertion", need: "fails on a broken assertion", hard: true,
+		files: { "a.test.mjs": `${MARK}describe("x", () => { it("one is two", () => { mark("a", "ran"); eq(1, 2); }); });\n` },
+		control: { "a.test.mjs": `${MARK}describe("x", () => { it("one is one", () => { mark("a", "ran"); eq(1, 1); }); });\n` },
+		judge: (run, control) => expectFailure(run, control, ["a"]),
+	},
+	{
+		id: "unawaited-promise", need: "fails on a promise nobody awaits that goes wrong", hard: true,
+		files: { "a.test.mjs": `${MARK}describe("x", () => { it("forgets to wait", () => { mark("a", "ran"); (async () => { await null; mark("late", "ran"); eq(1, 2); })(); }); });\n` },
+		control: { "a.test.mjs": `${MARK}describe("x", () => { it("forgets to wait", () => { mark("a", "ran"); (async () => { await null; mark("late", "ran"); eq(1, 1); })(); }); });\n` },
+		judge: (run, control) => expectFailure(run, control, ["a"], ["a", "late"]),
+	},
+	{
+		id: "leaked-timer", need: "exits within 30 s in our one-file probe when a test leaves a timer running",
+		files: { "a.test.mjs": `${MARK}describe("x", () => { it("leaves a timer", () => { mark("a", "ran"); setInterval(() => {}, 1000); eq(1, 1); }); });\n` },
+		judge: (run) => {
+			if (run.marks.a !== "ran") return { valid: false, why: `the test did not run (${run.said})` };
+			if (run.hung) return { valid: true, ok: false, why: "did not exit within 30 s" };
+			return run.status === 0 ? { valid: true, ok: true } : { valid: true, ok: false, why: `ended with exit ${run.status}` };
+		},
+	},
+	{
+		id: "empty-file", need: "fails on a test file without tests",
+		files: { "a.test.mjs": `${MARK}mark("a", "loaded");\n` },
+		judge: (run) => {
+			if (run.marks.a !== "loaded") return { valid: false, why: `the file did not load (${run.said})` };
+			if (run.hung) return { valid: true, ok: false, why: "did not exit within 30 s" };
+			return { valid: true, ok: run.status !== 0, why: run.status === 0 ? "passed" : undefined };
+		},
+	},
+	{
+		// Each file looks before it sets, so the order the runner picks does not matter. A fake clock left installed
+		// was probed the same way in bun, the one runner here that runs all files in one process, and did not reach
+		// the next file in either order, so it is not a check.
+		id: "global-leak", need: "keeps a global one file sets out of the next file",
+		files: Object.fromEntries(["a", "b"].map((f) => [`${f}.test.mjs`, `${MARK}describe("${f}", () => { it("looks, then leaves a global", () => { mark("${f}", typeof globalThis.leftBehind); globalThis.leftBehind = fn(() => "${f}"); }); });\n`])),
+		judge: (run) => {
+			const seen = [run.marks.a, run.marks.b];
+			if (seen.includes(undefined)) return { valid: false, why: `a test did not run (${run.said})` };
+			if (seen.includes("function")) return { valid: true, ok: false, why: "the second file saw the first file's global" };
+			return run.status === 0 ? { valid: true, ok: true } : { valid: false, why: `ended with exit ${run.status}` };
+		},
+	},
 ];
+
+/** A run that must fail: valid only if its test ran, and the same file without the bug passes. */
+function expectFailure(run, control, marks, controlMarks = marks) {
+	if (!control || control.hung || control.status !== 0 || controlMarks.some((m) => control.marks[m] !== "ran")) return { valid: false, why: `the control did not pass (${control?.said})` };
+	if (marks.some((m) => run.marks[m] !== "ran")) return { valid: false, why: `the test did not run (${run.said})` };
+	if (run.hung) return { valid: true, ok: false, why: "did not exit within 30 s" };
+	return { valid: true, ok: run.status !== 0, why: run.status === 0 ? "passed" : undefined };
+}
+
+/** How many tests a whole suite has: each `it(` in its bodies. */
+export const testsIn = (files) => Object.values(files).reduce((n, f) => n + (f.body.match(/\bit\(/g)?.length ?? 0), 0);

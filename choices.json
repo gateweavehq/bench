@@ -201,8 +201,8 @@
         "@cloudflare/vitest-pool-workers"
       ],
       "status": "measured",
-      "rule": "A repair comes with a test that fails without it. Code that runs on Workers stays in @cloudflare/vitest-plugin: bun test cannot run there. A page comes from happy-dom, but the size of a box and a modal dialog are tested in a real browser, because happy-dom and jsdom both answer them wrong. bun test runs every file in one process, so a suite whose files set globals or a fake clock stays in Vitest.",
-      "why": "bun test scores highest in our race: it runs the same 300 tests about thirteen times as fast as Vitest. It passes a file without tests and lets one file's globals and fake clock into the next, which Vitest does not. Jest and node --test never end when a test leaves a timer running. happy-dom answers like the browser in 8 of 10 checks, jsdom in 7, and is quicker."
+      "rule": "A repair comes with a test that fails without it. Code that runs on Workers stays in @cloudflare/vitest-plugin: bun test cannot run there. A page comes from happy-dom, but the size of a box and a modal dialog are tested in a real browser, because happy-dom and jsdom both answer them wrong. bun test runs every file in one process, so a suite whose files set globals stays in Vitest.",
+      "why": "bun test scores highest in our race: in the run of 2026-12-26 it ran the whole suite of 300 tests in 207 ms, Vitest in 2.68 s, about 13 times as long, each with its default command and warm. It passes a file without tests, and a global one file sets reaches the next file, which Vitest does not let happen; a fake clock left installed did not. Jest and node --test did not exit within 30 s in our one-file probe when a test left a timer running. happy-dom answers like the browser in 8 of 10 checks, jsdom in 7, and is quicker."
     },
     { "need": "Database access",
       "kind": "architecture",
