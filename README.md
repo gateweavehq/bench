@@ -118,6 +118,29 @@ Measured 2026-12-26, 9 rounds, AMD EPYC 7763 64-Core Processor, linux, Node 24.2
 Measured 2026-12-26, 9 rounds, AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0. valibot leads.
 <!-- races:end -->
 
+## CI
+
+The same work in every way, one thing changed at a time. We read the clock of the provider, not our own. A provider is measured only if its terms allow the results to be published. A sponsor can be named here, but cannot buy a place, a word or another run.
+
+<!-- ci:start -->
+### Where CI can run
+
+| Provider | A minute, 2 CPUs | A minute, 4 CPUs | Free | Measured here | Note |
+|---|---|---|---|---|---|
+| [Ubicloud](https://www.ubicloud.com) | [$0.0012](https://www.ubicloud.com/use-cases/github-actions) | $0.0025 | 1,250 minutes a month | not yet | Standard runner; premium costs 0.0020 and 0.0040 |
+| [Namespace](https://namespace.so) | [$0.0030](https://namespace.so/pricing) | $0.0060 | 30 days to try; a programme for open source | not yet | Without prepaying; prepaid 0.002 and 0.004 |
+| [Blacksmith](https://blacksmith.sh) | [$0.0040](https://blacksmith.sh/pricing) | not stated | 3,000 minutes a month; a programme for open source | not yet | The page states one Ubuntu x64 price without the size |
+| [WarpBuild](https://www.warpbuild.com) | [$0.0040](https://www.warpbuild.com/products/ci/runners) | $0.0080 | A free amount, not stated | not yet |  |
+| [Depot](https://depot.dev) | [$0.0060](https://depot.dev/pricing) | not stated | None; 20 dollars a month include 2,000 minutes | not yet |  |
+| [GitHub Actions](https://github.com/features/actions) | [$0.0060](https://docs.github.com/en/billing/reference/actions-runner-pricing) | $0.0120 | Free for public repositories | yes |  |
+| [Semaphore](https://semaphore.io) | [$0.0075](https://semaphore.io/pricing) | $0.0150 | 15 dollars of credit a month | not yet |  |
+| [Buildkite](https://buildkite.com) | [$0.0080](https://buildkite.com/pricing/) | $0.0160 | 2,000 vCPU minutes a month | not yet |  |
+| [CircleCI](https://circleci.com) | [not stated](https://circleci.com/pricing/price-list/) | not stated | 30,000 credits a month; up to 400,000 for open source | not yet | Sells credits: 10 a minute for 2 CPUs in Docker, 20 for 4 |
+| [RunsOn](https://runs-on.com) | [not stated](https://runs-on.com/pricing/) | not stated | Free licence for non-commercial use | not yet | Runs in your own AWS account: 350 dollars a year and about 0.0010 and 0.0017 a minute to AWS |
+
+Prices for Linux on x64, read on the providers' own pages on 2026-12-26. The cheapest comes first; a low price for a slow machine can still cost more. No link here earns us anything.
+<!-- ci:end -->
+
 ### Packages to be careful with
 
 <!-- care:start -->

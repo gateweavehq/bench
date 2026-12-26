@@ -77,6 +77,7 @@ jobs:
       - run: bun run race ${{ matrix.part }}
         env:
           BENCH_ROUNDS: 3
+          BENCH_CHROME: chromium # Google has no Chrome for Linux on ARM
   shards:
     name: run every race / x64 in 3 jobs / ${{ matrix.round }}, ${{ matrix.part }}
     runs-on: ubuntu-24.04
