@@ -3,6 +3,8 @@ name: CI strategies
 # A job is named "<question> / <way> / <round>".
 on:
   workflow_dispatch:
+  push:
+    paths: [.github/workflows/ci-race.yml]
   schedule:
     - cron: "47 6 * * 1"
 permissions:
