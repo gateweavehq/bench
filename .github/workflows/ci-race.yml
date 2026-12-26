@@ -1,0 +1,87 @@
+name: CI strategies
+# The same work, one thing changed at a time. Nothing here times itself: lib/ci.mjs reads the clock of the provider.
+# A job is named "<question> / <way> / <round>".
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 6 * * 1"
+permissions:
+  contents: read
+concurrency:
+  group: ci-race
+jobs:
+  install:
+    name: install packages / ${{ matrix.way }} / ${{ matrix.round }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        way: [npm, npm with a cache, bun, bun with a cache]
+        round: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        if: startsWith(matrix.way, 'bun')
+        with:
+          bun-version: 1.5.0
+      - name: Make the lock file npm needs
+        if: startsWith(matrix.way, 'npm')
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund && npm cache clean --force
+      - name: "timed: restore"
+        if: endsWith(matrix.way, 'cache')
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.npm
+            ~/.bun/install/cache
+          key: ci-race-${{ matrix.way }}-${{ hashFiles('bun.lock') }}
+      - name: "timed: install"
+        run: ${{ startsWith(matrix.way, 'npm') && 'npm ci --ignore-scripts --no-audit --no-fund' || 'bun install --frozen-lockfile --ignore-scripts' }}
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: endsWith(matrix.way, 'cache') && matrix.round == 1
+        continue-on-error: true
+        with:
+          path: |
+            ~/.npm
+            ~/.bun/install/cache
+          key: ci-race-${{ matrix.way }}-${{ hashFiles('bun.lock') }}
+  whole:
+    name: run every race / ${{ matrix.way }} / ${{ matrix.round }}
+    runs-on: ${{ matrix.way == 'ARM' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        way: [x64, ARM]
+        round: [1, 2, 3]
+    steps: &work
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile
+      - run: ./node_modules/.bin/playwright-core install --with-deps chromium
+      - run: bun run race ${{ matrix.part }}
+        env:
+          BENCH_ROUNDS: 3
+  shards:
+    name: run every race / x64 in 3 jobs / ${{ matrix.round }}, ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        round: [1, 2, 3]
+        part: [charts dates, class-names markdown, dialog validators]
+    steps: *work
