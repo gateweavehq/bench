@@ -39,7 +39,7 @@ Which library, tool and way of building do we choose at Gateweave, and why? This
 | Types | **TypeScript 7.1** | TypeScript 5 and 6 | The native compiler; our checks run in a fraction of the time. | our own use |
 | Find faults in code without running it | **Oxlint, with type-aware rules** | ESLint, Biome's linter | It found all of 14 planted faults, Biome 13: only Oxlint sees a promise nobody waits for. That needs types and costs time: 7.5 s on one of our apps, against 1.1 s for Biome. A race here is on its way. | not measured yet |
 | Format code | **Biome, as our apps have it** | Prettier | Oxfmt was twice as fast, but it is still before version 1 and would rewrite many files. We look again at 1.0. | not measured yet |
-| Tests | **Vitest 5, with @cloudflare/vitest-plugin for code that runs on Workers** | jest, bun test, node --test, @cloudflare/vitest-pool-workers | Only Vitest did all five things a test runner must in our race. bun test runs the same suite twelve times as fast, but passes a file without tests and lets one file's globals and fake clock into the next; Jest and node --test never end when a test leaves a timer running. happy-dom answers like the browser in 8 of 10 checks, jsdom in 7, and is quicker. | [race](results/test-runners.json) |
+| Tests | **Vitest 5 for pages, Workers code and files that share globals, with @cloudflare/vitest-plugin on Workers; bun test for suites of plain functions** | jest, node --test, @cloudflare/vitest-pool-workers | bun test scores highest in our race: it runs the same 300 tests about thirteen times as fast as Vitest. It passes a file without tests and lets one file's globals and fake clock into the next, which Vitest does not. Jest and node --test never end when a test leaves a timer running. happy-dom answers like the browser in 8 of 10 checks, jsdom in 7, and is quicker. | [race](results/test-runners.json) |
 | Database access | **drizzle-orm on D1** | prisma | Small, typed, and the SQL stays visible. | not measured yet |
 | Sign-in | **better-auth 1.7** | a sign-in of our own | Passkeys and a second factor are part of it. | not measured yet |
 | Rules for coding agents | **a short block inside AGENTS.md** | a skill the agent has to open | In Vercel's test 100 % of the tasks passed with the text in AGENTS.md and at most 79 % with a skill, which was often never opened. | [source](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals) |
@@ -170,16 +170,16 @@ Measured 2026-12-26, 3 rounds of each job. The jobs are easy and few, so this sh
 
 ### Run our tests
 
-The same 300 tests in 30 files for each: plain functions, a fake clock with mocks, and a page from happy-dom. Each runner first has to do what a test runner is for: fails on a broken assertion; fails on a promise nobody awaits that goes wrong; ends by itself when a test leaves a timer running; fails on a test file without tests; keeps one file's mock out of the next file. One that does not is shown with its numbers and not scored. Code that runs on Workers is not in this race: `bun test` cannot run there, so @cloudflare/vitest-plugin stays.
+The same 300 tests in 30 files for each: plain functions, a fake clock with mocks, and a page from happy-dom. Two checks come first: a runner that misses one tells you something false, and is shown with its numbers but not scored (fails on a broken assertion; fails on a promise nobody awaits that goes wrong). Three more cost 0.15 each from the score, the same for every runner (ends by itself when a test leaves a timer running; fails on a test file without tests; keeps one file's mock out of the next file). Code that runs on Workers is not in this race: `bun test` cannot run there, so @cloudflare/vitest-plugin stays.
 
-| Runner | Score | Whole suite | One file | Start | Memory | Misses |
-|---|---|---|---|---|---|---|
-| **vitest** 5.1.2 | 1 | 2.20 s | 423 ms | 410 ms | 436 MB | nothing |
-| bun 1.5.0 | 0 | 178 ms | 11 ms | 9 ms | 69 MB | fails on a test file without tests; keeps one file's mock out of the next file |
-| node 26.15.1 | 0 | 1.21 s | 116 ms | 102 ms | 336 MB | ends by itself when a test leaves a timer running; fails on a test file without tests |
-| jest 30.5.2 | 0 | 1.33 s | 411 ms | 391 ms | 592 MB | ends by itself when a test leaves a timer running |
+| Runner | Score | Speed | Whole suite | One file | Start | Memory | Does not |
+|---|---|---|---|---|---|---|---|
+| **bun** 1.5.0 | 0.7 | 1 | 190 ms | 11 ms | 10 ms | 71 MB | fails on a test file without tests; keeps one file's mock out of the next file |
+| vitest 5.1.2 | 0.05 | 0.05 | 2.33 s | 458 ms | 435 ms | 440 MB | nothing |
+| jest 30.5.2 | 0 | 0.08 | 1.35 s | 420 ms | 409 ms | 586 MB | ends by itself when a test leaves a timer running |
+| node 26.15.1 | 0 | 0.12 | 1.28 s | 116 ms | 109 ms | 335 MB | ends by itself when a test leaves a timer running; fails on a test file without tests |
 
-Start is one file with one test, memory is what all processes of a whole run hold at most at once. Measured 2026-12-26, 9 rounds in changing order, middle value, Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 26.15.1. Only vitest did everything it must. bun runs the whole suite 12.4 times as fast as vitest, but misses what the table names. vitest leads.
+Speed is 1 for the quickest; the whole suite counts half, one file and a start with one test a quarter each. The score is speed less 0.15 for each miss. Memory is what all processes of a whole run hold at most at once. Measured 2026-12-26, 9 rounds in changing order, middle value, Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 26.15.1. bun scores highest, vitest next. bun leads.
 
 ### A page to test against without a browser
 
@@ -197,7 +197,7 @@ Ten things our pages do, with the same HTML and code in each; the real browser's
 | requestSubmit names the button that sent the form | same | same | "go" |
 | a :has() selector | same | same | true |
 | a media query for the width of the window | same | same | true |
-| Time for all ten | 31 ms | 49 ms | 32 ms |
+| Time for all ten | 27 ms | 48 ms | 25 ms |
 
 A bold answer differs from chromium. Measured 2026-12-26, 9 rounds, Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 26.15.1. happy-dom answers like the browser in 8 of 10, jsdom answers like the browser in 7 of 10. Neither does for: box-size, modal-dialog. Test these in a browser.
 <!-- races:end -->

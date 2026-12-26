@@ -70,10 +70,11 @@ export function suite() {
 	return files;
 }
 
-/** What a runner must do before its speed counts. Each runs alone; `fails` says whether the run must end with an error. */
+/** What a runner must do. Each runs alone; `fails` says whether the run must end with an error.
+ * `hard`: a runner that misses it tells you something false, and is not scored. Any other miss costs points (MISS in testing-score.mjs). */
 export const MUST = [
-	{ id: "broken-assertion", need: "fails on a broken assertion", fails: true, files: { "a.test.mjs": 'describe("x", () => { it("one is two", () => eq(1, 2)); });\n' } },
-	{ id: "unawaited-promise", need: "fails on a promise nobody awaits that goes wrong", fails: true, files: { "a.test.mjs": 'describe("x", () => { it("forgets to wait", () => { (async () => { await null; eq(1, 2); })(); }); });\n' } },
+	{ id: "broken-assertion", need: "fails on a broken assertion", hard: true, fails: true, files: { "a.test.mjs": 'describe("x", () => { it("one is two", () => eq(1, 2)); });\n' } },
+	{ id: "unawaited-promise", need: "fails on a promise nobody awaits that goes wrong", hard: true, fails: true, files: { "a.test.mjs": 'describe("x", () => { it("forgets to wait", () => { (async () => { await null; eq(1, 2); })(); }); });\n' } },
 	{ id: "leaked-timer", need: "ends by itself when a test leaves a timer running", ends: true, files: { "a.test.mjs": 'describe("x", () => { it("leaves a timer", () => { setInterval(() => {}, 1000); eq(1, 1); }); });\n' } },
 	{ id: "empty-file", need: "fails on a test file without tests", fails: true, files: { "a.test.mjs": "// nothing here\n" } },
 	{ id: "mock-leak", need: "keeps one file's mock out of the next file", fails: false, files: {

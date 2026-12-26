@@ -8,32 +8,67 @@
   "needs": [
     {
       "id": "broken-assertion",
-      "need": "fails on a broken assertion"
+      "need": "fails on a broken assertion",
+      "hard": true
     },
     {
       "id": "unawaited-promise",
-      "need": "fails on a promise nobody awaits that goes wrong"
+      "need": "fails on a promise nobody awaits that goes wrong",
+      "hard": true
     },
     {
       "id": "leaked-timer",
-      "need": "ends by itself when a test leaves a timer running"
+      "need": "ends by itself when a test leaves a timer running",
+      "hard": false
     },
     {
       "id": "empty-file",
-      "need": "fails on a test file without tests"
+      "need": "fails on a test file without tests",
+      "hard": false
     },
     {
       "id": "mock-leak",
-      "need": "keeps one file's mock out of the next file"
+      "need": "keeps one file's mock out of the next file",
+      "hard": false
     }
   ],
-  "chosen": "vitest",
+  "miss": 0.15,
+  "chosen": "bun",
   "proposal": {
     "look": false,
-    "why": "vitest leads"
+    "why": "bun leads"
   },
-  "summary": "Only vitest did everything it must. bun runs the whole suite 12.4 times as fast as vitest, but misses what the table names.",
+  "summary": "bun scores highest, vitest next.",
   "candidates": [
+    {
+      "name": "bun",
+      "versions": {
+        "bun": "1.5.0"
+      },
+      "problem": null,
+      "checks": {
+        "broken-assertion": true,
+        "unawaited-promise": true,
+        "leaked-timer": true,
+        "empty-file": false,
+        "mock-leak": false
+      },
+      "tests": 300,
+      "files": 30,
+      "cold": 10.1,
+      "whole": 189.7,
+      "one": 10.8,
+      "memory": 71,
+      "noise": 0.03,
+      "missed": [
+        "fails on a test file without tests",
+        "keeps one file's mock out of the next file"
+      ],
+      "costs": 0.3,
+      "right": true,
+      "speed": 1,
+      "score": 0.7
+    },
     {
       "name": "vitest",
       "versions": {
@@ -49,75 +84,23 @@
       },
       "tests": 300,
       "files": 30,
-      "cold": 410.1,
-      "whole": 2203.2,
-      "one": 423.2,
-      "memory": 436,
-      "noise": 0.01,
+      "cold": 434.9,
+      "whole": 2333.5,
+      "one": 458.4,
+      "memory": 440,
+      "noise": 0.03,
       "missed": [],
+      "costs": 0,
       "right": true,
-      "score": 1
-    },
-    {
-      "name": "bun",
-      "versions": {
-        "bun": "1.5.0"
-      },
-      "problem": "does not: fails on a test file without tests; keeps one file's mock out of the next file",
-      "checks": {
-        "broken-assertion": true,
-        "unawaited-promise": true,
-        "leaked-timer": true,
-        "empty-file": false,
-        "mock-leak": false
-      },
-      "tests": 300,
-      "files": 30,
-      "cold": 8.8,
-      "whole": 178.3,
-      "one": 10.7,
-      "memory": 69,
-      "noise": 0.02,
-      "missed": [
-        "fails on a test file without tests",
-        "keeps one file's mock out of the next file"
-      ],
-      "right": false,
-      "score": 0
-    },
-    {
-      "name": "node",
-      "versions": {
-        "node": "26.15.1"
-      },
-      "problem": "does not: ends by itself when a test leaves a timer running; fails on a test file without tests",
-      "checks": {
-        "broken-assertion": true,
-        "unawaited-promise": true,
-        "leaked-timer": false,
-        "empty-file": false,
-        "mock-leak": true
-      },
-      "tests": 300,
-      "files": 30,
-      "cold": 102.3,
-      "whole": 1213.2,
-      "one": 115.9,
-      "memory": 336,
-      "noise": 0.04,
-      "missed": [
-        "ends by itself when a test leaves a timer running",
-        "fails on a test file without tests"
-      ],
-      "right": false,
-      "score": 0
+      "speed": 0.05,
+      "score": 0.05
     },
     {
       "name": "jest",
       "versions": {
         "jest": "30.5.2"
       },
-      "problem": "does not: ends by itself when a test leaves a timer running",
+      "problem": null,
       "checks": {
         "broken-assertion": true,
         "unawaited-promise": true,
@@ -127,15 +110,46 @@
       },
       "tests": 300,
       "files": 30,
-      "cold": 391.3,
-      "whole": 1326.5,
-      "one": 411.1,
-      "memory": 592,
+      "cold": 408.7,
+      "whole": 1348.6,
+      "one": 420.4,
+      "memory": 586,
       "noise": 0.04,
       "missed": [
         "ends by itself when a test leaves a timer running"
       ],
-      "right": false,
+      "costs": 0.15,
+      "right": true,
+      "speed": 0.08,
+      "score": 0
+    },
+    {
+      "name": "node",
+      "versions": {
+        "node": "26.15.1"
+      },
+      "problem": null,
+      "checks": {
+        "broken-assertion": true,
+        "unawaited-promise": true,
+        "leaked-timer": false,
+        "empty-file": false,
+        "mock-leak": true
+      },
+      "tests": 300,
+      "files": 30,
+      "cold": 109,
+      "whole": 1280.3,
+      "one": 116,
+      "memory": 335,
+      "noise": 0.04,
+      "missed": [
+        "ends by itself when a test leaves a timer running",
+        "fails on a test file without tests"
+      ],
+      "costs": 0.3,
+      "right": true,
+      "speed": 0.12,
       "score": 0
     }
   ]

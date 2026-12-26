@@ -67,8 +67,8 @@
         "has-selector": "true",
         "media-query": "true"
       },
-      "time": 30.8,
-      "noise": 0.03,
+      "time": 27.2,
+      "noise": 0.04,
       "same": 8,
       "of": 10,
       "differs": [
@@ -96,7 +96,7 @@
         "has-selector": "true",
         "media-query": "true"
       },
-      "time": 48.8,
+      "time": 47.8,
       "noise": 0.11,
       "same": 7,
       "of": 10,
@@ -126,7 +126,7 @@
         "has-selector": "true",
         "media-query": "true"
       },
-      "time": 31.6,
+      "time": 25,
       "noise": 0.05,
       "reference": true,
       "same": 10,

@@ -193,17 +193,16 @@
     { "need": "Tests",
       "kind": "architecture",
       "race": "test-runners",
-      "use_in_race": "vitest",
-      "use": "Vitest 5, with @cloudflare/vitest-plugin for code that runs on Workers",
+      "use_in_race": "bun",
+      "use": "Vitest 5 for pages, Workers code and files that share globals, with @cloudflare/vitest-plugin on Workers; bun test for suites of plain functions",
       "instead_of": [
         "jest",
-        "bun test",
         "node --test",
         "@cloudflare/vitest-pool-workers"
       ],
       "status": "measured",
-      "rule": "A repair comes with a test that fails without it. Plain code and pages run in Vitest; a page comes from happy-dom, but the size of a box and a modal dialog are tested in a real browser, because happy-dom and jsdom both answer them wrong. Code that runs on Workers runs in @cloudflare/vitest-plugin: bun test cannot run there.",
-      "why": "Only Vitest did all five things a test runner must in our race. bun test runs the same suite twelve times as fast, but passes a file without tests and lets one file's globals and fake clock into the next; Jest and node --test never end when a test leaves a timer running. happy-dom answers like the browser in 8 of 10 checks, jsdom in 7, and is quicker."
+      "rule": "A repair comes with a test that fails without it. Code that runs on Workers stays in @cloudflare/vitest-plugin: bun test cannot run there. A page comes from happy-dom, but the size of a box and a modal dialog are tested in a real browser, because happy-dom and jsdom both answer them wrong. bun test runs every file in one process, so a suite whose files set globals or a fake clock stays in Vitest.",
+      "why": "bun test scores highest in our race: it runs the same 300 tests about thirteen times as fast as Vitest. It passes a file without tests and lets one file's globals and fake clock into the next, which Vitest does not. Jest and node --test never end when a test leaves a timer running. happy-dom answers like the browser in 8 of 10 checks, jsdom in 7, and is quicker."
     },
     { "need": "Database access",
       "kind": "architecture",
