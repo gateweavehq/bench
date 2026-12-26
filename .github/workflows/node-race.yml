@@ -1,0 +1,48 @@
+# The same jobs on every Node that is out: 24, 26 and the test version of 27.
+name: Node race
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/node-race.yml, lib/node-race.mjs]
+  schedule:
+    - cron: "17 7 * * 1"
+permissions:
+  contents: read
+concurrency:
+  group: node-race
+jobs:
+  race:
+    name: machine ${{ matrix.machine }}
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [1, 2, 3, 4, 5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile
+      - name: Get the newest of each Node and check its sum
+        run: |
+          curl -fsS https://nodejs.org/dist/index.json -o index.json
+          for major in 24 26 27; do
+            v=$(jq -r --arg m "v$major." '[.[] | select(.version | startswith($m))][0].version' index.json)
+            f="node-$v-linux-x64.tar.xz"
+            curl -fsSO "https://nodejs.org/dist/$v/$f"
+            curl -fsS "https://nodejs.org/dist/$v/SHASUMS256.txt" | grep " $f\$" | sha256sum -c -
+            mkdir -p ".nodes/$major" && tar -xJf "$f" -C ".nodes/$major" --strip-components=1 && rm "$f"
+          done
+      - name: Three turns each, in changing order, on the same machine
+        run: |
+          for order in "24 26 27" "27 24 26" "26 27 24"; do
+            for major in $order; do PATH="$PWD/.nodes/$major/bin:$PATH" node lib/node-race.mjs | tee -a node-race.jsonl; done
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: node-race-${{ matrix.machine }}
+          path: node-race.jsonl
