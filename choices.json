@@ -12,7 +12,7 @@
         "joi"
       ],
       "status": "measured",
-      "rule": "Import as `import * as v from \"valibot\"`. Zod stays only on a server where another library asks for it, never in code a browser loads. Two traps: `v.object` also takes a list, and `minLength`/`maxLength` count an emoji twice, so refuse lists and count characters with one shared helper. Before you replace a schema, record what the old one answers and compare.",
+      "rule": "Import as `import * as v from \"valibot\"`. Our own code does not import Zod, in the browser or on a server. It may stay only inside a package we use, or where such a package accepts nothing else; then a comment names that package. Two traps: `v.object` also takes a list, and `minLength`/`maxLength` count an emoji twice, so refuse lists and count characters with one shared helper. Before you replace a schema, record what the old one answers and compare.",
       "why": "The smallest and the quickest to start where making code at run time is forbidden, as on Cloudflare Workers."
     },
     { "need": "Join Tailwind class names",
