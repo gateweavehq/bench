@@ -4,7 +4,7 @@ Written by gateweavehq/bench from what was measured. Do not edit it here: change
 
 ## Use
 
-- **Check data from forms and APIs:** valibot, not zod, yup, joi. Import as `import * as v from "valibot"`. Zod stays only on a server where another library asks for it, never in code a browser loads. Two traps: `v.object` also takes a list, and `minLength`/`maxLength` count an emoji twice, so refuse lists and count characters with one shared helper. Before you replace a schema, record what the old one answers and compare.
+- **Check data from forms and APIs:** valibot, not zod, yup, joi. Import as `import * as v from "valibot"`. Our own code does not import Zod, in the browser or on a server. It may stay only inside a package we use, or where such a package accepts nothing else; then a comment names that package. Two traps: `v.object` also takes a list, and `minLength`/`maxLength` count an emoji twice, so refuse lists and count characters with one shared helper. Before you replace a schema, record what the old one answers and compare.
 - **Join Tailwind class names:** clsx + tailwind-merge, not classnames, tailwind-variants. One `cn()` helper per app.
 - **Dates without a clock time:** the platform: UTC days and Intl, not moment, luxon, dayjs, date-fns. A calendar date is a `YYYY-MM-DD` string. Count days in UTC, write them with `Intl.DateTimeFormat` and `timeZone: "UTC"`. Temporal once every browser we support has it.
 - **Turn Markdown into HTML:** marked, on the server, not showdown, markdown-it. marked lets HTML through: use it only for text we wrote ourselves. Text by anybody else goes through react-markdown, which does not.
