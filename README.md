@@ -127,7 +127,7 @@ No candidate is deprecated or has a known fault in the version we race.
 ## How a race is fair
 
 1. **Right before fast.** Every candidate must give the same answers to the same inputs. One wrong answer and it scores 0.
-2. **As it runs for us.** Code for servers runs with the rule of Cloudflare Workers that no code may be made from text. Interface parts run in a real Chrome, where a dialog must also pass checks for the keyboard and for screen readers.
+2. **As it runs for us.** Code for servers runs with the rule of Cloudflare Workers that no code may be made from text. Interface parts run in Chrome, in Firefox, in the engine of Safari and on a slowed-down processor like that of a cheap phone. A dialog must pass the checks for the keyboard and for screen readers in all of them. The time that counts for the score is that of Chrome.
 3. **In turns.** The candidates run one after the other, round after round, in changing order, each time in a fresh process. A busy machine then slows all of them, not one.
 4. **A lead must be larger than the noise.** Times closer together than their own spread count as equal, and we look at a move only when a candidate is ahead by 0.15 or more.
 
