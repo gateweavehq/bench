@@ -3,7 +3,7 @@
   "title": "Draw a line of 90 days",
   "kind": "chart",
   "measured": "2026-12-26",
-  "machine": "AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0",
+  "machine": "AMD EPYC 9V45 96-Core Processor, linux, Node 24.24.0",
   "rounds": 9,
   "chosen": "no-library",
   "proposal": {
@@ -17,8 +17,14 @@
       "right": true,
       "problem": null,
       "size": 297,
-      "time": 14900,
-      "noise": 0.09,
+      "time": 10500,
+      "noise": 0.1,
+      "engines": {
+        "chrome": 10500,
+        "phone": 35500,
+        "firefox": 10000,
+        "webkit": 33000
+      },
       "score": 1
     },
     {
@@ -30,21 +36,15 @@
       "right": true,
       "problem": null,
       "size": 13393,
-      "time": 13100,
-      "noise": 0.06,
-      "score": 0.39
-    },
-    {
-      "name": "chart.js",
-      "versions": {
-        "chart.js": "4.6.3"
+      "time": 11800,
+      "noise": 0.1,
+      "engines": {
+        "chrome": 11800,
+        "phone": 39600,
+        "firefox": 6000,
+        "webkit": 28000
       },
-      "right": true,
-      "problem": null,
-      "size": 46101,
-      "time": 14200,
-      "noise": 1.15,
-      "score": 0.35
+      "score": 0.39
     },
     {
       "name": "uplot",
@@ -54,9 +54,33 @@
       "right": true,
       "problem": null,
       "size": 21040,
-      "time": 24400,
-      "noise": 0.1,
-      "score": 0.22
+      "time": 20200,
+      "noise": 0.08,
+      "engines": {
+        "chrome": 20200,
+        "phone": 67000,
+        "firefox": 10000,
+        "webkit": 31000
+      },
+      "score": 0.21
+    },
+    {
+      "name": "chart.js",
+      "versions": {
+        "chart.js": "4.6.3"
+      },
+      "right": true,
+      "problem": null,
+      "size": 46101,
+      "time": 36900,
+      "noise": 0.41,
+      "engines": {
+        "chrome": 36900,
+        "phone": 34700,
+        "firefox": 16000,
+        "webkit": 46000
+      },
+      "score": 0.11
     },
     {
       "name": "recharts",
@@ -66,8 +90,14 @@
       "right": true,
       "problem": null,
       "size": 92417,
-      "time": 93200,
-      "noise": 0.04,
+      "time": 68300,
+      "noise": 0.02,
+      "engines": {
+        "chrome": 68300,
+        "phone": 236000,
+        "firefox": 55000,
+        "webkit": 93000
+      },
       "score": 0.06
     }
   ]

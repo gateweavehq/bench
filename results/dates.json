@@ -3,7 +3,7 @@
   "title": "Work with a calendar date",
   "kind": "function",
   "measured": "2026-12-26",
-  "machine": "AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0",
+  "machine": "AMD EPYC 9V45 96-Core Processor, linux, Node 24.24.0",
   "rounds": 9,
   "chosen": "no-library",
   "proposal": {
@@ -17,9 +17,9 @@
       "right": true,
       "problem": null,
       "size": 185,
-      "start": 14786.7,
-      "time": 1.9,
-      "noise": 0.01,
+      "start": 10535,
+      "time": 1.3,
+      "noise": 0.02,
       "score": 0.77
     },
     {
@@ -30,10 +30,10 @@
       "right": true,
       "problem": null,
       "size": 3177,
-      "start": 1454.2,
-      "time": 8,
-      "noise": 0.04,
-      "score": 0.45
+      "start": 929.6,
+      "time": 4.8,
+      "noise": 0.01,
+      "score": 0.46
     },
     {
       "name": "date-fns",
@@ -43,9 +43,9 @@
       "right": true,
       "problem": null,
       "size": 6117,
-      "start": 1888.8,
-      "time": 9.9,
-      "noise": 0.02,
+      "start": 1219.5,
+      "time": 6.2,
+      "noise": 0.01,
       "score": 0.33
     },
     {
@@ -56,8 +56,8 @@
       "right": true,
       "problem": null,
       "size": 19788,
-      "start": 3922.5,
-      "time": 38.3,
+      "start": 2774.4,
+      "time": 15.4,
       "noise": 0.04,
       "score": 0.13
     }

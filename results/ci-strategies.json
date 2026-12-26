@@ -1,0 +1,80 @@
+{
+  "race": "ci-strategies",
+  "kind": "ci",
+  "title": "Ways to run CI",
+  "measured": "2026-12-26",
+  "provider": "GitHub Actions",
+  "run": "https://github.com/gateweavehq/bench/actions/runs/51895215695",
+  "ways": [
+    {
+      "question": "install packages",
+      "way": "bun",
+      "rounds": 5,
+      "failed": 0,
+      "wait": 3,
+      "work": 11,
+      "step": 1,
+      "paid": 1
+    },
+    {
+      "question": "install packages",
+      "way": "bun with a cache",
+      "rounds": 5,
+      "failed": 0,
+      "wait": 2,
+      "work": 11,
+      "step": 2,
+      "paid": 1
+    },
+    {
+      "question": "install packages",
+      "way": "npm",
+      "rounds": 5,
+      "failed": 0,
+      "wait": 31,
+      "work": 24,
+      "step": 6,
+      "paid": 1
+    },
+    {
+      "question": "install packages",
+      "way": "npm with a cache",
+      "rounds": 5,
+      "failed": 0,
+      "wait": 48,
+      "work": 29,
+      "step": 7,
+      "paid": 1
+    },
+    {
+      "question": "run every race",
+      "way": "ARM",
+      "rounds": 3,
+      "failed": 0,
+      "wait": 16,
+      "work": 60,
+      "step": null,
+      "paid": 1
+    },
+    {
+      "question": "run every race",
+      "way": "x64 in 3 jobs",
+      "rounds": 3,
+      "failed": 0,
+      "wait": 17,
+      "work": 68,
+      "step": null,
+      "paid": 4
+    },
+    {
+      "question": "run every race",
+      "way": "x64",
+      "rounds": 3,
+      "failed": 0,
+      "wait": 3,
+      "work": 78,
+      "step": null,
+      "paid": 2
+    }
+  ]
+}

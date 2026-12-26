@@ -145,9 +145,9 @@
       "faults": []
     },
     "markdown-it": {
-      "version": "15.2.0",
+      "version": "15.2.1",
       "latest": "15.2.1",
-      "released": "2026-12-21",
+      "released": "2026-12-23",
       "newest": "2026-12-23",
       "licence": "MIT",
       "needs": 6,
@@ -185,6 +185,17 @@
       "licence": "Apache-2.0",
       "needs": 0,
       "downloads": 230825837,
+      "deprecated": false,
+      "faults": []
+    },
+    "puppeteer-core": {
+      "version": "26.3.0",
+      "latest": "26.3.0",
+      "released": "2026-12-17",
+      "newest": "2026-12-17",
+      "licence": "Apache-2.0",
+      "needs": 6,
+      "downloads": 36241669,
       "deprecated": false,
       "faults": []
     },

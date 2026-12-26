@@ -26,7 +26,15 @@ jobs:
       - name: Newest versions that are at least three days old
         run: bun update --latest
       - run: bun run facts
+      - name: Firefox and the engine of Safari
+        run: ./node_modules/.bin/playwright-core install --with-deps firefox webkit
       - run: bun run race
+        env:
+          BENCH_ENGINES: chrome,phone,firefox,webkit
+      - name: Browsers that an agent can drive
+        run: bun run agents
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: bun run readme
       - run: bun run test
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -3,7 +3,7 @@
   "title": "Open a dialog",
   "kind": "dialog",
   "measured": "2026-12-26",
-  "machine": "AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0",
+  "machine": "AMD EPYC 9V45 96-Core Processor, linux, Node 24.24.0",
   "rounds": 9,
   "chosen": "native",
   "proposal": {
@@ -17,8 +17,14 @@
       "right": true,
       "problem": null,
       "size": 246,
-      "time": 3000,
-      "noise": 0.17,
+      "time": 2400,
+      "noise": 0.04,
+      "engines": {
+        "chrome": 2400,
+        "phone": 9400,
+        "firefox": 4000,
+        "webkit": 4000
+      },
       "score": 1
     },
     {
@@ -29,8 +35,14 @@
       "right": true,
       "problem": null,
       "size": 16161,
-      "time": 14900,
+      "time": 11700,
       "noise": 0.09,
+      "engines": {
+        "chrome": 11700,
+        "phone": 42600,
+        "firefox": 12000,
+        "webkit": 19000
+      },
       "score": 0.12
     },
     {
@@ -41,8 +53,14 @@
       "right": true,
       "problem": null,
       "size": 22629,
-      "time": 15500,
-      "noise": 0.09,
+      "time": 13000,
+      "noise": 0.03,
+      "engines": {
+        "chrome": 13000,
+        "phone": 45100,
+        "firefox": 12000,
+        "webkit": 18000
+      },
       "score": 0.1
     },
     {
@@ -53,8 +71,14 @@
       "right": true,
       "problem": null,
       "size": 25766,
-      "time": 13700,
-      "noise": 0.04,
+      "time": 10900,
+      "noise": 0.1,
+      "engines": {
+        "chrome": 10900,
+        "phone": 42400,
+        "firefox": 12000,
+        "webkit": 18000
+      },
       "score": 0.1
     }
   ]

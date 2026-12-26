@@ -3,7 +3,7 @@
   "title": "Join Tailwind class names, the last one wins",
   "kind": "function",
   "measured": "2026-12-26",
-  "machine": "AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0",
+  "machine": "AMD EPYC 9V45 96-Core Processor, linux, Node 24.24.0",
   "rounds": 9,
   "chosen": "clsx+tailwind-merge",
   "proposal": {
@@ -20,9 +20,9 @@
       "right": true,
       "problem": null,
       "size": 8021,
-      "start": 2033.1,
-      "time": 0.2,
-      "noise": 0.03,
+      "start": 1416.6,
+      "time": 0.1,
+      "noise": 0,
       "score": 0.75
     },
     {
@@ -33,10 +33,10 @@
       "right": true,
       "problem": null,
       "size": 12113,
-      "start": 3352.6,
+      "start": 2557.3,
       "time": 0,
-      "noise": 0.01,
-      "score": 0.75
+      "noise": 0,
+      "score": 0.73
     },
     {
       "name": "tailwind-variants",
@@ -46,10 +46,10 @@
       "right": true,
       "problem": null,
       "size": 15750,
-      "start": 6624,
-      "time": 0.1,
-      "noise": 0.02,
-      "score": 0.35
+      "start": 4579.8,
+      "time": 0,
+      "noise": 0.01,
+      "score": 0.6
     }
   ]
 }
