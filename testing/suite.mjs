@@ -90,7 +90,7 @@ export const MUST = [
 		id: "unawaited-promise", need: "fails on a promise nobody awaits that goes wrong", hard: true,
 		files: { "a.test.mjs": `${MARK}describe("x", () => { it("forgets to wait", () => { mark("a", "ran"); (async () => { await null; mark("late", "ran"); eq(1, 2); })(); }); });\n` },
 		control: { "a.test.mjs": `${MARK}describe("x", () => { it("forgets to wait", () => { mark("a", "ran"); (async () => { await null; mark("late", "ran"); eq(1, 1); })(); }); });\n` },
-		judge: (run, control) => expectFailure(run, control, ["a"], ["a", "late"]),
+		judge: (run, control) => expectFailure(run, control, ["a", "late"]),
 	},
 	{
 		id: "leaked-timer", need: "exits within 30 s in our one-file probe when a test leaves a timer running",
@@ -125,11 +125,15 @@ export const MUST = [
 	},
 ];
 
-/** A run that must fail: valid only if its test ran, and the same file without the bug passes. */
-function expectFailure(run, control, marks, controlMarks = marks) {
-	if (!control || control.hung || control.status !== 0 || controlMarks.some((m) => control.marks[m] !== "ran")) return { valid: false, why: `the control did not pass (${control?.said})` };
-	if (marks.some((m) => run.marks[m] !== "ran")) return { valid: false, why: `the test did not run (${run.said})` };
+/**
+ * A run that must fail: valid only if its test reached the bug, every mark on both sides, and the same file
+ * without the bug passes. A run ended by a signal did not fail as it should: it is no result.
+ */
+function expectFailure(run, control, marks) {
+	if (!control || control.hung || control.status !== 0 || marks.some((m) => control.marks[m] !== "ran")) return { valid: false, why: `the control did not pass (${control?.said})` };
+	if (marks.some((m) => run.marks[m] !== "ran")) return { valid: false, why: `the test did not reach the bug (${run.said})` };
 	if (run.hung) return { valid: true, ok: false, why: "did not exit within 30 s" };
+	if (run.status === null) return { valid: false, why: `ended by a signal (${run.said})` };
 	return { valid: true, ok: run.status !== 0, why: run.status === 0 ? "passed" : undefined };
 }
 
