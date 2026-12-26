@@ -1,0 +1,61 @@
+{
+  "race": "dialog",
+  "title": "Open a dialog",
+  "kind": "dialog",
+  "measured": "2026-12-26",
+  "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 24.24.0",
+  "rounds": 9,
+  "chosen": "native",
+  "proposal": {
+    "look": false,
+    "why": "native leads"
+  },
+  "candidates": [
+    {
+      "name": "native",
+      "versions": {},
+      "right": true,
+      "problem": null,
+      "size": 246,
+      "time": 6700,
+      "noise": 0.09,
+      "score": 1
+    },
+    {
+      "name": "radix-ui",
+      "versions": {
+        "radix-ui": "1.9.1"
+      },
+      "right": true,
+      "problem": null,
+      "size": 16161,
+      "time": 18900,
+      "noise": 0.1,
+      "score": 0.17
+    },
+    {
+      "name": "base-ui",
+      "versions": {
+        "@base-ui/react": "1.10.0"
+      },
+      "right": true,
+      "problem": null,
+      "size": 22629,
+      "time": 18300,
+      "noise": 0.07,
+      "score": 0.16
+    },
+    {
+      "name": "react-aria",
+      "versions": {
+        "react-aria-components": "1.23.0"
+      },
+      "right": true,
+      "problem": null,
+      "size": 25766,
+      "time": 21100,
+      "noise": 0.17,
+      "score": 0.14
+    }
+  ]
+}

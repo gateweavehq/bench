@@ -1,0 +1,37 @@
+# How we build
+
+Written by gateweavehq/bench from what was measured. Do not edit it here: change `choices.json` there.
+
+## Use
+
+- **Check data from forms and APIs:** valibot, not zod, yup, joi. Import as `import * as v from "valibot"`. Zod stays only on a server where another library asks for it, never in code a browser loads.
+- **Join Tailwind class names:** clsx + tailwind-merge, not classnames, tailwind-variants. One `cn()` helper per app.
+- **Dates without a clock time:** the platform: UTC days and Intl, not moment, luxon, dayjs, date-fns. A calendar date is a `YYYY-MM-DD` string. Count days in UTC, write them with `Intl.DateTimeFormat` and `timeZone: "UTC"`. Temporal once every browser we support has it.
+- **Turn Markdown into HTML:** marked, on the server, not showdown, markdown-it. marked lets HTML through: use it only for text we wrote ourselves. Text by anybody else goes through react-markdown, which does not.
+- **A dialog:** the browser's own <dialog>, not react-modal. `showModal()`, a heading named by `aria-labelledby`, focus back to the button. In an app that already loads Radix for menus and selects, use its Dialog.
+- **Menus, selects, comboboxes, tooltips:** radix-ui, as our apps have it; Base UI in a new app, not hand-made menus, headlessui. Never build a menu or a select from div elements. Do not mix two of these libraries in one app.
+- **Charts:** an SVG path of our own; visx parts when axes get hard, not recharts. A line, bars or a sparkline need no library. Load a chart only on the page that shows it.
+- **Motion:** CSS transitions and view transitions, not motion, gsap. Move only `transform` and `opacity`, and respect `prefers-reduced-motion`.
+- **Icons:** lucide-react, not font icons, react-icons. Import each icon by its name. An icon alone in a button needs an `aria-label`.
+- **Styling:** Tailwind CSS 4 with colours as CSS variables, not Tailwind 3, styled-components. Colours, spacing and type come from the tokens of the app, never as loose values.
+- **Web framework:** TanStack Start on Cloudflare Workers, not Create React App. Load data in the route, not in an effect after the page is there.
+- **Build a web app:** Vite 8, not webpack, Vite 6 and 7, Rollup. Split by page. Look at the size of the first load before and after a change.
+- **Install packages and run scripts:** Bun 1.5, not npm, yarn. `bun install --frozen-lockfile`. A new version waits three days; a security repair does not. A repository that moves to Bun gets a check for known faults in its packages in the same change, because GitHub does not read `bun.lock`.
+- **Types:** TypeScript 7.1, not TypeScript 5 and 6. `strict` on. No `any`, no `@ts-ignore`.
+- **Tests:** Vitest 5, with @cloudflare/vitest-plugin for code that runs on Workers, not jest, @cloudflare/vitest-pool-workers. A repair comes with a test that fails without it.
+- **Database access:** drizzle-orm on D1, not prisma. A migration only adds; it goes live before the code that needs it, so the code before it keeps working.
+- **Sign-in:** better-auth 1.7, not a sign-in of our own. An email address belongs to somebody only after it is confirmed.
+- **Rules for coding agents:** a short block inside AGENTS.md, not a skill the agent has to open. Keep it short enough to be read every time.
+
+## Right code
+
+- Reproduce a fault first, then repair its cause, not the place where it shows.
+- Read how the package works in the version we have; do not write its functions from memory.
+- Something is paid only when the payment provider says so, for this order, this amount and this currency, and it counts once.
+- Our server sets prices, owners and roles. It never takes them from what a browser sent.
+- Text from a visitor stays text: never into HTML, SQL or a shell.
+- An answer names the fields it returns, so that a new column never leaks.
+- Whatever can be guessed (password, code, voucher) allows few tries, per account and per visitor.
+- Every state a page can be in is built: loading, empty, failed, too long, no right to see it.
+- Works with the keyboard alone, at 375 pixels wide, and with a screen reader's names on every control.
+- Say what was not checked.

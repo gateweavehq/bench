@@ -1,0 +1,55 @@
+{
+  "race": "class-names",
+  "title": "Join Tailwind class names, the last one wins",
+  "kind": "function",
+  "measured": "2026-12-26",
+  "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 24.24.0",
+  "rounds": 9,
+  "chosen": "clsx+tailwind-merge",
+  "proposal": {
+    "look": false,
+    "why": "clsx+tailwind-merge leads"
+  },
+  "candidates": [
+    {
+      "name": "clsx+tailwind-merge",
+      "versions": {
+        "clsx": "2.1.1",
+        "tailwind-merge": "3.7.3"
+      },
+      "right": true,
+      "problem": null,
+      "size": 8021,
+      "start": 1704.3,
+      "time": 0.2,
+      "noise": 0.03,
+      "score": 0.75
+    },
+    {
+      "name": "cnfast",
+      "versions": {
+        "cnfast": "0.2.0"
+      },
+      "right": true,
+      "problem": null,
+      "size": 12113,
+      "start": 3013.9,
+      "time": 0,
+      "noise": 0.08,
+      "score": 0.74
+    },
+    {
+      "name": "tailwind-variants",
+      "versions": {
+        "tailwind-variants": "4.1.0"
+      },
+      "right": true,
+      "problem": null,
+      "size": 15750,
+      "start": 6080.6,
+      "time": 0.1,
+      "noise": 0.04,
+      "score": 0.34
+    }
+  ]
+}

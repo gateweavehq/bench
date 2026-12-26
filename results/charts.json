@@ -1,0 +1,74 @@
+{
+  "race": "charts",
+  "title": "Draw a line of 90 days",
+  "kind": "chart",
+  "measured": "2026-12-26",
+  "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 24.24.0",
+  "rounds": 9,
+  "chosen": "no-library",
+  "proposal": {
+    "look": false,
+    "why": "no-library leads"
+  },
+  "candidates": [
+    {
+      "name": "no-library",
+      "versions": {},
+      "right": true,
+      "problem": null,
+      "size": 297,
+      "time": 12300,
+      "noise": 0.13,
+      "score": 1
+    },
+    {
+      "name": "visx",
+      "versions": {
+        "@visx/scale": "4.0.0",
+        "@visx/shape": "4.0.0"
+      },
+      "right": true,
+      "problem": null,
+      "size": 13393,
+      "time": 14100,
+      "noise": 0.12,
+      "score": 0.39
+    },
+    {
+      "name": "chart.js",
+      "versions": {
+        "chart.js": "4.6.3"
+      },
+      "right": true,
+      "problem": null,
+      "size": 46101,
+      "time": 12000,
+      "noise": 0.12,
+      "score": 0.35
+    },
+    {
+      "name": "uplot",
+      "versions": {
+        "uplot": "1.6.32"
+      },
+      "right": true,
+      "problem": null,
+      "size": 21040,
+      "time": 24300,
+      "noise": 0.08,
+      "score": 0.2
+    },
+    {
+      "name": "recharts",
+      "versions": {
+        "recharts": "3.11.3"
+      },
+      "right": true,
+      "problem": null,
+      "size": 92417,
+      "time": 81000,
+      "noise": 0.11,
+      "score": 0.06
+    }
+  ]
+}

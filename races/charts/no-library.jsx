@@ -1,0 +1,2 @@
+// No library: one path and a few labels.
+export default ({ data }) => { const x = (v) => 30 + (v / (data.length - 1)) * 560, y = (v) => 180 - v * 1.7; return <svg width={600} height={200} role="img" aria-label="Line"><path fill="none" stroke="#246" d={data.map((d, i) => `${i ? "L" : "M"}${x(d.x).toFixed(1)} ${y(d.y).toFixed(1)}`).join("")} />{[0, 25, 50, 75, 100].map((t) => <text key={t} y={y(t)}>{t}</text>)}{[0, 15, 30, 45, 60, 75].map((t) => <text key={t} x={x(t)} y={196}>{t}</text>)}</svg>; };

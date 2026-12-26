@@ -1,0 +1,4 @@
+[install]
+# A new version waits three days before we take it.
+minimumReleaseAge = 259200
+ignoreScripts = true
