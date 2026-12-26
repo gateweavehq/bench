@@ -4,7 +4,7 @@ Written by gateweavehq/bench from what was measured. Do not edit it here: change
 
 ## Use
 
-- **Check data from forms and APIs:** valibot, not zod, yup, joi. Import as `import * as v from "valibot"`. Zod stays only on a server where another library asks for it, never in code a browser loads.
+- **Check data from forms and APIs:** valibot, not zod, yup, joi. Import as `import * as v from "valibot"`. Zod stays only on a server where another library asks for it, never in code a browser loads. Two traps: `v.object` also takes a list, and `minLength`/`maxLength` count an emoji twice, so refuse lists and count characters with one shared helper. Before you replace a schema, record what the old one answers and compare.
 - **Join Tailwind class names:** clsx + tailwind-merge, not classnames, tailwind-variants. One `cn()` helper per app.
 - **Dates without a clock time:** the platform: UTC days and Intl, not moment, luxon, dayjs, date-fns. A calendar date is a `YYYY-MM-DD` string. Count days in UTC, write them with `Intl.DateTimeFormat` and `timeZone: "UTC"`. Temporal once every browser we support has it.
 - **Turn Markdown into HTML:** marked, on the server, not showdown, markdown-it. marked lets HTML through: use it only for text we wrote ourselves. Text by anybody else goes through react-markdown, which does not.
@@ -18,6 +18,8 @@ Written by gateweavehq/bench from what was measured. Do not edit it here: change
 - **Build a web app:** Vite 8, not webpack, Vite 6 and 7, Rollup. Split by page. Look at the size of the first load before and after a change.
 - **Install packages and run scripts:** Bun 1.5, not npm, yarn. `bun install --frozen-lockfile`. A new version waits three days; a security repair does not. A repository that moves to Bun gets a check for known faults in its packages in the same change, because GitHub does not read `bun.lock`.
 - **Types:** TypeScript 7.1, not TypeScript 5 and 6. `strict` on. No `any`, no `@ts-ignore`.
+- **Find faults in code without running it:** Oxlint, with type-aware rules, not ESLint, Biome's linter. Hooks, accessibility and promises nobody waits for are errors, not warnings.
+- **Format code:** Biome, as our apps have it, not Prettier. The formatter decides; nobody discusses spaces.
 - **Tests:** Vitest 5, with @cloudflare/vitest-plugin for code that runs on Workers, not jest, @cloudflare/vitest-pool-workers. A repair comes with a test that fails without it.
 - **Database access:** drizzle-orm on D1, not prisma. A migration only adds; it goes live before the code that needs it, so the code before it keeps working.
 - **Sign-in:** better-auth 1.7, not a sign-in of our own. An email address belongs to somebody only after it is confirmed.

@@ -1,24 +1,237 @@
 {
   "about": "What we use for each need, and why. status: measured (a race here decided), read (decided from the sources named), open (we use it, nobody has measured it yet).",
   "choices": [
-    { "need": "Check data from forms and APIs", "kind": "library", "race": "validators", "use_in_race": "valibot", "use": "valibot", "instead_of": ["zod", "yup", "joi"], "status": "measured", "rule": "Import as `import * as v from \"valibot\"`. Zod stays only on a server where another library asks for it, never in code a browser loads.", "why": "The smallest and the quickest to start where making code at run time is forbidden, as on Cloudflare Workers." },
-    { "need": "Join Tailwind class names", "kind": "library", "race": "class-names", "use_in_race": "clsx+tailwind-merge", "use": "clsx + tailwind-merge", "instead_of": ["classnames", "tailwind-variants"], "status": "measured", "rule": "One `cn()` helper per app.", "why": "The others run faster by a tenth of a microsecond and cost a visitor more to load." },
-    { "need": "Dates without a clock time", "kind": "library", "race": "dates", "use_in_race": "no-library", "use": "the platform: UTC days and Intl", "instead_of": ["moment", "luxon", "dayjs", "date-fns"], "status": "measured", "rule": "A calendar date is a `YYYY-MM-DD` string. Count days in UTC, write them with `Intl.DateTimeFormat` and `timeZone: \"UTC\"`. Temporal once every browser we support has it.", "why": "Nothing to load, and no time zone can move the day." },
-    { "need": "Turn Markdown into HTML", "kind": "library", "race": "markdown", "use_in_race": "marked", "use": "marked, on the server", "instead_of": ["showdown", "markdown-it"], "status": "measured", "rule": "marked lets HTML through: use it only for text we wrote ourselves. Text by anybody else goes through react-markdown, which does not.", "why": "The smallest of the four. For text by others safety counts before size." },
-    { "need": "A dialog", "kind": "ui", "race": "dialog", "use_in_race": "native", "use": "the browser's own <dialog>", "instead_of": ["react-modal"], "status": "measured", "rule": "`showModal()`, a heading named by `aria-labelledby`, focus back to the button. In an app that already loads Radix for menus and selects, use its Dialog.", "why": "All four pass the keyboard and screen reader checks; this one costs nothing to load." },
-    { "need": "Menus, selects, comboboxes, tooltips", "kind": "ui", "use": "radix-ui, as our apps have it; Base UI in a new app", "instead_of": ["hand-made menus", "headlessui"], "status": "read", "rule": "Never build a menu or a select from div elements. Do not mix two of these libraries in one app.", "why": "shadcn/ui starts new projects with Base UI since July 2026; Radix is still looked after, so nothing has to move.", "source": "https://blog.openreplay.com/shadcn-ui-radix-base-ui-switch/" },
-    { "need": "Charts", "kind": "ui", "race": "charts", "use_in_race": "no-library", "use": "an SVG path of our own; visx parts when axes get hard", "instead_of": ["recharts"], "status": "measured", "rule": "A line, bars or a sparkline need no library. Load a chart only on the page that shows it.", "why": "recharts is by far the heaviest and the slowest of the five." },
-    { "need": "Motion", "kind": "ui", "use": "CSS transitions and view transitions", "instead_of": ["motion", "gsap"], "status": "open", "rule": "Move only `transform` and `opacity`, and respect `prefers-reduced-motion`.", "why": "Needs no script; a library must first show what CSS cannot do." },
-    { "need": "Icons", "kind": "ui", "use": "lucide-react", "instead_of": ["font icons", "react-icons"], "status": "open", "rule": "Import each icon by its name. An icon alone in a button needs an `aria-label`.", "why": "One set in all our apps." },
-    { "need": "Styling", "kind": "ui", "use": "Tailwind CSS 4 with colours as CSS variables", "instead_of": ["Tailwind 3", "styled-components"], "status": "open", "rule": "Colours, spacing and type come from the tokens of the app, never as loose values.", "why": "No script at run time." },
-    { "need": "Web framework", "kind": "architecture", "use": "TanStack Start on Cloudflare Workers", "instead_of": ["Create React App"], "status": "read", "rule": "Load data in the route, not in an effect after the page is there.", "why": "Typed routes, server rendering, and it runs on Workers." },
-    { "need": "Build a web app", "kind": "architecture", "use": "Vite 8", "instead_of": ["webpack", "Vite 6 and 7", "Rollup"], "status": "read", "rule": "Split by page. Look at the size of the first load before and after a change.", "why": "It bundles in Rust now. Bun's own bundler cannot build TanStack Start yet.", "source": "https://github.com/TanStack/router/pull/8804" },
-    { "need": "Install packages and run scripts", "kind": "architecture", "use": "Bun 1.5", "instead_of": ["npm", "yarn"], "status": "read", "rule": "`bun install --frozen-lockfile`. A new version waits three days; a security repair does not. A repository that moves to Bun gets a check for known faults in its packages in the same change, because GitHub does not read `bun.lock`.", "why": "Installs took a half to a twentieth of the time in our repositories." },
-    { "need": "Types", "kind": "architecture", "use": "TypeScript 7.1", "instead_of": ["TypeScript 5 and 6"], "status": "read", "rule": "`strict` on. No `any`, no `@ts-ignore`.", "why": "The native compiler; our checks run in a fraction of the time." },
-    { "need": "Tests", "kind": "architecture", "use": "Vitest 5, with @cloudflare/vitest-plugin for code that runs on Workers", "instead_of": ["jest", "@cloudflare/vitest-pool-workers"], "status": "open", "rule": "A repair comes with a test that fails without it.", "why": "Tests run in the runtime the code runs in." },
-    { "need": "Database access", "kind": "architecture", "use": "drizzle-orm on D1", "instead_of": ["prisma"], "status": "open", "rule": "A migration only adds; it goes live before the code that needs it, so the code before it keeps working.", "why": "Small, typed, and the SQL stays visible." },
-    { "need": "Sign-in", "kind": "architecture", "use": "better-auth 1.7", "instead_of": ["a sign-in of our own"], "status": "open", "rule": "An email address belongs to somebody only after it is confirmed.", "why": "Passkeys and a second factor are part of it." },
-    { "need": "Rules for coding agents", "kind": "architecture", "use": "a short block inside AGENTS.md", "instead_of": ["a skill the agent has to open"], "status": "read", "rule": "Keep it short enough to be read every time.", "why": "In Vercel's test 100 % of the tasks passed with the text in AGENTS.md and at most 79 % with a skill, which was often never opened.", "source": "https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals" }
+    { "need": "Check data from forms and APIs",
+      "kind": "library",
+      "race": "validators",
+      "use_in_race": "valibot",
+      "use": "valibot",
+      "instead_of": [
+        "zod",
+        "yup",
+        "joi"
+      ],
+      "status": "measured",
+      "rule": "Import as `import * as v from \"valibot\"`. Zod stays only on a server where another library asks for it, never in code a browser loads. Two traps: `v.object` also takes a list, and `minLength`/`maxLength` count an emoji twice, so refuse lists and count characters with one shared helper. Before you replace a schema, record what the old one answers and compare.",
+      "why": "The smallest and the quickest to start where making code at run time is forbidden, as on Cloudflare Workers."
+    },
+    { "need": "Join Tailwind class names",
+      "kind": "library",
+      "race": "class-names",
+      "use_in_race": "clsx+tailwind-merge",
+      "use": "clsx + tailwind-merge",
+      "instead_of": [
+        "classnames",
+        "tailwind-variants"
+      ],
+      "status": "measured",
+      "rule": "One `cn()` helper per app.",
+      "why": "The others run faster by a tenth of a microsecond and cost a visitor more to load."
+    },
+    { "need": "Dates without a clock time",
+      "kind": "library",
+      "race": "dates",
+      "use_in_race": "no-library",
+      "use": "the platform: UTC days and Intl",
+      "instead_of": [
+        "moment",
+        "luxon",
+        "dayjs",
+        "date-fns"
+      ],
+      "status": "measured",
+      "rule": "A calendar date is a `YYYY-MM-DD` string. Count days in UTC, write them with `Intl.DateTimeFormat` and `timeZone: \"UTC\"`. Temporal once every browser we support has it.",
+      "why": "Nothing to load, and no time zone can move the day."
+    },
+    { "need": "Turn Markdown into HTML",
+      "kind": "library",
+      "race": "markdown",
+      "use_in_race": "marked",
+      "use": "marked, on the server",
+      "instead_of": [
+        "showdown",
+        "markdown-it"
+      ],
+      "status": "measured",
+      "rule": "marked lets HTML through: use it only for text we wrote ourselves. Text by anybody else goes through react-markdown, which does not.",
+      "why": "The smallest of the four. For text by others safety counts before size."
+    },
+    { "need": "A dialog",
+      "kind": "ui",
+      "race": "dialog",
+      "use_in_race": "native",
+      "use": "the browser's own <dialog>",
+      "instead_of": [
+        "react-modal"
+      ],
+      "status": "measured",
+      "rule": "`showModal()`, a heading named by `aria-labelledby`, focus back to the button. In an app that already loads Radix for menus and selects, use its Dialog.",
+      "why": "All four pass the keyboard and screen reader checks; this one costs nothing to load."
+    },
+    { "need": "Menus, selects, comboboxes, tooltips",
+      "kind": "ui",
+      "use": "radix-ui, as our apps have it; Base UI in a new app",
+      "instead_of": [
+        "hand-made menus",
+        "headlessui"
+      ],
+      "status": "read",
+      "rule": "Never build a menu or a select from div elements. Do not mix two of these libraries in one app.",
+      "why": "shadcn/ui starts new projects with Base UI since July 2026; Radix is still looked after, so nothing has to move.",
+      "source": "https://blog.openreplay.com/shadcn-ui-radix-base-ui-switch/"
+    },
+    { "need": "Charts",
+      "kind": "ui",
+      "race": "charts",
+      "use_in_race": "no-library",
+      "use": "an SVG path of our own; visx parts when axes get hard",
+      "instead_of": [
+        "recharts"
+      ],
+      "status": "measured",
+      "rule": "A line, bars or a sparkline need no library. Load a chart only on the page that shows it.",
+      "why": "recharts is by far the heaviest and the slowest of the five."
+    },
+    { "need": "Motion",
+      "kind": "ui",
+      "use": "CSS transitions and view transitions",
+      "instead_of": [
+        "motion",
+        "gsap"
+      ],
+      "status": "open",
+      "rule": "Move only `transform` and `opacity`, and respect `prefers-reduced-motion`.",
+      "why": "Needs no script; a library must first show what CSS cannot do."
+    },
+    { "need": "Icons",
+      "kind": "ui",
+      "use": "lucide-react",
+      "instead_of": [
+        "font icons",
+        "react-icons"
+      ],
+      "status": "open",
+      "rule": "Import each icon by its name. An icon alone in a button needs an `aria-label`.",
+      "why": "One set in all our apps."
+    },
+    { "need": "Styling",
+      "kind": "ui",
+      "use": "Tailwind CSS 4 with colours as CSS variables",
+      "instead_of": [
+        "Tailwind 3",
+        "styled-components"
+      ],
+      "status": "open",
+      "rule": "Colours, spacing and type come from the tokens of the app, never as loose values.",
+      "why": "No script at run time."
+    },
+    { "need": "Web framework",
+      "kind": "architecture",
+      "use": "TanStack Start on Cloudflare Workers",
+      "instead_of": [
+        "Create React App"
+      ],
+      "status": "read",
+      "rule": "Load data in the route, not in an effect after the page is there.",
+      "why": "Typed routes, server rendering, and it runs on Workers."
+    },
+    { "need": "Build a web app",
+      "kind": "architecture",
+      "use": "Vite 8",
+      "instead_of": [
+        "webpack",
+        "Vite 6 and 7",
+        "Rollup"
+      ],
+      "status": "read",
+      "rule": "Split by page. Look at the size of the first load before and after a change.",
+      "why": "It bundles in Rust now. Bun's own bundler cannot build TanStack Start yet.",
+      "source": "https://github.com/TanStack/router/pull/8804"
+    },
+    { "need": "Install packages and run scripts",
+      "kind": "architecture",
+      "use": "Bun 1.5",
+      "instead_of": [
+        "npm",
+        "yarn"
+      ],
+      "status": "read",
+      "rule": "`bun install --frozen-lockfile`. A new version waits three days; a security repair does not. A repository that moves to Bun gets a check for known faults in its packages in the same change, because GitHub does not read `bun.lock`.",
+      "why": "Installs took a half to a twentieth of the time in our repositories."
+    },
+    { "need": "Types",
+      "kind": "architecture",
+      "use": "TypeScript 7.1",
+      "instead_of": [
+        "TypeScript 5 and 6"
+      ],
+      "status": "read",
+      "rule": "`strict` on. No `any`, no `@ts-ignore`.",
+      "why": "The native compiler; our checks run in a fraction of the time."
+    },
+    { "need": "Find faults in code without running it",
+      "kind": "architecture",
+      "use": "Oxlint, with type-aware rules",
+      "instead_of": [
+        "ESLint",
+        "Biome's linter"
+      ],
+      "status": "open",
+      "rule": "Hooks, accessibility and promises nobody waits for are errors, not warnings.",
+      "why": "On one of our apps it took a third of the time of Biome with as many rules, and found all of 14 planted faults to its 13. A race here is on its way."
+    },
+    { "need": "Format code",
+      "kind": "architecture",
+      "use": "Biome, as our apps have it",
+      "instead_of": [
+        "Prettier"
+      ],
+      "status": "open",
+      "rule": "The formatter decides; nobody discusses spaces.",
+      "why": "Oxfmt was twice as fast, but it is still before version 1 and would rewrite many files. We look again at 1.0."
+    },
+    { "need": "Tests",
+      "kind": "architecture",
+      "use": "Vitest 5, with @cloudflare/vitest-plugin for code that runs on Workers",
+      "instead_of": [
+        "jest",
+        "@cloudflare/vitest-pool-workers"
+      ],
+      "status": "open",
+      "rule": "A repair comes with a test that fails without it.",
+      "why": "Tests run in the runtime the code runs in."
+    },
+    { "need": "Database access",
+      "kind": "architecture",
+      "use": "drizzle-orm on D1",
+      "instead_of": [
+        "prisma"
+      ],
+      "status": "open",
+      "rule": "A migration only adds; it goes live before the code that needs it, so the code before it keeps working.",
+      "why": "Small, typed, and the SQL stays visible."
+    },
+    { "need": "Sign-in",
+      "kind": "architecture",
+      "use": "better-auth 1.7",
+      "instead_of": [
+        "a sign-in of our own"
+      ],
+      "status": "open",
+      "rule": "An email address belongs to somebody only after it is confirmed.",
+      "why": "Passkeys and a second factor are part of it."
+    },
+    { "need": "Rules for coding agents",
+      "kind": "architecture",
+      "use": "a short block inside AGENTS.md",
+      "instead_of": [
+        "a skill the agent has to open"
+      ],
+      "status": "read",
+      "rule": "Keep it short enough to be read every time.",
+      "why": "In Vercel's test 100 % of the tasks passed with the text in AGENTS.md and at most 79 % with a skill, which was often never opened.",
+      "source": "https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals"
+    }
   ],
   "right_code": [
     "Reproduce a fault first, then repair its cause, not the place where it shows.",

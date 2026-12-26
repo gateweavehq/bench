@@ -37,6 +37,8 @@ Which library, tool and way of building do we choose at Gateweave, and why? This
 | Build a web app | **Vite 8** | webpack, Vite 6 and 7, Rollup | It bundles in Rust now. Bun's own bundler cannot build TanStack Start yet. | [source](https://github.com/TanStack/router/pull/8804) |
 | Install packages and run scripts | **Bun 1.5** | npm, yarn | Installs took a half to a twentieth of the time in our repositories. | our own use |
 | Types | **TypeScript 7.1** | TypeScript 5 and 6 | The native compiler; our checks run in a fraction of the time. | our own use |
+| Find faults in code without running it | **Oxlint, with type-aware rules** | ESLint, Biome's linter | On one of our apps it took a third of the time of Biome with as many rules, and found all of 14 planted faults to its 13. A race here is on its way. | not measured yet |
+| Format code | **Biome, as our apps have it** | Prettier | Oxfmt was twice as fast, but it is still before version 1 and would rewrite many files. We look again at 1.0. | not measured yet |
 | Tests | **Vitest 5, with @cloudflare/vitest-plugin for code that runs on Workers** | jest, @cloudflare/vitest-pool-workers | Tests run in the runtime the code runs in. | not measured yet |
 | Database access | **drizzle-orm on D1** | prisma | Small, typed, and the SQL stays visible. | not measured yet |
 | Sign-in | **better-auth 1.7** | a sign-in of our own | Passkeys and a second factor are part of it. | not measured yet |
