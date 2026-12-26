@@ -3,7 +3,7 @@
   "title": "Open a dialog",
   "kind": "dialog",
   "measured": "2026-12-26",
-  "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 24.24.0",
+  "machine": "AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0",
   "rounds": 9,
   "chosen": "native",
   "proposal": {
@@ -17,8 +17,8 @@
       "right": true,
       "problem": null,
       "size": 246,
-      "time": 6700,
-      "noise": 0.09,
+      "time": 3000,
+      "noise": 0.17,
       "score": 1
     },
     {
@@ -29,9 +29,9 @@
       "right": true,
       "problem": null,
       "size": 16161,
-      "time": 18900,
-      "noise": 0.1,
-      "score": 0.17
+      "time": 14900,
+      "noise": 0.09,
+      "score": 0.12
     },
     {
       "name": "base-ui",
@@ -41,9 +41,9 @@
       "right": true,
       "problem": null,
       "size": 22629,
-      "time": 18300,
-      "noise": 0.07,
-      "score": 0.16
+      "time": 15500,
+      "noise": 0.09,
+      "score": 0.1
     },
     {
       "name": "react-aria",
@@ -53,9 +53,9 @@
       "right": true,
       "problem": null,
       "size": 25766,
-      "time": 21100,
-      "noise": 0.17,
-      "score": 0.14
+      "time": 13700,
+      "noise": 0.04,
+      "score": 0.1
     }
   ]
 }

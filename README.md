@@ -52,68 +52,68 @@ Size counts for half of the score, start and run time for a quarter each. The be
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **no-library** | 1 | 0.3 kB |  | 12.3 ms | yes |
-| visx 4.0.0, 4.0.0 | 0.39 | 13.1 kB |  | 14.1 ms | yes |
-| chart.js 4.6.3 | 0.35 | 45.0 kB |  | 12.0 ms | yes |
-| uplot 1.6.32 | 0.2 | 20.5 kB |  | 24.3 ms | yes |
-| recharts 3.11.3 | 0.06 | 90.3 kB |  | 81.0 ms | yes |
+| **no-library** | 1 | 0.3 kB |  | 14.9 ms | yes |
+| visx 4.0.0, 4.0.0 | 0.39 | 13.1 kB |  | 13.1 ms | yes |
+| chart.js 4.6.3 | 0.35 | 45.0 kB |  | 14.2 ms | yes |
+| uplot 1.6.32 | 0.22 | 20.5 kB |  | 24.4 ms | yes |
+| recharts 3.11.3 | 0.06 | 90.3 kB |  | 93.2 ms | yes |
 
-Measured 2026-12-26, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 24.24.0. no-library leads.
+Measured 2026-12-26, 9 rounds, AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0. no-library leads.
 
 ### Join Tailwind class names, the last one wins
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **clsx+tailwind-merge** 2.1.1, 3.7.3 | 0.75 | 7.8 kB | 1.7 ms | 0.2 µs | yes |
-| cnfast 0.2.0 | 0.74 | 11.8 kB | 3.0 ms | 0 µs | yes |
-| tailwind-variants 4.1.0 | 0.34 | 15.4 kB | 6.1 ms | 0.1 µs | yes |
+| **clsx+tailwind-merge** 2.1.1, 3.7.3 | 0.75 | 7.8 kB | 2.0 ms | 0.2 µs | yes |
+| cnfast 0.2.0 | 0.75 | 11.8 kB | 3.4 ms | 0 µs | yes |
+| tailwind-variants 4.1.0 | 0.35 | 15.4 kB | 6.6 ms | 0.1 µs | yes |
 
-Measured 2026-12-26, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 24.24.0. clsx+tailwind-merge leads.
+Measured 2026-12-26, 9 rounds, AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0. clsx+tailwind-merge leads.
 
 ### Work with a calendar date
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **no-library** | 0.77 | 0.2 kB | 20.4 ms | 2.6 µs | yes |
-| dayjs 1.11.23 | 0.46 | 3.1 kB | 1.3 ms | 9.7 µs | yes |
-| date-fns 4.4.0 | 0.31 | 6.0 kB | 1.9 ms | 12.2 µs | yes |
-| luxon 3.7.2 | 0.13 | 19.3 kB | 3.7 ms | 41.1 µs | yes |
+| **no-library** | 0.77 | 0.2 kB | 14.8 ms | 1.9 µs | yes |
+| dayjs 1.11.23 | 0.45 | 3.1 kB | 1.5 ms | 8 µs | yes |
+| date-fns 4.4.0 | 0.33 | 6.0 kB | 1.9 ms | 9.9 µs | yes |
+| luxon 3.7.2 | 0.13 | 19.3 kB | 3.9 ms | 38.3 µs | yes |
 
-Measured 2026-12-26, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 24.24.0. no-library leads.
+Measured 2026-12-26, 9 rounds, AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0. no-library leads.
 
 ### Open a dialog
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **native** | 1 | 0.2 kB |  | 6.7 ms | yes |
-| radix-ui 1.9.1 | 0.17 | 15.8 kB |  | 18.9 ms | yes |
-| base-ui 1.10.0 | 0.16 | 22.1 kB |  | 18.3 ms | yes |
-| react-aria 1.23.0 | 0.14 | 25.2 kB |  | 21.1 ms | yes |
+| **native** | 1 | 0.2 kB |  | 3.0 ms | yes |
+| radix-ui 1.9.1 | 0.12 | 15.8 kB |  | 14.9 ms | yes |
+| base-ui 1.10.0 | 0.1 | 22.1 kB |  | 15.5 ms | yes |
+| react-aria 1.23.0 | 0.1 | 25.2 kB |  | 13.7 ms | yes |
 
-Measured 2026-12-26, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 24.24.0. native leads.
+Measured 2026-12-26, 9 rounds, AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0. native leads.
 
 ### Turn Markdown into HTML
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **marked** 18.4.4 | 0.73 | 18.8 kB | 18.6 ms | 47.3 µs | yes |
-| markdown-it 15.2.0 | 0.69 | 36.5 kB | 6.9 ms | 31 µs | yes |
-| micromark 4.0.3 | 0.67 | 23.4 kB | 5.0 ms | 404.6 µs | yes |
-| react-markdown 10.1.0 | 0.26 | 41.9 kB | 54.2 ms | 930.3 µs | yes |
+| **marked** 18.4.4 | 0.76 | 18.8 kB | 12.8 ms | 43.8 µs | yes |
+| markdown-it 15.2.0 | 0.69 | 36.5 kB | 6.6 ms | 30.5 µs | yes |
+| micromark 4.0.3 | 0.68 | 23.4 kB | 4.5 ms | 374.1 µs | yes |
+| react-markdown 10.1.0 | 0.27 | 41.9 kB | 45.2 ms | 761.5 µs | yes |
 
-Measured 2026-12-26, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 24.24.0. marked leads.
+Measured 2026-12-26, 9 rounds, AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0. marked leads.
 
 ### Check data from a form or an API
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **valibot** 1.6.0 | 0.86 | 1.8 kB | 1.1 ms | 1.4 µs | yes |
-| zod-mini 4.6.7 | 0.3 | 6.2 kB | 4.0 ms | 4.1 µs | yes |
-| arktype 3.0.11 | 0.27 | 109.4 kB | 26.2 ms | 0.6 µs | yes |
-| typebox 1.4.12 | 0.08 | 30.4 kB | 12.9 ms | 9.7 µs | yes |
-| zod 4.6.7 | 0.07 | 74.9 kB | 24.5 ms | 3.6 µs | yes |
+| **valibot** 1.6.0 | 0.85 | 1.8 kB | 1.1 ms | 1.2 µs | yes |
+| zod-mini 4.6.7 | 0.28 | 6.2 kB | 4.7 ms | 4.2 µs | yes |
+| arktype 3.0.11 | 0.27 | 109.4 kB | 26.9 ms | 0.5 µs | yes |
+| typebox 1.4.12 | 0.08 | 30.4 kB | 12.7 ms | 10.3 µs | yes |
+| zod 4.6.7 | 0.06 | 74.9 kB | 27.5 ms | 3.9 µs | yes |
 
-Measured 2026-12-26, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 24.24.0. valibot leads.
+Measured 2026-12-26, 9 rounds, AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0. valibot leads.
 <!-- races:end -->
 
 ### Packages to be careful with

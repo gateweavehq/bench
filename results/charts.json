@@ -3,7 +3,7 @@
   "title": "Draw a line of 90 days",
   "kind": "chart",
   "measured": "2026-12-26",
-  "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 24.24.0",
+  "machine": "AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0",
   "rounds": 9,
   "chosen": "no-library",
   "proposal": {
@@ -17,8 +17,8 @@
       "right": true,
       "problem": null,
       "size": 297,
-      "time": 12300,
-      "noise": 0.13,
+      "time": 14900,
+      "noise": 0.09,
       "score": 1
     },
     {
@@ -30,8 +30,8 @@
       "right": true,
       "problem": null,
       "size": 13393,
-      "time": 14100,
-      "noise": 0.12,
+      "time": 13100,
+      "noise": 0.06,
       "score": 0.39
     },
     {
@@ -42,8 +42,8 @@
       "right": true,
       "problem": null,
       "size": 46101,
-      "time": 12000,
-      "noise": 0.12,
+      "time": 14200,
+      "noise": 1.15,
       "score": 0.35
     },
     {
@@ -54,9 +54,9 @@
       "right": true,
       "problem": null,
       "size": 21040,
-      "time": 24300,
-      "noise": 0.08,
-      "score": 0.2
+      "time": 24400,
+      "noise": 0.1,
+      "score": 0.22
     },
     {
       "name": "recharts",
@@ -66,8 +66,8 @@
       "right": true,
       "problem": null,
       "size": 92417,
-      "time": 81000,
-      "noise": 0.11,
+      "time": 93200,
+      "noise": 0.04,
       "score": 0.06
     }
   ]

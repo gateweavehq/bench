@@ -3,7 +3,7 @@
   "title": "Turn Markdown into HTML",
   "kind": "function",
   "measured": "2026-12-26",
-  "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 24.24.0",
+  "machine": "AMD EPYC 7763 64-Core Processor, linux, Node 24.24.0",
   "rounds": 9,
   "chosen": "marked",
   "proposal": {
@@ -19,10 +19,10 @@
       "right": true,
       "problem": null,
       "size": 19218,
-      "start": 18587.2,
-      "time": 47.3,
-      "noise": 0.07,
-      "score": 0.73
+      "start": 12767,
+      "time": 43.8,
+      "noise": 0.01,
+      "score": 0.76
     },
     {
       "name": "markdown-it",
@@ -32,9 +32,9 @@
       "right": true,
       "problem": null,
       "size": 37404,
-      "start": 6945.6,
-      "time": 31,
-      "noise": 0.05,
+      "start": 6562,
+      "time": 30.5,
+      "noise": 0.03,
       "score": 0.69
     },
     {
@@ -45,10 +45,10 @@
       "right": true,
       "problem": null,
       "size": 23962,
-      "start": 4984.5,
-      "time": 404.6,
-      "noise": 0.09,
-      "score": 0.67
+      "start": 4548.4,
+      "time": 374.1,
+      "noise": 0.02,
+      "score": 0.68
     },
     {
       "name": "react-markdown",
@@ -58,10 +58,10 @@
       "right": true,
       "problem": null,
       "size": 42893,
-      "start": 54159,
-      "time": 930.3,
-      "noise": 0.12,
-      "score": 0.26
+      "start": 45205.8,
+      "time": 761.5,
+      "noise": 0.01,
+      "score": 0.27
     }
   ]
 }
