@@ -2,8 +2,8 @@
   "race": "agent-browsers",
   "kind": "agent-browser",
   "title": "A browser for an agent to drive",
-  "measured": "2026-12-26",
-  "machine": "AMD EPYC 9V45 96-Core Processor, linux, Node 24.24.0",
+  "measured": "2026-12-28",
+  "machine": "AMD EPYC 9V74 80-Core Processor, linux, Node 26.15.0",
   "rounds": 5,
   "pages": 100,
   "tabs": 8,
@@ -26,9 +26,9 @@
       "version": "v0.2.9",
       "can": 10,
       "of": 10,
-      "start": 40.5,
-      "pages": 100.3,
-      "memory": 73.1,
+      "start": 40.3,
+      "pages": 89.7,
+      "memory": 73.4,
       "problem": null,
       "missing": []
     },
@@ -37,9 +37,9 @@
       "version": "Google Chrome 159.0.8154.58",
       "can": 10,
       "of": 10,
-      "start": 614,
-      "pages": 23.4,
-      "memory": 970.5,
+      "start": 668.6,
+      "pages": 23.2,
+      "memory": 962.4,
       "problem": null,
       "missing": []
     },
@@ -48,9 +48,9 @@
       "version": "v0.1.0-pre.25",
       "can": 10,
       "of": 10,
-      "start": 596.5,
-      "pages": 19,
-      "memory": 1266,
+      "start": 718.8,
+      "pages": 17.9,
+      "memory": 1270.1,
       "problem": null,
       "missing": []
     },
@@ -59,8 +59,8 @@
       "version": "1.0.10",
       "can": 7,
       "of": 10,
-      "start": 32.8,
-      "pages": 244.4,
+      "start": 35.1,
+      "pages": 237.9,
       "memory": 56.4,
       "problem": null,
       "missing": [
@@ -83,12 +83,12 @@
     {
       "name": "playwright-core",
       "version": "1.66.1",
-      "time": 189.7
+      "time": 185.2
     },
     {
       "name": "puppeteer-core",
       "version": "26.3.0",
-      "time": 157.9
+      "time": 163.9
     }
   ]
 }
