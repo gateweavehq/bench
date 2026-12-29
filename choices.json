@@ -16,8 +16,10 @@
       "why": "The smallest and the quickest to start where making code at run time is forbidden, as on Cloudflare Workers.",
       "measured_names": [
         "arktype",
+        "joi",
         "typebox",
         "valibot",
+        "yup",
         "zod",
         "zod-mini"
       ]
@@ -35,6 +37,8 @@
       "rule": "One `cn()` helper per app.",
       "why": "The others run faster by a tenth of a microsecond and cost a visitor more to load.",
       "measured_names": [
+        "classnames",
+        "classnames+tailwind-merge",
         "clsx",
         "clsx+tailwind-merge",
         "cnfast",
@@ -60,6 +64,7 @@
         "date-fns",
         "dayjs",
         "luxon",
+        "moment",
         "no-library"
       ]
     },
@@ -74,7 +79,10 @@
       ],
       "status": "measured",
       "rule": "marked lets HTML through: use it only for text we wrote ourselves. Text by anybody else goes through react-markdown, which does not.",
-      "why": "The smallest of the four. For text by others safety counts before size.",
+      "why": "The smallest of four measured renderers. Only use it with team-authored text. Showdown has no direct measurement.",
+      "unmeasured": {
+        "showdown": "The audited release has unresolved advisories. Check BENCHMARKS.md before adding it."
+      },
       "measured_names": [
         "markdown-it",
         "marked",
@@ -189,7 +197,8 @@
         "native",
         "radix-ui",
         "react-aria",
-        "react-aria-components"
+        "react-aria-components",
+        "react-modal"
       ]
     },
     { "need": "Menus, selects, comboboxes, tooltips",

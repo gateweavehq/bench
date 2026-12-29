@@ -2,8 +2,8 @@
   "race": "dialog",
   "title": "Open a dialog",
   "kind": "dialog",
-  "measured": "2026-12-28",
-  "machine": "AMD EPYC 9V74 80-Core Processor, linux, Node 26.15.0",
+  "measured": "2026-12-29",
+  "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1",
   "rounds": 9,
   "chosen": "native",
   "proposal": {
@@ -17,15 +17,33 @@
       "right": true,
       "problem": null,
       "size": 246,
-      "time": 2100,
-      "noise": 0.19,
+      "time": 6000,
+      "noise": 0.1,
       "engines": {
-        "chrome": 2100,
-        "phone": 9000,
-        "firefox": 3000,
-        "webkit": 4000
+        "chrome": 6000,
+        "phone": 35900,
+        "firefox": 5000,
+        "webkit": 3000
       },
       "score": 1
+    },
+    {
+      "name": "react-modal",
+      "versions": {
+        "react-modal": "3.16.3"
+      },
+      "right": true,
+      "problem": null,
+      "size": 7979,
+      "time": 8200,
+      "noise": 0.07,
+      "engines": {
+        "chrome": 8200,
+        "phone": 53600,
+        "firefox": 7000,
+        "webkit": 7000
+      },
+      "score": 0.34
     },
     {
       "name": "radix-ui",
@@ -35,33 +53,15 @@
       "right": true,
       "problem": null,
       "size": 16161,
-      "time": 12500,
-      "noise": 0.14,
+      "time": 16000,
+      "noise": 0.13,
       "engines": {
-        "chrome": 12500,
-        "phone": 43700,
-        "firefox": 12000,
-        "webkit": 19000
+        "chrome": 16000,
+        "phone": 107000,
+        "firefox": 19000,
+        "webkit": 18000
       },
-      "score": 0.11
-    },
-    {
-      "name": "base-ui",
-      "versions": {
-        "@base-ui/react": "1.10.0"
-      },
-      "right": true,
-      "problem": null,
-      "size": 22629,
-      "time": 13800,
-      "noise": 0.08,
-      "engines": {
-        "chrome": 13800,
-        "phone": 47500,
-        "firefox": 12000,
-        "webkit": 19000
-      },
-      "score": 0.09
+      "score": 0.17
     },
     {
       "name": "react-aria",
@@ -71,15 +71,33 @@
       "right": true,
       "problem": null,
       "size": 25766,
-      "time": 11100,
+      "time": 16200,
+      "noise": 0.07,
+      "engines": {
+        "chrome": 16200,
+        "phone": 106900,
+        "firefox": 19000,
+        "webkit": 21000
+      },
+      "score": 0.16
+    },
+    {
+      "name": "base-ui",
+      "versions": {
+        "@base-ui/react": "1.10.0"
+      },
+      "right": true,
+      "problem": null,
+      "size": 22629,
+      "time": 18700,
       "noise": 0.09,
       "engines": {
-        "chrome": 11100,
-        "phone": 43800,
-        "firefox": 11000,
-        "webkit": 19000
+        "chrome": 18700,
+        "phone": 105600,
+        "firefox": 17000,
+        "webkit": 44000
       },
-      "score": 0.09
+      "score": 0.14
     }
   ]
 }

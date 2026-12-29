@@ -5,7 +5,7 @@ From a clean checkout run the following commands. Use the same Node release, bro
 ```sh
 bun install --frozen-lockfile
 ./node_modules/.bin/playwright-core install firefox webkit
-BENCH_ENGINES=chrome,phone,firefox,webkit bun run race csv-rows query-values group-records graphemes version-order icons
+BENCH_ENGINES=chrome,phone,firefox,webkit bun run race csv-rows query-values group-records graphemes version-order icons validators class-names dates markdown dialog
 bun run readme
 bun run test
 ```
@@ -34,3 +34,13 @@ Incorrect candidates score zero. The reference choice can differ from the fastes
 A package can appear in the results without being the current choice. Use the exact name in `measured_names` on each measured row of `choices.json`. This includes the names of the candidates, their direct packages and entries that failed a fixture. A name can match more than one task.
 
 Check the result at the same revision before acting. The index reports coverage only. It never grants approval or changes the current choice. After adding or renaming candidates, run `bun run index:names` and `bun run test`. The latter checks that every measured entry is discoverable.
+
+## Coverage of named alternatives
+
+`instead_of` records policy. A source package is measured only if a candidate imports that exact package and the corresponding result lists its version. A failed implementation is visible but cannot win. For each package-shaped alternative the tests require a comparison or an explicit reason in `unmeasured`. They also reject a stale exception after a package joins a comparison.
+
+The validator fixture uses 24 cases including type coercion, length boundaries, tagged addresses, multilingual names and nested records. It measures those cases only. The runner defines the [worker global alias](https://developer.mozilla.org/en-US/docs/Web/API/WorkerGlobalScope/self) before timing any function import. Node still disallows code generation from strings. This models one property of a worker and does not emulate its entire runtime.
+
+Class name helpers receive the same Tailwind conflict resolution step when needed. The date cases use only calendar days. Markdown inputs are fixed strings authored here. Dialogs must keep keyboard focus inside while open, expose a readable name, close on Escape and restore focus.
+
+Showdown 2.1.0 stayed outside the benchmark after the dependency audit flagged [link parsing](https://github.com/advisories/GHSA-rmmh-p597-ppvv), [metadata](https://github.com/advisories/GHSA-cr32-g25g-vxjj) and [table headings](https://github.com/advisories/GHSA-22g5-r2x5-97cx). Recheck the release before including it. No comparison score is assigned to it.

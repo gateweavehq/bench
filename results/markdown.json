@@ -2,8 +2,8 @@
   "race": "markdown",
   "title": "Turn Markdown into HTML",
   "kind": "function",
-  "measured": "2026-12-28",
-  "machine": "AMD EPYC 9V74 80-Core Processor, linux, Node 26.15.0",
+  "measured": "2026-12-29",
+  "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1",
   "rounds": 9,
   "chosen": "marked",
   "proposal": {
@@ -19,23 +19,10 @@
       "right": true,
       "problem": null,
       "size": 19218,
-      "start": 10073.6,
-      "time": 20.1,
-      "noise": 0.05,
-      "score": 0.84
-    },
-    {
-      "name": "markdown-it",
-      "versions": {
-        "markdown-it": "15.2.1"
-      },
-      "right": true,
-      "problem": null,
-      "size": 37670,
-      "start": 5152.5,
-      "time": 18.6,
-      "noise": 0.05,
-      "score": 0.69
+      "start": 15567.5,
+      "time": 12.5,
+      "noise": 0.03,
+      "score": 0.78
     },
     {
       "name": "micromark",
@@ -45,10 +32,23 @@
       "right": true,
       "problem": null,
       "size": 23962,
-      "start": 3645.8,
-      "time": 224.6,
-      "noise": 0.03,
+      "start": 3732.7,
+      "time": 133.4,
+      "noise": 0.06,
       "score": 0.68
+    },
+    {
+      "name": "markdown-it",
+      "versions": {
+        "markdown-it": "15.2.1"
+      },
+      "right": true,
+      "problem": null,
+      "size": 37670,
+      "start": 6195.8,
+      "time": 11.2,
+      "noise": 0.09,
+      "score": 0.66
     },
     {
       "name": "react-markdown",
@@ -58,10 +58,10 @@
       "right": true,
       "problem": null,
       "size": 43018,
-      "start": 33229,
-      "time": 517.2,
-      "noise": 0.01,
-      "score": 0.27
+      "start": 39493.7,
+      "time": 265.8,
+      "noise": 0.11,
+      "score": 0.26
     }
   ]
 }

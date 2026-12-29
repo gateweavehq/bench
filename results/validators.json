@@ -2,8 +2,8 @@
   "race": "validators",
   "title": "Check data from a form or an API",
   "kind": "function",
-  "measured": "2026-12-28",
-  "machine": "AMD EPYC 9V74 80-Core Processor, linux, Node 26.15.0",
+  "measured": "2026-12-29",
+  "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1",
   "rounds": 9,
   "chosen": "valibot",
   "proposal": {
@@ -19,10 +19,10 @@
       "right": true,
       "problem": null,
       "size": 1822,
-      "start": 762,
-      "time": 0.9,
-      "noise": 0.01,
-      "score": 0.86
+      "start": 907.7,
+      "time": 1.5,
+      "noise": 0.13,
+      "score": 0.85
     },
     {
       "name": "zod-mini",
@@ -32,10 +32,10 @@
       "right": true,
       "problem": null,
       "size": 6328,
-      "start": 3529.4,
-      "time": 3.1,
-      "noise": 0.01,
-      "score": 0.28
+      "start": 4036.7,
+      "time": 3.9,
+      "noise": 0.21,
+      "score": 0.29
     },
     {
       "name": "arktype",
@@ -45,10 +45,23 @@
       "right": true,
       "problem": null,
       "size": 112035,
-      "start": 23686.9,
-      "time": 0.4,
-      "noise": 0.01,
+      "start": 22142.4,
+      "time": 0.6,
+      "noise": 0.07,
       "score": 0.27
+    },
+    {
+      "name": "yup",
+      "versions": {
+        "yup": "1.7.1"
+      },
+      "right": true,
+      "problem": null,
+      "size": 12268,
+      "start": 4072.6,
+      "time": 27.8,
+      "noise": 0.26,
+      "score": 0.17
     },
     {
       "name": "typebox",
@@ -58,9 +71,9 @@
       "right": true,
       "problem": null,
       "size": 31112,
-      "start": 10003.2,
-      "time": 7.4,
-      "noise": 0.01,
+      "start": 10245.3,
+      "time": 9.3,
+      "noise": 0.13,
       "score": 0.08
     },
     {
@@ -71,10 +84,23 @@
       "right": true,
       "problem": null,
       "size": 76739,
-      "start": 24797.4,
-      "time": 3.2,
-      "noise": 0.01,
-      "score": 0.06
+      "start": 22145.1,
+      "time": 3.7,
+      "noise": 0.12,
+      "score": 0.07
+    },
+    {
+      "name": "joi",
+      "versions": {
+        "joi": "18.3.2"
+      },
+      "right": true,
+      "problem": null,
+      "size": 48318,
+      "start": 32478.7,
+      "time": 11.1,
+      "noise": 0.04,
+      "score": 0.05
     }
   ]
 }

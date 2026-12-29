@@ -16,7 +16,7 @@ Which library, tool and way of building do we choose at Gateweave, and why? This
 | Check data from forms and APIs | **valibot** | zod, yup, joi | The smallest and the quickest to start where making code at run time is forbidden, as on Cloudflare Workers. | [race](results/validators.json) |
 | Join Tailwind class names | **clsx + tailwind-merge** | classnames, tailwind-variants | The others run faster by a tenth of a microsecond and cost a visitor more to load. | [race](results/class-names.json) |
 | Dates without a clock time | **the platform: UTC days and Intl** | moment, luxon, dayjs, date-fns | Nothing to load, and no time zone can move the day. | [race](results/dates.json) |
-| Turn Markdown into HTML | **marked, on the server** | showdown, markdown-it | The smallest of the four. For text by others safety counts before size. | [race](results/markdown.json) |
+| Turn Markdown into HTML | **marked, on the server** | showdown, markdown-it | The smallest of four measured renderers. Only use it with team-authored text. Showdown has no direct measurement. | [race](results/markdown.json) |
 | Read repeated URL filters | **URLSearchParams.getAll** | query-string, qs | The platform already handles flat form encoding and repeated keys. | [race](results/query-values.json) |
 | Write CSV from string rows | **a small text row encoder** | d3-dsv, papaparse | Commas, quotes and line breaks need escaping. This narrow writer keeps the full parser out of the bundle. | [race](results/csv-rows.json) |
 | Group records by string key | **Map.groupBy** | d3-array, lodash-es | A map keeps arbitrary keys out of the object prototype and avoids a dependency. | [race](results/group-records.json) |
@@ -81,11 +81,12 @@ Measured 2026-12-28, 9 rounds, AMD EPYC 9V74 80-Core Processor, linux, Node 26.1
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **clsx+tailwind-merge** 2.1.1, 3.7.3 | 0.75 | 7.8 kB | 1.5 ms | 0.1 µs | yes |
-| cnfast 0.2.0 | 0.74 | 11.8 kB | 2.7 ms | 0 µs | yes |
-| tailwind-variants 4.2.1 | 0.6 | 15.4 kB | 4.9 ms | 0 µs | yes |
+| **clsx+tailwind-merge** 2.1.1, 3.7.3 | 0.88 | 7.8 kB | 1.6 ms | 0.2 µs | yes |
+| classnames+tailwind-merge 2.5.1, 3.7.3 | 0.85 | 8.3 kB | 2.1 ms | 0.2 µs | yes |
+| cnfast 0.2.0 | 0.73 | 11.8 kB | 2.9 ms | 0.1 µs | yes |
+| tailwind-variants 4.2.1 | 0.59 | 15.4 kB | 5.7 ms | 0.1 µs | yes |
 
-Measured 2026-12-28, 9 rounds, AMD EPYC 9V74 80-Core Processor, linux, Node 26.15.0. clsx+tailwind-merge leads.
+Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. clsx+tailwind-merge leads.
 
 ### Write CSV from rows of text
 
@@ -101,32 +102,35 @@ Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **no-library** | 0.77 | 0.2 kB | 11.8 ms | 1.5 µs | yes |
-| dayjs 1.11.23 | 0.47 | 3.1 kB | 948.3 µs | 5.2 µs | yes |
-| date-fns 4.4.0 | 0.3 | 6.0 kB | 1.4 ms | 7.7 µs | yes |
-| luxon 3.7.2 | 0.13 | 19.3 kB | 3.0 ms | 20.6 µs | yes |
+| **no-library** | 0.77 | 0.2 kB | 17.8 ms | 2.5 µs | yes |
+| dayjs 1.11.23 | 0.47 | 3.1 kB | 1.2 ms | 7.8 µs | yes |
+| date-fns 4.4.0 | 0.32 | 6.0 kB | 1.6 ms | 11.3 µs | yes |
+| luxon 3.7.2 | 0.14 | 19.3 kB | 3.0 ms | 37.1 µs | yes |
+| moment 2.31.0 | 0.14 | 18.4 kB | 5.4 ms | 12.2 µs | yes |
 
-Measured 2026-12-28, 9 rounds, AMD EPYC 9V74 80-Core Processor, linux, Node 26.15.0. no-library leads.
+Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. no-library leads.
 
 ### Open a dialog
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **native** | 1 | 0.2 kB |  | 2.1 ms | yes |
-| radix-ui 1.9.1 | 0.11 | 15.8 kB |  | 12.5 ms | yes |
-| base-ui 1.10.0 | 0.09 | 22.1 kB |  | 13.8 ms | yes |
-| react-aria 1.23.0 | 0.09 | 25.2 kB |  | 11.1 ms | yes |
+| **native** | 1 | 0.2 kB |  | 6.0 ms | yes |
+| react-modal 3.16.3 | 0.34 | 7.8 kB |  | 8.2 ms | yes |
+| radix-ui 1.9.1 | 0.17 | 15.8 kB |  | 16.0 ms | yes |
+| react-aria 1.23.0 | 0.16 | 25.2 kB |  | 16.2 ms | yes |
+| base-ui 1.10.0 | 0.14 | 22.1 kB |  | 18.7 ms | yes |
 
 The same in other browsers. Phone is Chrome with a processor four times slower, webkit is the engine of Safari.
 
 | Candidate | chrome | phone | firefox | webkit |
 |---|---|---|---|---|
-| native | 2.1 ms | 9.0 ms | 3.0 ms | 4.0 ms |
-| radix-ui | 12.5 ms | 43.7 ms | 12.0 ms | 19.0 ms |
-| base-ui | 13.8 ms | 47.5 ms | 12.0 ms | 19.0 ms |
-| react-aria | 11.1 ms | 43.8 ms | 11.0 ms | 19.0 ms |
+| native | 6.0 ms | 35.9 ms | 5.0 ms | 3.0 ms |
+| react-modal | 8.2 ms | 53.6 ms | 7.0 ms | 7.0 ms |
+| radix-ui | 16.0 ms | 107.0 ms | 19.0 ms | 18.0 ms |
+| react-aria | 16.2 ms | 106.9 ms | 19.0 ms | 21.0 ms |
+| base-ui | 18.7 ms | 105.6 ms | 17.0 ms | 44.0 ms |
 
-Measured 2026-12-28, 9 rounds, AMD EPYC 9V74 80-Core Processor, linux, Node 26.15.0. native leads.
+Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. native leads.
 
 ### Split labels at grapheme boundaries
 
@@ -171,12 +175,12 @@ Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **marked** 18.4.4 | 0.84 | 18.8 kB | 10.1 ms | 20.1 µs | yes |
-| markdown-it 15.2.1 | 0.69 | 36.8 kB | 5.2 ms | 18.6 µs | yes |
-| micromark 4.0.3 | 0.68 | 23.4 kB | 3.6 ms | 224.6 µs | yes |
-| react-markdown 10.1.0 | 0.27 | 42.0 kB | 33.2 ms | 517.2 µs | yes |
+| **marked** 18.4.4 | 0.78 | 18.8 kB | 15.6 ms | 12.5 µs | yes |
+| micromark 4.0.3 | 0.68 | 23.4 kB | 3.7 ms | 133.4 µs | yes |
+| markdown-it 15.2.1 | 0.66 | 36.8 kB | 6.2 ms | 11.2 µs | yes |
+| react-markdown 10.1.0 | 0.26 | 42.0 kB | 39.5 ms | 265.8 µs | yes |
 
-Measured 2026-12-28, 9 rounds, AMD EPYC 9V74 80-Core Processor, linux, Node 26.15.0. marked leads.
+Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. marked leads.
 
 ### Read a repeated URL filter
 
@@ -192,13 +196,15 @@ Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **valibot** 1.6.0 | 0.86 | 1.8 kB | 762 µs | 0.9 µs | yes |
-| zod-mini 4.6.7 | 0.28 | 6.2 kB | 3.5 ms | 3.1 µs | yes |
-| arktype 3.0.11 | 0.27 | 109.4 kB | 23.7 ms | 0.4 µs | yes |
-| typebox 1.4.12 | 0.08 | 30.4 kB | 10.0 ms | 7.4 µs | yes |
-| zod 4.6.7 | 0.06 | 74.9 kB | 24.8 ms | 3.2 µs | yes |
+| **valibot** 1.6.0 | 0.85 | 1.8 kB | 907.7 µs | 1.5 µs | yes |
+| zod-mini 4.6.7 | 0.29 | 6.2 kB | 4.0 ms | 3.9 µs | yes |
+| arktype 3.0.11 | 0.27 | 109.4 kB | 22.1 ms | 0.6 µs | yes |
+| yup 1.7.1 | 0.17 | 12.0 kB | 4.1 ms | 27.8 µs | yes |
+| typebox 1.4.12 | 0.08 | 30.4 kB | 10.2 ms | 9.3 µs | yes |
+| zod 4.6.7 | 0.07 | 74.9 kB | 22.1 ms | 3.7 µs | yes |
+| joi 18.3.2 | 0.05 | 47.2 kB | 32.5 ms | 11.1 µs | yes |
 
-Measured 2026-12-28, 9 rounds, AMD EPYC 9V74 80-Core Processor, linux, Node 26.15.0. valibot leads.
+Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. valibot leads.
 
 ### Compare two complete release versions
 

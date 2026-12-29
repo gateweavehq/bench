@@ -2,8 +2,8 @@
   "race": "class-names",
   "title": "Join Tailwind class names, the last one wins",
   "kind": "function",
-  "measured": "2026-12-28",
-  "machine": "AMD EPYC 9V74 80-Core Processor, linux, Node 26.15.0",
+  "measured": "2026-12-29",
+  "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1",
   "rounds": 9,
   "chosen": "clsx+tailwind-merge",
   "proposal": {
@@ -20,10 +20,24 @@
       "right": true,
       "problem": null,
       "size": 8021,
-      "start": 1507.9,
-      "time": 0.1,
-      "noise": 0.01,
-      "score": 0.75
+      "start": 1558.2,
+      "time": 0.2,
+      "noise": 0.18,
+      "score": 0.88
+    },
+    {
+      "name": "classnames+tailwind-merge",
+      "versions": {
+        "classnames": "2.5.1",
+        "tailwind-merge": "3.7.3"
+      },
+      "right": true,
+      "problem": null,
+      "size": 8524,
+      "start": 2150,
+      "time": 0.2,
+      "noise": 0.3,
+      "score": 0.85
     },
     {
       "name": "cnfast",
@@ -33,10 +47,10 @@
       "right": true,
       "problem": null,
       "size": 12113,
-      "start": 2676.5,
-      "time": 0,
-      "noise": 0,
-      "score": 0.74
+      "start": 2916.3,
+      "time": 0.1,
+      "noise": 0.19,
+      "score": 0.73
     },
     {
       "name": "tailwind-variants",
@@ -46,10 +60,10 @@
       "right": true,
       "problem": null,
       "size": 15724,
-      "start": 4933.1,
-      "time": 0,
-      "noise": 0.01,
-      "score": 0.6
+      "start": 5738.1,
+      "time": 0.1,
+      "noise": 0.24,
+      "score": 0.59
     }
   ]
 }
