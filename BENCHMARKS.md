@@ -1,0 +1,30 @@
+# Reproducing the data and icon comparisons
+
+From a clean checkout run the following commands. Use the same Node release, browser builds and host for all candidates within a comparison.
+
+```sh
+bun install --frozen-lockfile
+./node_modules/.bin/playwright-core install firefox webkit
+BENCH_ENGINES=chrome,phone,firefox,webkit bun run race csv-rows query-values group-records graphemes version-order icons
+bun run readme
+bun run test
+```
+
+The initial sample used Node 26.15.1 and nine rounds. A Chrome installation is required. Set BENCH_CHROME to select another installed Chrome channel. The phone measurement uses fourfold CPU throttling in Chrome. The recorded engines and machine belong to each individual results file. Compare scores only inside the same table.
+
+## Contracts
+
+| Area | Work | Scope |
+| --- | --- | --- |
+| [CSV rows](races/csv-rows/race.mjs) | Encode rectangular arrays of trusted strings as comma-delimited text with LF separators. Include commas, embedded quotes, CR, LF and Unicode. | Parsing, streaming and spreadsheet formula handling need separate tests. Apply export policy before encoding. |
+| [Query values](races/query-values/race.mjs) | Extract every value of one named form-encoded filter, retaining input order, empty values, duplicates, literal plus signs and Unicode. | Keys are flat. Brackets remain part of a key. Input is a valid query string. |
+| [Record groups](races/group-records/race.mjs) | Build a lookup by string key. Preserve duplicates and row order within each group. Treat keys such as constructor like other data. | Key enumeration order and the choice of Map or object are outside the contract. Only the correctness check normalizes those representations. |
+| [Graphemes](races/graphemes/race.mjs) | Split labels into extended grapheme clusters. Include combining marks, flags, joined emoji, Thai text, a Devanagari conjunct and Hangul. | Reuse the segmenter across calls. These examples cannot establish full Unicode conformance. |
+| [Version order](races/version-order/race.mjs) | Compare two valid complete [SemVer versions](https://semver.org/#spec-item-11). Exercise numeric prereleases, identifiers, prefix length and build metadata. | Input validation, sorting ranges and resolving package versions are separate operations. |
+| [Icons](races/icons/race.mjs) | Mount the same twelve named actions with static imports. Check visible and distinct SVGs, decorative semantics, accessible button names and keyboard activation. | Mount time excludes the interaction checks. React is already present. The sample covers twelve icons and cannot measure the cost of changing an existing visual system. |
+
+For function tasks the child process checks each expected answer before timing repeated batches. Startup includes module evaluation. Only a complete measurement qualifies. For browser tasks Chrome supplies the scored time. Every requested engine must pass the same correctness requirements.
+
+## Interpreting a result
+
+Incorrect candidates score zero. The reference choice can differ from the fastest measured candidate. Size counts for half, startup and execution for a quarter each, with missing browser startup omitted and weights normalized. A lead of 15 hundredths or more requests review. A failed incumbent also requests review. Compare behavior and bundle effects on the target application before changing an existing dependency.

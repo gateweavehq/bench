@@ -1,0 +1,69 @@
+{
+  "race": "icons",
+  "title": "Render twelve icon buttons",
+  "kind": "icons",
+  "measured": "2026-12-29",
+  "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1",
+  "rounds": 9,
+  "chosen": "lucide-react",
+  "proposal": {
+    "look": true,
+    "why": "tabler scores 1, lucide-react 0.77"
+  },
+  "candidates": [
+    {
+      "name": "tabler",
+      "versions": {
+        "@tabler/icons-react": "3.62.0"
+      },
+      "right": true,
+      "problem": null,
+      "size": 1670,
+      "time": 9800,
+      "noise": 0.01,
+      "engines": {
+        "chrome": 9800,
+        "phone": 58600,
+        "firefox": 7000,
+        "webkit": 24000
+      },
+      "score": 1
+    },
+    {
+      "name": "react-icons",
+      "versions": {
+        "react-icons": "5.7.0"
+      },
+      "right": true,
+      "problem": null,
+      "size": 1997,
+      "time": 11100,
+      "noise": 0.03,
+      "engines": {
+        "chrome": 11100,
+        "phone": 70400,
+        "firefox": 8000,
+        "webkit": 22000
+      },
+      "score": 0.89
+    },
+    {
+      "name": "lucide-react",
+      "versions": {
+        "lucide-react": "1.96.0"
+      },
+      "right": true,
+      "problem": null,
+      "size": 2785,
+      "time": 10800,
+      "noise": 0.02,
+      "engines": {
+        "chrome": 10800,
+        "phone": 66800,
+        "firefox": 8000,
+        "webkit": 28000
+      },
+      "score": 0.77
+    }
+  ]
+}

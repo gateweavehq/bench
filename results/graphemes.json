@@ -1,0 +1,50 @@
+{
+  "race": "graphemes",
+  "title": "Split labels at grapheme boundaries",
+  "kind": "function",
+  "measured": "2026-12-29",
+  "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1",
+  "rounds": 9,
+  "chosen": "intl",
+  "proposal": {
+    "look": false,
+    "why": "unicode-segmenter leads by too little to move"
+  },
+  "candidates": [
+    {
+      "name": "unicode-segmenter",
+      "versions": {
+        "unicode-segmenter": "0.17.3"
+      },
+      "right": true,
+      "problem": null,
+      "size": 2070,
+      "start": 1038.9,
+      "time": 0.6,
+      "noise": 0,
+      "score": 0.68
+    },
+    {
+      "name": "intl",
+      "versions": {},
+      "right": true,
+      "problem": null,
+      "size": 102,
+      "start": 12928.4,
+      "time": 4.7,
+      "noise": 0,
+      "score": 0.55
+    },
+    {
+      "name": "graphemer",
+      "versions": {
+        "graphemer": "1.4.0"
+      },
+      "right": false,
+      "problem": "case 12: \"[\\\"क्\\\",\\\"ष\\\"]\"",
+      "size": 10720,
+      "start": 3580.3,
+      "score": 0
+    }
+  ]
+}

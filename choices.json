@@ -56,6 +56,70 @@
       "rule": "marked lets HTML through: use it only for text we wrote ourselves. Text by anybody else goes through react-markdown, which does not.",
       "why": "The smallest of the four. For text by others safety counts before size."
     },
+    { "need": "Read repeated URL filters",
+      "kind": "library",
+      "race": "query-values",
+      "use_in_race": "native",
+      "use": "URLSearchParams.getAll",
+      "instead_of": [
+        "query-string",
+        "qs"
+      ],
+      "status": "measured",
+      "rule": "Pass the query string without a leading URL. Preserve duplicate values and empty fields. Nested query syntax needs a separate contract.",
+      "why": "The platform already handles flat form encoding and repeated keys."
+    },
+    { "need": "Write CSV from string rows",
+      "kind": "library",
+      "race": "csv-rows",
+      "use_in_race": "local",
+      "use": "a small text row encoder",
+      "instead_of": [
+        "d3-dsv",
+        "papaparse"
+      ],
+      "status": "measured",
+      "rule": "Use only for trusted text rows. Apply a spreadsheet policy before exporting untrusted input. Use a parser for reading files.",
+      "why": "Commas, quotes and line breaks need escaping. This narrow writer keeps the full parser out of the bundle."
+    },
+    { "need": "Group records by string key",
+      "kind": "library",
+      "race": "group-records",
+      "use_in_race": "native-map",
+      "use": "Map.groupBy",
+      "instead_of": [
+        "d3-array",
+        "lodash-es"
+      ],
+      "status": "measured",
+      "rule": "Keep input order within each group. Check the target runtime for native support.",
+      "why": "A map keeps arbitrary keys out of the object prototype and avoids a dependency."
+    },
+    { "need": "Split user-visible text",
+      "kind": "library",
+      "race": "graphemes",
+      "use_in_race": "intl",
+      "use": "Intl.Segmenter",
+      "instead_of": [
+        "graphemer",
+        "unicode-segmenter"
+      ],
+      "status": "measured",
+      "rule": "Reuse a grapheme segmenter. Test the scripts you support. A byte limit needs its own check.",
+      "why": "The platform covers the tested scripts with no Unicode tables to ship. Compare startup cost and throughput separately for text-heavy paths."
+    },
+    { "need": "Compare release versions",
+      "kind": "library",
+      "race": "version-order",
+      "use_in_race": "semver",
+      "use": "semver/functions/compare",
+      "instead_of": [
+        "compare-versions"
+      ],
+      "status": "measured",
+      "rule": "Compare already validated complete SemVer strings. Use the range API for dependency ranges.",
+      "why": "The comparison must respect prerelease order and ignore build metadata."
+    },
     { "need": "A dialog",
       "kind": "ui",
       "race": "dialog",
@@ -105,14 +169,16 @@
     },
     { "need": "Icons",
       "kind": "ui",
+      "race": "icons",
+      "use_in_race": "lucide-react",
       "use": "lucide-react",
       "instead_of": [
         "font icons",
         "react-icons"
       ],
-      "status": "open",
+      "status": "measured",
       "rule": "Import each icon by its name. An icon alone in a button needs an `aria-label`.",
-      "why": "One set in all our apps."
+      "why": "Keep a consistent set in existing apps. Check the twelve-button comparison before choosing a set for a new app."
     },
     { "need": "Styling",
       "kind": "ui",

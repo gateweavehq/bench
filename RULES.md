@@ -8,6 +8,11 @@ Written by gateweavehq/bench from what was measured. Do not edit it here: change
 - **Join Tailwind class names:** clsx + tailwind-merge, not classnames, tailwind-variants. One `cn()` helper per app.
 - **Dates without a clock time:** the platform: UTC days and Intl, not moment, luxon, dayjs, date-fns. A calendar date is a `YYYY-MM-DD` string. Count days in UTC, write them with `Intl.DateTimeFormat` and `timeZone: "UTC"`. Temporal once every browser we support has it.
 - **Turn Markdown into HTML:** marked, on the server, not showdown, markdown-it. marked lets HTML through: use it only for text we wrote ourselves. Text by anybody else goes through react-markdown, which does not.
+- **Read repeated URL filters:** URLSearchParams.getAll, not query-string, qs. Pass the query string without a leading URL. Preserve duplicate values and empty fields. Nested query syntax needs a separate contract.
+- **Write CSV from string rows:** a small text row encoder, not d3-dsv, papaparse. Use only for trusted text rows. Apply a spreadsheet policy before exporting untrusted input. Use a parser for reading files.
+- **Group records by string key:** Map.groupBy, not d3-array, lodash-es. Keep input order within each group. Check the target runtime for native support.
+- **Split user-visible text:** Intl.Segmenter, not graphemer, unicode-segmenter. Reuse a grapheme segmenter. Test the scripts you support. A byte limit needs its own check.
+- **Compare release versions:** semver/functions/compare, not compare-versions. Compare already validated complete SemVer strings. Use the range API for dependency ranges.
 - **A dialog:** the browser's own <dialog>, not react-modal. `showModal()`, a heading named by `aria-labelledby`, focus back to the button. In an app that already loads Radix for menus and selects, use its Dialog.
 - **Menus, selects, comboboxes, tooltips:** radix-ui, as our apps have it; Base UI in a new app, not hand-made menus, headlessui. Never build a menu or a select from div elements. Do not mix two of these libraries in one app.
 - **Charts:** an SVG path of our own; visx parts when axes get hard, not recharts. A line, bars or a sparkline need no library. Load a chart only on the page that shows it.
