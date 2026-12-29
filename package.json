@@ -5,6 +5,7 @@
   "license": "MIT",
   "scripts": {
     "race": "node lib/race.mjs",
+    "index:names": "node lib/measured-names.mjs",
     "facts": "node lib/facts.mjs",
     "readme": "node lib/readme.mjs",
     "test": "node --test lib/*.test.mjs",

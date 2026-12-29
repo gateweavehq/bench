@@ -28,3 +28,9 @@ For function tasks the child process checks each expected answer before timing r
 ## Interpreting a result
 
 Incorrect candidates score zero. The reference choice can differ from the fastest measured candidate. Size counts for half, startup and execution for a quarter each, with missing browser startup omitted and weights normalized. A lead of 15 hundredths or more requests review. A failed incumbent also requests review. Compare behavior and bundle effects on the target application before changing an existing dependency.
+
+## Finding a measured package
+
+A package can appear in the results without being the current choice. Use the exact name in `measured_names` on each measured row of `choices.json`. This includes the names of the candidates, their direct packages and entries that failed a fixture. A name can match more than one task.
+
+Check the result at the same revision before acting. The index reports coverage only. It never grants approval or changes the current choice. After adding or renaming candidates, run `bun run index:names` and `bun run test`. The latter checks that every measured entry is discoverable.
