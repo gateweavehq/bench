@@ -66,7 +66,7 @@
         "qs"
       ],
       "status": "measured",
-      "rule": "Pass the query string without a leading URL. Preserve duplicate values and empty fields. Nested query syntax needs a separate contract.",
+      "rule": "Use a form-encoded query with an optional leading question mark, up to 100 fields. Preserve duplicate values and empty fields. Nested syntax needs a separate contract.",
       "why": "The platform already handles flat form encoding and repeated keys."
     },
     { "need": "Write CSV from string rows",
@@ -111,14 +111,14 @@
     { "need": "Compare release versions",
       "kind": "library",
       "race": "version-order",
-      "use_in_race": "semver",
-      "use": "semver/functions/compare",
+      "use_in_race": "exact",
+      "use": "exact ordering for validated SemVer strings",
       "instead_of": [
         "compare-versions"
       ],
       "status": "measured",
-      "rule": "Compare already validated complete SemVer strings. Use the range API for dependency ranges.",
-      "why": "The comparison must respect prerelease order and ignore build metadata."
+      "rule": "Only for precedence of already validated full SemVer strings with large identifiers. Keep the semver library for npm version validation, ranges and resolution.",
+      "why": "The two package comparisons tie adjacent large prerelease numbers in this sample. Compare decimal lengths and digits without rounding."
     },
     { "need": "A dialog",
       "kind": "ui",

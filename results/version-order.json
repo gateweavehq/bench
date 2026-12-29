@@ -5,23 +5,21 @@
   "measured": "2026-12-29",
   "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1",
   "rounds": 9,
-  "chosen": "semver",
+  "chosen": "exact",
   "proposal": {
     "look": false,
-    "why": "semver leads"
+    "why": "exact leads"
   },
   "candidates": [
     {
-      "name": "semver",
-      "versions": {
-        "semver": "7.8.6"
-      },
+      "name": "exact",
+      "versions": {},
       "right": true,
       "problem": null,
-      "size": 2921,
-      "start": 1941.5,
-      "time": 0.9,
-      "noise": 0.02,
+      "size": 287,
+      "start": 358.5,
+      "time": 0.5,
+      "noise": 0.01,
       "score": 1
     },
     {
@@ -32,7 +30,18 @@
       "right": false,
       "problem": "case 27: 0",
       "size": 438,
-      "start": 454.3,
+      "start": 389.2,
+      "score": 0
+    },
+    {
+      "name": "semver",
+      "versions": {
+        "semver": "7.8.6"
+      },
+      "right": false,
+      "problem": "case 28: 0",
+      "size": 2921,
+      "start": 1679.4,
       "score": 0
     }
   ]

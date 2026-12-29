@@ -8,7 +8,7 @@
   "chosen": "lucide-react",
   "proposal": {
     "look": true,
-    "why": "tabler scores 1, lucide-react 0.77"
+    "why": "tabler scores 1, lucide-react 0.8"
   },
   "candidates": [
     {
@@ -19,13 +19,13 @@
       "right": true,
       "problem": null,
       "size": 1670,
-      "time": 9800,
-      "noise": 0.01,
+      "time": 9200,
+      "noise": 0.02,
       "engines": {
-        "chrome": 9800,
-        "phone": 58600,
-        "firefox": 7000,
-        "webkit": 24000
+        "chrome": 9200,
+        "phone": 42000,
+        "firefox": 6000,
+        "webkit": 23000
       },
       "score": 1
     },
@@ -37,15 +37,15 @@
       "right": true,
       "problem": null,
       "size": 1997,
-      "time": 11100,
-      "noise": 0.03,
+      "time": 10100,
+      "noise": 0.02,
       "engines": {
-        "chrome": 11100,
-        "phone": 70400,
+        "chrome": 10100,
+        "phone": 45200,
         "firefox": 8000,
-        "webkit": 22000
+        "webkit": 23000
       },
-      "score": 0.89
+      "score": 0.9
     },
     {
       "name": "lucide-react",
@@ -55,15 +55,15 @@
       "right": true,
       "problem": null,
       "size": 2785,
-      "time": 10800,
-      "noise": 0.02,
+      "time": 10000,
+      "noise": 0.07,
       "engines": {
-        "chrome": 10800,
-        "phone": 66800,
+        "chrome": 10000,
+        "phone": 48300,
         "firefox": 8000,
-        "webkit": 28000
+        "webkit": 25000
       },
-      "score": 0.77
+      "score": 0.8
     }
   ]
 }

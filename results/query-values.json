@@ -17,8 +17,8 @@
       "right": true,
       "problem": null,
       "size": 68,
-      "start": 410.2,
-      "time": 0.6,
+      "start": 347.3,
+      "time": 1,
       "noise": 0.01,
       "score": 1
     },
@@ -30,10 +30,10 @@
       "right": true,
       "problem": null,
       "size": 3400,
-      "start": 949.3,
-      "time": 2.4,
-      "noise": 0.02,
-      "score": 0.29
+      "start": 844.5,
+      "time": 6.5,
+      "noise": 0.01,
+      "score": 0.26
     },
     {
       "name": "qs",
@@ -42,11 +42,11 @@
       },
       "right": true,
       "problem": null,
-      "size": 17767,
-      "start": 5929.6,
-      "time": 3.1,
-      "noise": 0.04,
-      "score": 0.09
+      "size": 17795,
+      "start": 5280.7,
+      "time": 4.8,
+      "noise": 0.01,
+      "score": 0.1
     }
   ]
 }

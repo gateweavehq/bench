@@ -21,7 +21,7 @@ Which library, tool and way of building do we choose at Gateweave, and why? This
 | Write CSV from string rows | **a small text row encoder** | d3-dsv, papaparse | Commas, quotes and line breaks need escaping. This narrow writer keeps the full parser out of the bundle. | [race](results/csv-rows.json) |
 | Group records by string key | **Map.groupBy** | d3-array, lodash-es | A map keeps arbitrary keys out of the object prototype and avoids a dependency. | [race](results/group-records.json) |
 | Split user-visible text | **Intl.Segmenter** | graphemer, unicode-segmenter | The platform covers the tested scripts with no Unicode tables to ship. Compare startup cost and throughput separately for text-heavy paths. | [race](results/graphemes.json) |
-| Compare release versions | **semver/functions/compare** | compare-versions | The comparison must respect prerelease order and ignore build metadata. | [race](results/version-order.json) |
+| Compare release versions | **exact ordering for validated SemVer strings** | compare-versions | The two package comparisons tie adjacent large prerelease numbers in this sample. Compare decimal lengths and digits without rounding. | [race](results/version-order.json) |
 
 ### Interface
 
@@ -153,19 +153,19 @@ Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| tabler 3.62.0 | 1 | 1.6 kB |  | 9.8 ms | yes |
-| react-icons 5.7.0 | 0.89 | 2.0 kB |  | 11.1 ms | yes |
-| **lucide-react** 1.96.0 | 0.77 | 2.7 kB |  | 10.8 ms | yes |
+| tabler 3.62.0 | 1 | 1.6 kB |  | 9.2 ms | yes |
+| react-icons 5.7.0 | 0.9 | 2.0 kB |  | 10.1 ms | yes |
+| **lucide-react** 1.96.0 | 0.8 | 2.7 kB |  | 10.0 ms | yes |
 
 The same in other browsers. Phone is Chrome with a processor four times slower, webkit is the engine of Safari.
 
 | Candidate | chrome | phone | firefox | webkit |
 |---|---|---|---|---|
-| tabler | 9.8 ms | 58.6 ms | 7.0 ms | 24.0 ms |
-| react-icons | 11.1 ms | 70.4 ms | 8.0 ms | 22.0 ms |
-| lucide-react | 10.8 ms | 66.8 ms | 8.0 ms | 28.0 ms |
+| tabler | 9.2 ms | 42.0 ms | 6.0 ms | 23.0 ms |
+| react-icons | 10.1 ms | 45.2 ms | 8.0 ms | 23.0 ms |
+| lucide-react | 10.0 ms | 48.3 ms | 8.0 ms | 25.0 ms |
 
-Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. To look at: tabler scores 1, lucide-react 0.77.
+Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. To look at: tabler scores 1, lucide-react 0.8.
 
 ### Turn Markdown into HTML
 
@@ -182,9 +182,9 @@ Measured 2026-12-28, 9 rounds, AMD EPYC 9V74 80-Core Processor, linux, Node 26.1
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **native** | 1 | 0.1 kB | 410.2 µs | 0.6 µs | yes |
-| query-string 10.0.1 | 0.29 | 3.3 kB | 949.3 µs | 2.4 µs | yes |
-| qs 6.17.2 | 0.09 | 17.4 kB | 5.9 ms | 3.1 µs | yes |
+| **native** | 1 | 0.1 kB | 347.3 µs | 1 µs | yes |
+| query-string 10.0.1 | 0.26 | 3.3 kB | 844.5 µs | 6.5 µs | yes |
+| qs 6.17.2 | 0.1 | 17.4 kB | 5.3 ms | 4.8 µs | yes |
 
 Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. native leads.
 
@@ -204,10 +204,11 @@ Measured 2026-12-28, 9 rounds, AMD EPYC 9V74 80-Core Processor, linux, Node 26.1
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **semver** 7.8.6 | 1 | 2.9 kB | 1.9 ms | 0.9 µs | yes |
-| compare-versions 6.1.1 | 0 | 0.4 kB | 454.3 µs |  | case 27: 0 |
+| **exact** | 1 | 0.3 kB | 358.5 µs | 0.5 µs | yes |
+| compare-versions 6.1.1 | 0 | 0.4 kB | 389.2 µs |  | case 27: 0 |
+| semver 7.8.6 | 0 | 2.9 kB | 1.7 ms |  | case 28: 0 |
 
-Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. semver leads.
+Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. exact leads.
 
 ### A browser for an agent to drive
 
