@@ -132,6 +132,16 @@ The same in other browsers. Phone is Chrome with a processor four times slower, 
 
 Measured 2026-12-30, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. native leads.
 
+### Build a product documentation site
+
+| Candidate | Score | Sent to a visitor | Start | One run | Right? |
+|---|---|---|---|---|---|
+| **starlight** 7.5.3, 0.43.4 | undefined | NaN kB |  |  | yes |
+| vitepress 2.0.0-alpha.21, 3.5.13 | undefined | NaN kB |  |  | yes |
+| fumadocs 16.5.3, 19.2.0, 17.0.7, 17.0.7, 14.0.1 | undefined | NaN kB |  |  | search does not answer in a static export without extra wiring: the default dialog calls a server route that static export cannot serve, and the documented static-index route failed to build inside the race timebox |
+
+Measured 2026-12-30, undefined rounds, linux, Node 26.10.0, bun 1.5.0. starlight builds fastest cold, ships 8.8 kB of JavaScript for a page where vitepress needs 177 kB and fumadocs 1387 kB, search answers out of the box, zero accessibility faults measured, and needs the least own code. Staying on Starlight is the answer..
+
 ### Split labels at grapheme boundaries
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
@@ -170,16 +180,6 @@ The same in other browsers. Phone is Chrome with a processor four times slower, 
 | lucide-react | 24.6 ms | 135.3 ms | 14.0 ms | 50.0 ms |
 
 Measured 2026-12-30, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. To look at: tabler scores 1, lucide-react 0.8.
-
-### Build a product documentation site
-
-| Candidate | Score | Sent to a visitor | Start | One run | Right? |
-|---|---|---|---|---|---|
-| **starlight** 7.5.3, 0.43.4 | undefined | NaN kB |  |  | yes |
-| vitepress 2.0.0-alpha.21, 3.5.13 | undefined | NaN kB |  |  | yes |
-| fumadocs 16.5.3, 19.2.0, 17.0.7, 17.0.7, 14.0.1 | undefined | NaN kB |  |  | search does not answer in a static export without extra wiring: the default dialog calls a server route that static export cannot serve, and the documented static-index route failed to build inside the race timebox |
-
-Measured 2026-12-30, undefined rounds, linux, Node 26.10.0, bun 1.5.0. starlight builds fastest cold, ships 8.8 kB of JavaScript for a page where vitepress needs 177 kB and fumadocs 1387 kB, search answers out of the box, zero accessibility faults measured, and needs the least own code. Staying on Starlight is the answer..
 
 ### Turn Markdown into HTML
 
