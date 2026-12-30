@@ -23,6 +23,9 @@ jobs:
         with:
           bun-version: 1.5.0
       - run: bun install --frozen-lockfile
+      # GitHub does not read bun.lock, so its warnings never see these versions.
+      - name: Audit the dependencies
+        run: bun audit --audit-level=high
       - run: bun run test
       - name: Every race still runs
         run: BENCH_ROUNDS=3 bun run race

@@ -1,0 +1,5 @@
+title = "Bench secret scan"
+
+[extend]
+# All of gitleaks' built-in rules stay on.
+useDefault = true
