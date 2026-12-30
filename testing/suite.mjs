@@ -73,6 +73,8 @@ export function suite() {
 // A probe file writes a mark when its test has run, so a crash or a file that does not load is not read as a result.
 const MARK = 'import { writeFileSync } from "node:fs";\nconst mark = (name, value) => writeFileSync(`mark-${name}`, String(value));\n';
 
+const signaled = (run) => ({ valid: false, why: `ended by a signal (${run.said})` });
+
 /**
  * What a runner must do, each in a folder of its own, run once. `judge` gets the run, its control (the same file
  * with the bug taken out, where there is one) and the marks, and says whether the runner did it; `valid: false`
@@ -98,6 +100,7 @@ export const MUST = [
 		judge: (run) => {
 			if (run.marks.a !== "ran") return { valid: false, why: `the test did not run (${run.said})` };
 			if (run.hung) return { valid: true, ok: false, why: "did not exit within 30 s" };
+			if (run.status === null) return signaled(run);
 			return run.status === 0 ? { valid: true, ok: true } : { valid: true, ok: false, why: `ended with exit ${run.status}` };
 		},
 	},
@@ -107,6 +110,7 @@ export const MUST = [
 		judge: (run) => {
 			if (run.marks.a !== "loaded") return { valid: false, why: `the file did not load (${run.said})` };
 			if (run.hung) return { valid: true, ok: false, why: "did not exit within 30 s" };
+			if (run.status === null) return signaled(run);
 			return { valid: true, ok: run.status !== 0, why: run.status === 0 ? "passed" : undefined };
 		},
 	},
@@ -119,6 +123,7 @@ export const MUST = [
 		judge: (run) => {
 			const seen = [run.marks.a, run.marks.b];
 			if (seen.includes(undefined)) return { valid: false, why: `a test did not run (${run.said})` };
+			if (run.status === null && !run.hung) return signaled(run);
 			if (seen.includes("function")) return { valid: true, ok: false, why: "the second file saw the first file's global" };
 			return run.status === 0 ? { valid: true, ok: true } : { valid: false, why: `ended with exit ${run.status}` };
 		},
@@ -133,7 +138,7 @@ function expectFailure(run, control, marks) {
 	if (!control || control.hung || control.status !== 0 || marks.some((m) => control.marks[m] !== "ran")) return { valid: false, why: `the control did not pass (${control?.said})` };
 	if (marks.some((m) => run.marks[m] !== "ran")) return { valid: false, why: `the test did not reach the bug (${run.said})` };
 	if (run.hung) return { valid: true, ok: false, why: "did not exit within 30 s" };
-	if (run.status === null) return { valid: false, why: `ended by a signal (${run.said})` };
+	if (run.status === null) return signaled(run);
 	return { valid: true, ok: run.status !== 0, why: run.status === 0 ? "passed" : undefined };
 }
 
