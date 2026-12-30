@@ -1,0 +1,52 @@
+{
+  "race": "query-values",
+  "title": "Read a repeated URL filter",
+  "kind": "function",
+  "measured": "2026-12-29",
+  "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1",
+  "rounds": 9,
+  "chosen": "native",
+  "proposal": {
+    "look": false,
+    "why": "native leads"
+  },
+  "candidates": [
+    {
+      "name": "native",
+      "versions": {},
+      "right": true,
+      "problem": null,
+      "size": 68,
+      "start": 347.3,
+      "time": 1,
+      "noise": 0.01,
+      "score": 1
+    },
+    {
+      "name": "query-string",
+      "versions": {
+        "query-string": "10.0.1"
+      },
+      "right": true,
+      "problem": null,
+      "size": 3400,
+      "start": 844.5,
+      "time": 6.5,
+      "noise": 0.01,
+      "score": 0.26
+    },
+    {
+      "name": "qs",
+      "versions": {
+        "qs": "6.17.2"
+      },
+      "right": true,
+      "problem": null,
+      "size": 17795,
+      "start": 5280.7,
+      "time": 4.8,
+      "noise": 0.01,
+      "score": 0.1
+    }
+  ]
+}

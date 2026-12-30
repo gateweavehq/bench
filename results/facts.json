@@ -1,5 +1,5 @@
 {
-  "read": "2026-12-28",
+  "read": "2026-12-30",
   "packages": {
     "@base-ui/react": {
       "version": "1.10.0",
@@ -8,7 +8,40 @@
       "newest": "2026-12-18",
       "licence": "MIT",
       "needs": 5,
-      "downloads": 36580530,
+      "downloads": 35903090,
+      "deprecated": false,
+      "faults": []
+    },
+    "@happy-dom/global-registrator": {
+      "version": "21.0.4",
+      "latest": "21.0.4",
+      "released": "2026-10-20",
+      "newest": "2026-10-20",
+      "licence": "MIT",
+      "needs": 2,
+      "downloads": 7424829,
+      "deprecated": false,
+      "faults": []
+    },
+    "@happy-dom/jest-environment": {
+      "version": "21.0.4",
+      "latest": "21.0.4",
+      "released": "2026-10-20",
+      "newest": "2026-10-20",
+      "licence": "MIT",
+      "needs": 1,
+      "downloads": 194464,
+      "deprecated": false,
+      "faults": []
+    },
+    "@jest/globals": {
+      "version": "30.5.2",
+      "latest": "30.5.2",
+      "released": "2026-09-18",
+      "newest": "2026-09-18",
+      "licence": "MIT",
+      "needs": 4,
+      "downloads": 51432042,
       "deprecated": false,
       "faults": []
     },
@@ -19,7 +52,18 @@
       "newest": "2026-07-11",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 163964028,
+      "downloads": 153395455,
+      "deprecated": false,
+      "faults": []
+    },
+    "@tabler/icons-react": {
+      "version": "3.62.0",
+      "latest": "3.64.0",
+      "released": "2026-12-24",
+      "newest": "2026-12-29",
+      "licence": "MIT",
+      "needs": 1,
+      "downloads": 6017745,
       "deprecated": false,
       "faults": []
     },
@@ -30,7 +74,7 @@
       "newest": "2026-06-11",
       "licence": "MIT",
       "needs": 1,
-      "downloads": 13088219,
+      "downloads": 12603156,
       "deprecated": false,
       "faults": []
     },
@@ -41,7 +85,7 @@
       "newest": "2026-06-11",
       "licence": "MIT",
       "needs": 5,
-      "downloads": 12893993,
+      "downloads": 12426512,
       "deprecated": false,
       "faults": []
     },
@@ -52,7 +96,7 @@
       "newest": "2026-12-18",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 3382518,
+      "downloads": 3058857,
       "deprecated": false,
       "faults": []
     },
@@ -63,7 +107,7 @@
       "newest": "2026-12-24",
       "licence": "MIT",
       "needs": 1,
-      "downloads": 16238442,
+      "downloads": 15009285,
       "deprecated": false,
       "faults": []
     },
@@ -74,7 +118,18 @@
       "newest": "2024-11-26",
       "licence": "Apache-2.0",
       "needs": 1,
-      "downloads": 92868836,
+      "downloads": 90429010,
+      "deprecated": false,
+      "faults": []
+    },
+    "classnames": {
+      "version": "2.5.1",
+      "latest": "2.5.1",
+      "released": "2023-12-29",
+      "newest": "2023-12-29",
+      "licence": "MIT",
+      "needs": 0,
+      "downloads": 42413404,
       "deprecated": false,
       "faults": []
     },
@@ -85,7 +140,7 @@
       "newest": "2024-04-23",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 180176093,
+      "downloads": 171796009,
       "deprecated": false,
       "faults": []
     },
@@ -96,7 +151,40 @@
       "newest": "2026-09-01",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 1186246,
+      "downloads": 1165672,
+      "deprecated": false,
+      "faults": []
+    },
+    "compare-versions": {
+      "version": "6.1.1",
+      "latest": "6.1.1",
+      "released": "2024-07-13",
+      "newest": "2024-07-13",
+      "licence": "MIT",
+      "needs": 0,
+      "downloads": 23436458,
+      "deprecated": false,
+      "faults": []
+    },
+    "d3-array": {
+      "version": "3.2.5",
+      "latest": "3.2.5",
+      "released": "2026-11-03",
+      "newest": "2026-11-03",
+      "licence": "ISC",
+      "needs": 1,
+      "downloads": 153630997,
+      "deprecated": false,
+      "faults": []
+    },
+    "d3-dsv": {
+      "version": "3.0.2",
+      "latest": "3.0.2",
+      "released": "2026-11-03",
+      "newest": "2026-11-03",
+      "licence": "ISC",
+      "needs": 3,
+      "downloads": 34653377,
       "deprecated": false,
       "faults": []
     },
@@ -107,7 +195,7 @@
       "newest": "2026-05-29",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 114953860,
+      "downloads": 107153183,
       "deprecated": false,
       "faults": []
     },
@@ -118,7 +206,7 @@
       "newest": "2026-08-17",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 110750700,
+      "downloads": 103635549,
       "deprecated": false,
       "faults": []
     },
@@ -129,7 +217,84 @@
       "newest": "2026-08-08",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 462482993,
+      "downloads": 448844170,
+      "deprecated": false,
+      "faults": []
+    },
+    "graphemer": {
+      "version": "1.4.0",
+      "latest": "1.4.0",
+      "released": "2022-09-19",
+      "newest": "2022-09-19",
+      "licence": "MIT",
+      "needs": 0,
+      "downloads": 35269851,
+      "deprecated": false,
+      "faults": []
+    },
+    "happy-dom": {
+      "version": "21.0.4",
+      "latest": "21.0.4",
+      "released": "2026-10-20",
+      "newest": "2026-10-20",
+      "licence": "MIT",
+      "needs": 7,
+      "downloads": 41800541,
+      "deprecated": false,
+      "faults": []
+    },
+    "jest": {
+      "version": "30.5.2",
+      "latest": "30.5.2",
+      "released": "2026-09-18",
+      "newest": "2026-09-18",
+      "licence": "MIT",
+      "needs": 4,
+      "downloads": 49559129,
+      "deprecated": false,
+      "faults": []
+    },
+    "joi": {
+      "version": "18.3.2",
+      "latest": "18.3.2",
+      "released": "2026-11-04",
+      "newest": "2026-11-04",
+      "licence": "BSD-3-Clause",
+      "needs": 7,
+      "downloads": 27074481,
+      "deprecated": false,
+      "faults": []
+    },
+    "jsdom": {
+      "version": "31.3.0",
+      "latest": "31.3.0",
+      "released": "2026-12-13",
+      "newest": "2026-12-13",
+      "licence": "MIT",
+      "needs": 19,
+      "downloads": 160032780,
+      "deprecated": false,
+      "faults": []
+    },
+    "lodash-es": {
+      "version": "4.18.1",
+      "latest": "4.18.1",
+      "released": "2026-04-01",
+      "newest": "2026-04-01",
+      "licence": "MIT",
+      "needs": 0,
+      "downloads": 62474186,
+      "deprecated": false,
+      "faults": []
+    },
+    "lucide-react": {
+      "version": "1.96.0",
+      "latest": "1.97.0",
+      "released": "2026-12-23",
+      "newest": "2026-12-30",
+      "licence": "ISC",
+      "needs": 0,
+      "downloads": 150840096,
       "deprecated": false,
       "faults": []
     },
@@ -140,29 +305,29 @@
       "newest": "2025-09-05",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 58271014,
+      "downloads": 54533948,
       "deprecated": false,
       "faults": []
     },
     "markdown-it": {
-      "version": "15.2.1",
-      "latest": "15.2.2",
-      "released": "2026-12-23",
-      "newest": "2026-12-27",
+      "version": "15.2.2",
+      "latest": "15.3.0",
+      "released": "2026-12-27",
+      "newest": "2026-12-30",
       "licence": "MIT",
       "needs": 6,
-      "downloads": 39747728,
+      "downloads": 37408570,
       "deprecated": false,
       "faults": []
     },
     "marked": {
       "version": "18.4.4",
-      "latest": "18.4.4",
+      "latest": "18.4.5",
       "released": "2026-12-22",
-      "newest": "2026-12-22",
+      "newest": "2026-12-29",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 141504968,
+      "downloads": 134899134,
       "deprecated": false,
       "faults": []
     },
@@ -173,7 +338,29 @@
       "newest": "2026-09-26",
       "licence": "MIT",
       "needs": 18,
-      "downloads": 105927159,
+      "downloads": 100942762,
+      "deprecated": false,
+      "faults": []
+    },
+    "moment": {
+      "version": "2.31.0",
+      "latest": "2.31.0",
+      "released": "2026-09-15",
+      "newest": "2026-09-15",
+      "licence": "MIT",
+      "needs": 0,
+      "downloads": 40548105,
+      "deprecated": false,
+      "faults": []
+    },
+    "papaparse": {
+      "version": "5.7.2",
+      "latest": "5.7.2",
+      "released": "2026-12-14",
+      "newest": "2026-12-14",
+      "licence": "MIT",
+      "needs": 0,
+      "downloads": 23116646,
       "deprecated": false,
       "faults": []
     },
@@ -184,7 +371,7 @@
       "newest": "2026-12-17",
       "licence": "Apache-2.0",
       "needs": 0,
-      "downloads": 234514329,
+      "downloads": 228905356,
       "deprecated": false,
       "faults": []
     },
@@ -195,18 +382,40 @@
       "newest": "2026-12-17",
       "licence": "Apache-2.0",
       "needs": 6,
-      "downloads": 35858677,
+      "downloads": 33735129,
+      "deprecated": false,
+      "faults": []
+    },
+    "qs": {
+      "version": "6.17.2",
+      "latest": "6.17.2",
+      "released": "2026-12-10",
+      "newest": "2026-12-10",
+      "licence": "BSD-3-Clause",
+      "needs": 2,
+      "downloads": 258656601,
+      "deprecated": false,
+      "faults": []
+    },
+    "query-string": {
+      "version": "10.0.1",
+      "latest": "10.0.1",
+      "released": "2026-12-09",
+      "newest": "2026-12-09",
+      "licence": "MIT",
+      "needs": 2,
+      "downloads": 22929956,
       "deprecated": false,
       "faults": []
     },
     "radix-ui": {
-      "version": "1.9.1",
+      "version": "1.10.1",
       "latest": "1.10.1",
-      "released": "2026-12-17",
+      "released": "2026-12-27",
       "newest": "2026-12-27",
       "licence": "MIT",
-      "needs": 55,
-      "downloads": 32835715,
+      "needs": 56,
+      "downloads": 32157693,
       "deprecated": false,
       "faults": []
     },
@@ -217,7 +426,7 @@
       "newest": "2026-10-14",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 296265182,
+      "downloads": 287227787,
       "deprecated": false,
       "faults": []
     },
@@ -228,7 +437,7 @@
       "newest": "2026-12-02",
       "licence": "Apache-2.0",
       "needs": 8,
-      "downloads": 8413683,
+      "downloads": 7968827,
       "deprecated": false,
       "faults": []
     },
@@ -239,7 +448,18 @@
       "newest": "2026-10-14",
       "licence": "MIT",
       "needs": 1,
-      "downloads": 281125108,
+      "downloads": null,
+      "deprecated": false,
+      "faults": []
+    },
+    "react-icons": {
+      "version": "5.7.0",
+      "latest": "5.7.0",
+      "released": "2026-06-30",
+      "newest": "2026-06-30",
+      "licence": "MIT",
+      "needs": 0,
+      "downloads": null,
       "deprecated": false,
       "faults": []
     },
@@ -250,7 +470,18 @@
       "newest": "2025-03-07",
       "licence": "MIT",
       "needs": 11,
-      "downloads": 60093172,
+      "downloads": null,
+      "deprecated": false,
+      "faults": []
+    },
+    "react-modal": {
+      "version": "3.16.3",
+      "latest": "3.16.3",
+      "released": "2024-12-17",
+      "newest": "2024-12-17",
+      "licence": "MIT",
+      "needs": 4,
+      "downloads": null,
       "deprecated": false,
       "faults": []
     },
@@ -261,7 +492,18 @@
       "newest": "2026-11-29",
       "licence": "MIT",
       "needs": 10,
-      "downloads": 70202774,
+      "downloads": null,
+      "deprecated": false,
+      "faults": []
+    },
+    "semver": {
+      "version": "7.8.6",
+      "latest": "7.8.6",
+      "released": "2026-11-02",
+      "newest": "2026-11-02",
+      "licence": "ISC",
+      "needs": 0,
+      "downloads": null,
       "deprecated": false,
       "faults": []
     },
@@ -272,29 +514,40 @@
       "newest": "2026-12-01",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 121635212,
+      "downloads": null,
       "deprecated": false,
       "faults": []
     },
     "tailwind-variants": {
       "version": "4.2.1",
-      "latest": "4.2.1",
+      "latest": "4.2.2",
       "released": "2026-12-25",
-      "newest": "2026-12-25",
+      "newest": "2026-12-28",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 6951230,
+      "downloads": null,
       "deprecated": false,
       "faults": []
     },
     "typebox": {
-      "version": "1.4.12",
+      "version": "1.4.13",
       "latest": "1.4.13",
-      "released": "2026-12-22",
+      "released": "2026-12-27",
       "newest": "2026-12-27",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 17190253,
+      "downloads": null,
+      "deprecated": false,
+      "faults": []
+    },
+    "unicode-segmenter": {
+      "version": "0.17.3",
+      "latest": "0.17.3",
+      "released": "2026-07-29",
+      "newest": "2026-07-29",
+      "licence": "MIT",
+      "needs": 0,
+      "downloads": null,
       "deprecated": false,
       "faults": []
     },
@@ -305,7 +558,7 @@
       "newest": "2025-03-14",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 1261438,
+      "downloads": null,
       "deprecated": false,
       "faults": []
     },
@@ -316,7 +569,7 @@
       "newest": "2026-12-04",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 38017131,
+      "downloads": null,
       "deprecated": false,
       "faults": []
     },
@@ -327,7 +580,29 @@
       "newest": "2026-12-24",
       "licence": "MIT",
       "needs": 5,
-      "downloads": 317234615,
+      "downloads": null,
+      "deprecated": false,
+      "faults": []
+    },
+    "vitest": {
+      "version": "5.1.2",
+      "latest": "5.1.2",
+      "released": "2026-11-25",
+      "newest": "2026-11-25",
+      "licence": "MIT",
+      "needs": 13,
+      "downloads": null,
+      "deprecated": false,
+      "faults": []
+    },
+    "yup": {
+      "version": "1.7.1",
+      "latest": "1.7.1",
+      "released": "2025-09-21",
+      "newest": "2025-09-21",
+      "licence": "MIT",
+      "needs": 4,
+      "downloads": null,
       "deprecated": false,
       "faults": []
     },
@@ -338,7 +613,7 @@
       "newest": "2026-10-12",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 463116979,
+      "downloads": null,
       "deprecated": false,
       "faults": []
     }
