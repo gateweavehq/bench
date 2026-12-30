@@ -1,0 +1,10 @@
+node_modules/
+dist/
+out/
+.next/
+.astro/
+.vitepress/cache/
+.vitepress/dist/
+.source/
+*.tsbuildinfo
+bun.lock

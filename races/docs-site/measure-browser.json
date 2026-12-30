@@ -1,0 +1,40 @@
+{
+ "starlight": {
+  "searchMs": 821,
+  "a11yViolations": [],
+  "a11yFaults": 0
+ },
+ "vitepress": {
+  "searchMs": 254,
+  "a11yViolations": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1
+   }
+  ],
+  "a11yFaults": 1
+ },
+ "fumadocs": {
+  "searchMs": null,
+  "searchError": "TimeoutError: page.waitForSelector: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[cmdk-item], [role=\"option\"]') to be visible\n",
+  "a11yViolations": [
+   {
+    "id": "document-title",
+    "impact": "serious",
+    "nodes": 1
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "nodes": 1
+   },
+   {
+    "id": "link-name",
+    "impact": "serious",
+    "nodes": 2
+   }
+  ],
+  "a11yFaults": 4
+ }
+}

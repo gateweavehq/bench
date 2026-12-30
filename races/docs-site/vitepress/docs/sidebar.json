@@ -1,0 +1,134 @@
+{
+ "_root": [
+  {
+   "slug": "community-rules",
+   "title": "Community rules"
+  },
+  {
+   "slug": "index",
+   "title": "Welcome"
+  }
+ ],
+ "agents": [
+  {
+   "slug": "agents/architecture",
+   "title": "Agents architecture"
+  },
+  {
+   "slug": "agents/bun",
+   "title": "Bun"
+  },
+  {
+   "slug": "agents/docker-sandboxes",
+   "title": "Docker cloud sandboxes as a sandbox backend"
+  },
+  {
+   "slug": "agents/first-pull-request",
+   "title": "From zero to a first pull request"
+  },
+  {
+   "slug": "agents/github-app",
+   "title": "Connecting GitHub"
+  }
+ ],
+ "guard": [
+  {
+   "slug": "guard/architecture",
+   "title": "Guard architecture"
+  },
+  {
+   "slug": "guard/bun",
+   "title": "Working with Bun"
+  },
+  {
+   "slug": "guard/index",
+   "title": "Gateweave Guard"
+  },
+  {
+   "slug": "guard/mcp",
+   "title": "MCP"
+  },
+  {
+   "slug": "guard/quickstart",
+   "title": "Quickstart"
+  },
+  {
+   "slug": "guard/self-hosting",
+   "title": "Self-hosting Guard"
+  }
+ ],
+ "track": [
+  {
+   "slug": "track/agent-workflows",
+   "title": "Track agent reference"
+  },
+  {
+   "slug": "track/architecture",
+   "title": "Track architecture"
+  },
+  {
+   "slug": "track/automation",
+   "title": "Automate work in Track"
+  },
+  {
+   "slug": "track/bun",
+   "title": "Working with Bun"
+  },
+  {
+   "slug": "track/ecosystem",
+   "title": "The Gateweave ecosystem"
+  },
+  {
+   "slug": "track/external-writes",
+   "title": "External writes: effect-bound approvals"
+  },
+  {
+   "slug": "track/index",
+   "title": "Gateweave Track"
+  },
+  {
+   "slug": "track/mcp",
+   "title": "MCP reference"
+  },
+  {
+   "slug": "track/quickstart",
+   "title": "Quickstart"
+  },
+  {
+   "slug": "track/roadmap",
+   "title": "Track roadmap"
+  },
+  {
+   "slug": "track/self-hosting",
+   "title": "Self-hosting Track"
+  },
+  {
+   "slug": "track/automation/make",
+   "title": "Make starter template"
+  },
+  {
+   "slug": "track/automation/n8n",
+   "title": "n8n starter template"
+  },
+  {
+   "slug": "track/automation/zapier",
+   "title": "Zapier starter template"
+  },
+  {
+   "slug": "track/recipes/langchain",
+   "title": "Use Track from LangChain"
+  },
+  {
+   "slug": "track/recipes/notes-to-issues",
+   "title": "Turn meeting notes into issues"
+  },
+  {
+   "slug": "track/recipes/project-update",
+   "title": "Write a project's weekly update from the board"
+  },
+  {
+   "slug": "track/recipes/triage-intake",
+   "title": "Triage a team's intake"
+  }
+ ]
+}

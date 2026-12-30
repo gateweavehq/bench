@@ -1,0 +1,9 @@
+{
+  "name": "race-docs-site",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "playwright-core": "1.49.1",
+    "axe-core": "4.10.2"
+  }
+}

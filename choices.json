@@ -1,7 +1,8 @@
 {
   "about": "What we use for each need, and why. status: measured (a race here decided), read (decided from the sources named), open (we use it, nobody has measured it yet).",
   "choices": [
-    { "need": "Check data from forms and APIs",
+    {
+      "need": "Check data from forms and APIs",
       "kind": "library",
       "race": "validators",
       "use_in_race": "valibot",
@@ -15,7 +16,8 @@
       "rule": "Import as `import * as v from \"valibot\"`. Our own code does not import Zod, in the browser or on a server. It may stay only inside a package we use, or where such a package accepts nothing else; then a comment names that package. Two traps: `v.object` also takes a list, and `minLength`/`maxLength` count an emoji twice, so refuse lists and count characters with one shared helper. Before you replace a schema, record what the old one answers and compare.",
       "why": "The smallest and the quickest to start where making code at run time is forbidden, as on Cloudflare Workers."
     },
-    { "need": "Join Tailwind class names",
+    {
+      "need": "Join Tailwind class names",
       "kind": "library",
       "race": "class-names",
       "use_in_race": "clsx+tailwind-merge",
@@ -28,7 +30,8 @@
       "rule": "One `cn()` helper per app.",
       "why": "The others run faster by a tenth of a microsecond and cost a visitor more to load."
     },
-    { "need": "Dates without a clock time",
+    {
+      "need": "Dates without a clock time",
       "kind": "library",
       "race": "dates",
       "use_in_race": "no-library",
@@ -43,7 +46,8 @@
       "rule": "A calendar date is a `YYYY-MM-DD` string. Count days in UTC, write them with `Intl.DateTimeFormat` and `timeZone: \"UTC\"`. Temporal once every browser we support has it.",
       "why": "Nothing to load, and no time zone can move the day."
     },
-    { "need": "Turn Markdown into HTML",
+    {
+      "need": "Turn Markdown into HTML",
       "kind": "library",
       "race": "markdown",
       "use_in_race": "marked",
@@ -56,7 +60,8 @@
       "rule": "marked lets HTML through: use it only for text we wrote ourselves. Text by anybody else goes through react-markdown, which does not.",
       "why": "The smallest of the four. For text by others safety counts before size."
     },
-    { "need": "A dialog",
+    {
+      "need": "A dialog",
       "kind": "ui",
       "race": "dialog",
       "use_in_race": "native",
@@ -68,7 +73,8 @@
       "rule": "`showModal()`, a heading named by `aria-labelledby`, focus back to the button. In an app that already loads Radix for menus and selects, use its Dialog.",
       "why": "All four pass the keyboard and screen reader checks; this one costs nothing to load."
     },
-    { "need": "Menus, selects, comboboxes, tooltips",
+    {
+      "need": "Menus, selects, comboboxes, tooltips",
       "kind": "ui",
       "use": "radix-ui, as our apps have it; Base UI in a new app",
       "instead_of": [
@@ -80,7 +86,8 @@
       "why": "shadcn/ui starts new projects with Base UI since July 2026; Radix is still looked after, so nothing has to move.",
       "source": "https://blog.openreplay.com/shadcn-ui-radix-base-ui-switch/"
     },
-    { "need": "Charts",
+    {
+      "need": "Charts",
       "kind": "ui",
       "race": "charts",
       "use_in_race": "no-library",
@@ -92,7 +99,8 @@
       "rule": "A line, bars or a sparkline need no library. Load a chart only on the page that shows it.",
       "why": "recharts is by far the heaviest and the slowest of the five."
     },
-    { "need": "Motion",
+    {
+      "need": "Motion",
       "kind": "ui",
       "use": "CSS transitions and view transitions",
       "instead_of": [
@@ -103,7 +111,8 @@
       "rule": "Move only `transform` and `opacity`, and respect `prefers-reduced-motion`.",
       "why": "Needs no script; a library must first show what CSS cannot do."
     },
-    { "need": "Icons",
+    {
+      "need": "Icons",
       "kind": "ui",
       "use": "lucide-react",
       "instead_of": [
@@ -114,7 +123,8 @@
       "rule": "Import each icon by its name. An icon alone in a button needs an `aria-label`.",
       "why": "One set in all our apps."
     },
-    { "need": "Styling",
+    {
+      "need": "Styling",
       "kind": "ui",
       "use": "Tailwind CSS 4 with colours as CSS variables",
       "instead_of": [
@@ -125,7 +135,8 @@
       "rule": "Colours, spacing and type come from the tokens of the app, never as loose values.",
       "why": "No script at run time."
     },
-    { "need": "Web framework",
+    {
+      "need": "Web framework",
       "kind": "architecture",
       "use": "TanStack Start on Cloudflare Workers",
       "instead_of": [
@@ -135,7 +146,8 @@
       "rule": "Load data in the route, not in an effect after the page is there.",
       "why": "Typed routes, server rendering, and it runs on Workers."
     },
-    { "need": "Build a web app",
+    {
+      "need": "Build a web app",
       "kind": "architecture",
       "use": "Vite 8",
       "instead_of": [
@@ -148,7 +160,8 @@
       "why": "It bundles in Rust now. Bun's own bundler cannot build TanStack Start yet.",
       "source": "https://github.com/TanStack/router/pull/8804"
     },
-    { "need": "Install packages and run scripts",
+    {
+      "need": "Install packages and run scripts",
       "kind": "architecture",
       "use": "Bun 1.5",
       "instead_of": [
@@ -159,7 +172,8 @@
       "rule": "`bun install --frozen-lockfile`. A new version waits three days; a security repair does not. A repository that moves to Bun gets a check for known faults in its packages in the same change, because GitHub does not read `bun.lock`.",
       "why": "Installs took a half to a twentieth of the time in our repositories."
     },
-    { "need": "Types",
+    {
+      "need": "Types",
       "kind": "architecture",
       "use": "TypeScript 7.1",
       "instead_of": [
@@ -169,7 +183,8 @@
       "rule": "`strict` on. No `any`, no `@ts-ignore`.",
       "why": "The native compiler; our checks run in a fraction of the time."
     },
-    { "need": "Find faults in code without running it",
+    {
+      "need": "Find faults in code without running it",
       "kind": "architecture",
       "use": "Oxlint, with type-aware rules",
       "instead_of": [
@@ -180,7 +195,8 @@
       "rule": "Hooks, accessibility and promises nobody waits for are errors, not warnings.",
       "why": "It found all of 14 planted faults, Biome 13: only Oxlint sees a promise nobody waits for. That needs types and costs time: 7.5 s on one of our apps, against 1.1 s for Biome. A race here is on its way."
     },
-    { "need": "Format code",
+    {
+      "need": "Format code",
       "kind": "architecture",
       "use": "Biome, as our apps have it",
       "instead_of": [
@@ -190,7 +206,8 @@
       "rule": "The formatter decides; nobody discusses spaces.",
       "why": "Oxfmt was twice as fast, but it is still before version 1 and would rewrite many files. We look again at 1.0."
     },
-    { "need": "Tests",
+    {
+      "need": "Tests",
       "kind": "architecture",
       "race": "test-runners",
       "use_in_race": "bun",
@@ -204,7 +221,8 @@
       "rule": "A repair comes with a test that fails without it. Code that runs on Workers stays in @cloudflare/vitest-plugin: bun test cannot run there. A page comes from happy-dom, but the size of a box and a modal dialog are tested in a real browser, because happy-dom and jsdom both answer them wrong. bun test runs every file in one process, so a suite whose files set globals stays in Vitest.",
       "why": "bun test scores highest in our race: in the run of 2026-12-26 it ran the whole suite of 300 tests in 207 ms, Vitest in 2.68 s, about 13 times as long, each with its default command and warm. It passes a file without tests, and a global one file sets reaches the next file, which Vitest does not let happen; a fake clock left installed did not. Jest and node --test did not exit within 30 s in our one-file probe when a test left a timer running. happy-dom answers like the browser in 8 of 10 checks, jsdom in 7, and is quicker."
     },
-    { "need": "Database access",
+    {
+      "need": "Database access",
       "kind": "architecture",
       "use": "drizzle-orm on D1",
       "instead_of": [
@@ -214,7 +232,8 @@
       "rule": "A migration only adds; it goes live before the code that needs it, so the code before it keeps working.",
       "why": "Small, typed, and the SQL stays visible."
     },
-    { "need": "Sign-in",
+    {
+      "need": "Sign-in",
       "kind": "architecture",
       "use": "better-auth 1.7",
       "instead_of": [
@@ -224,7 +243,8 @@
       "rule": "An email address belongs to somebody only after it is confirmed.",
       "why": "Passkeys and a second factor are part of it."
     },
-    { "need": "Rules for coding agents",
+    {
+      "need": "Rules for coding agents",
       "kind": "architecture",
       "use": "a short block inside AGENTS.md",
       "instead_of": [
@@ -234,6 +254,20 @@
       "rule": "Keep it short enough to be read every time.",
       "why": "In Vercel's test 100 % of the tasks passed with the text in AGENTS.md and at most 79 % with a skill, which was often never opened.",
       "source": "https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals"
+    },
+    {
+      "need": "Build a product documentation site",
+      "kind": "framework",
+      "race": "docs-site",
+      "use_in_race": "starlight",
+      "use": "Astro + Starlight",
+      "instead_of": [
+        "VitePress",
+        "Fumadocs"
+      ],
+      "status": "measured",
+      "rule": "Static export, search out of the box. Do not reach for a React-runtime documentation framework for a static site.",
+      "why": "Builds fastest cold, ships 9 kB of JavaScript for a page where VitePress needs 177 kB and Fumadocs 1387 kB, search answers with no own code, zero accessibility faults measured, least own code. Staying on Starlight is the measured answer."
     }
   ],
   "right_code": [
