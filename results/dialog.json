@@ -2,8 +2,8 @@
   "race": "dialog",
   "title": "Open a dialog",
   "kind": "dialog",
-  "measured": "2026-12-26",
-  "machine": "AMD EPYC 9V45 96-Core Processor, linux, Node 24.24.0",
+  "measured": "2026-12-28",
+  "machine": "AMD EPYC 9V74 80-Core Processor, linux, Node 26.15.0",
   "rounds": 9,
   "chosen": "native",
   "proposal": {
@@ -17,12 +17,12 @@
       "right": true,
       "problem": null,
       "size": 246,
-      "time": 2400,
-      "noise": 0.04,
+      "time": 2100,
+      "noise": 0.19,
       "engines": {
-        "chrome": 2400,
-        "phone": 9400,
-        "firefox": 4000,
+        "chrome": 2100,
+        "phone": 9000,
+        "firefox": 3000,
         "webkit": 4000
       },
       "score": 1
@@ -35,15 +35,15 @@
       "right": true,
       "problem": null,
       "size": 16161,
-      "time": 11700,
-      "noise": 0.09,
+      "time": 12500,
+      "noise": 0.14,
       "engines": {
-        "chrome": 11700,
-        "phone": 42600,
+        "chrome": 12500,
+        "phone": 43700,
         "firefox": 12000,
         "webkit": 19000
       },
-      "score": 0.12
+      "score": 0.11
     },
     {
       "name": "base-ui",
@@ -53,15 +53,15 @@
       "right": true,
       "problem": null,
       "size": 22629,
-      "time": 13000,
-      "noise": 0.03,
+      "time": 13800,
+      "noise": 0.08,
       "engines": {
-        "chrome": 13000,
-        "phone": 45100,
+        "chrome": 13800,
+        "phone": 47500,
         "firefox": 12000,
-        "webkit": 18000
+        "webkit": 19000
       },
-      "score": 0.1
+      "score": 0.09
     },
     {
       "name": "react-aria",
@@ -71,15 +71,15 @@
       "right": true,
       "problem": null,
       "size": 25766,
-      "time": 10900,
-      "noise": 0.1,
+      "time": 11100,
+      "noise": 0.09,
       "engines": {
-        "chrome": 10900,
-        "phone": 42400,
-        "firefox": 12000,
-        "webkit": 18000
+        "chrome": 11100,
+        "phone": 43800,
+        "firefox": 11000,
+        "webkit": 19000
       },
-      "score": 0.1
+      "score": 0.09
     }
   ]
 }
