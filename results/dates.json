@@ -2,8 +2,8 @@
   "race": "dates",
   "title": "Work with a calendar date",
   "kind": "function",
-  "measured": "2026-12-28",
-  "machine": "AMD EPYC 9V74 80-Core Processor, linux, Node 26.15.0",
+  "measured": "2026-12-29",
+  "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1",
   "rounds": 9,
   "chosen": "no-library",
   "proposal": {
@@ -17,9 +17,9 @@
       "right": true,
       "problem": null,
       "size": 185,
-      "start": 11807.9,
-      "time": 1.5,
-      "noise": 0.02,
+      "start": 17845.2,
+      "time": 2.5,
+      "noise": 0.09,
       "score": 0.77
     },
     {
@@ -30,9 +30,9 @@
       "right": true,
       "problem": null,
       "size": 3177,
-      "start": 948.3,
-      "time": 5.2,
-      "noise": 0.01,
+      "start": 1167.3,
+      "time": 7.8,
+      "noise": 0.18,
       "score": 0.47
     },
     {
@@ -43,10 +43,10 @@
       "right": true,
       "problem": null,
       "size": 6117,
-      "start": 1394.5,
-      "time": 7.7,
-      "noise": 0.01,
-      "score": 0.3
+      "start": 1633.8,
+      "time": 11.3,
+      "noise": 0.03,
+      "score": 0.32
     },
     {
       "name": "luxon",
@@ -56,10 +56,23 @@
       "right": true,
       "problem": null,
       "size": 19788,
-      "start": 2978.1,
-      "time": 20.6,
+      "start": 3045.5,
+      "time": 37.1,
+      "noise": 0.11,
+      "score": 0.14
+    },
+    {
+      "name": "moment",
+      "versions": {
+        "moment": "2.31.0"
+      },
+      "right": true,
+      "problem": null,
+      "size": 18815,
+      "start": 5430,
+      "time": 12.2,
       "noise": 0.04,
-      "score": 0.13
+      "score": 0.14
     }
   ]
 }

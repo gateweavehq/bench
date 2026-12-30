@@ -2,8 +2,8 @@
   "race": "dialog",
   "title": "Open a dialog",
   "kind": "dialog",
-  "measured": "2026-12-28",
-  "machine": "AMD EPYC 9V74 80-Core Processor, linux, Node 26.15.0",
+  "measured": "2026-12-30",
+  "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1",
   "rounds": 9,
   "chosen": "native",
   "proposal": {
@@ -17,33 +17,33 @@
       "right": true,
       "problem": null,
       "size": 246,
-      "time": 2100,
-      "noise": 0.19,
+      "time": 10200,
+      "noise": 0.01,
       "engines": {
-        "chrome": 2100,
-        "phone": 9000,
-        "firefox": 3000,
-        "webkit": 4000
+        "chrome": 10200,
+        "phone": 73500,
+        "firefox": 7000,
+        "webkit": 6000
       },
       "score": 1
     },
     {
-      "name": "radix-ui",
+      "name": "react-modal",
       "versions": {
-        "radix-ui": "1.9.1"
+        "react-modal": "3.16.3"
       },
       "right": true,
       "problem": null,
-      "size": 16161,
-      "time": 12500,
-      "noise": 0.14,
+      "size": 7979,
+      "time": 15200,
+      "noise": 0.02,
       "engines": {
-        "chrome": 12500,
-        "phone": 43700,
-        "firefox": 12000,
-        "webkit": 19000
+        "chrome": 15200,
+        "phone": 90100,
+        "firefox": 11000,
+        "webkit": 18000
       },
-      "score": 0.11
+      "score": 0.32
     },
     {
       "name": "base-ui",
@@ -53,15 +53,33 @@
       "right": true,
       "problem": null,
       "size": 22629,
-      "time": 13800,
-      "noise": 0.08,
+      "time": 31000,
+      "noise": 0.03,
       "engines": {
-        "chrome": 13800,
-        "phone": 47500,
-        "firefox": 12000,
-        "webkit": 19000
+        "chrome": 31000,
+        "phone": 283200,
+        "firefox": 29000,
+        "webkit": 108000
       },
-      "score": 0.09
+      "score": 0.15
+    },
+    {
+      "name": "radix-ui",
+      "versions": {
+        "radix-ui": "1.10.1"
+      },
+      "right": true,
+      "problem": null,
+      "size": 18813,
+      "time": 30900,
+      "noise": 0.02,
+      "engines": {
+        "chrome": 30900,
+        "phone": 226400,
+        "firefox": 36000,
+        "webkit": 153000
+      },
+      "score": 0.15
     },
     {
       "name": "react-aria",
@@ -71,15 +89,15 @@
       "right": true,
       "problem": null,
       "size": 25766,
-      "time": 11100,
-      "noise": 0.09,
+      "time": 28700,
+      "noise": 0.02,
       "engines": {
-        "chrome": 11100,
-        "phone": 43800,
-        "firefox": 11000,
-        "webkit": 19000
+        "chrome": 28700,
+        "phone": 260700,
+        "firefox": 29000,
+        "webkit": 78000
       },
-      "score": 0.09
+      "score": 0.15
     }
   ]
 }
