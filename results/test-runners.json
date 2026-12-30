@@ -1,0 +1,176 @@
+{
+  "race": "test-runners",
+  "title": "Run our tests",
+  "kind": "test-runner",
+  "measured": "2026-12-26",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 26.15.1",
+  "rounds": 9,
+  "needs": [
+    {
+      "id": "broken-assertion",
+      "need": "fails on a broken assertion",
+      "hard": true
+    },
+    {
+      "id": "unawaited-promise",
+      "need": "fails on a promise nobody awaits that goes wrong",
+      "hard": true
+    },
+    {
+      "id": "leaked-timer",
+      "need": "exits within 30 s in our one-file probe when a test leaves a timer running",
+      "hard": false
+    },
+    {
+      "id": "empty-file",
+      "need": "fails on a test file without tests",
+      "hard": false
+    },
+    {
+      "id": "global-leak",
+      "need": "keeps a global one file sets out of the next file",
+      "hard": false
+    }
+  ],
+  "miss": 0.15,
+  "chosen": "bun",
+  "proposal": {
+    "look": false,
+    "why": "bun leads"
+  },
+  "summary": "bun scores highest, vitest next.",
+  "candidates": [
+    {
+      "name": "bun",
+      "versions": {
+        "bun": "1.5.0"
+      },
+      "problem": null,
+      "checks": {
+        "broken-assertion": true,
+        "unawaited-promise": true,
+        "leaked-timer": true,
+        "empty-file": false,
+        "global-leak": false
+      },
+      "why": {
+        "empty-file": "passed",
+        "global-leak": "the second file saw the first file's global"
+      },
+      "tests": 300,
+      "files": 30,
+      "rounds": 9,
+      "dropped": 0,
+      "cold": 11.4,
+      "whole": 207,
+      "one": 13.5,
+      "memory": 71,
+      "noise": 0.06,
+      "missed": [
+        "fails on a test file without tests",
+        "keeps a global one file sets out of the next file"
+      ],
+      "costs": 0.3,
+      "right": true,
+      "speed": 1,
+      "score": 0.7
+    },
+    {
+      "name": "vitest",
+      "versions": {
+        "vitest": "5.1.2"
+      },
+      "problem": null,
+      "checks": {
+        "broken-assertion": true,
+        "unawaited-promise": true,
+        "leaked-timer": true,
+        "empty-file": true,
+        "global-leak": true
+      },
+      "why": {},
+      "tests": 300,
+      "files": 30,
+      "rounds": 9,
+      "dropped": 0,
+      "cold": 488,
+      "whole": 2683,
+      "one": 500,
+      "memory": 435,
+      "noise": 0.04,
+      "missed": [],
+      "costs": 0,
+      "right": true,
+      "speed": 0.05,
+      "score": 0.05
+    },
+    {
+      "name": "jest",
+      "versions": {
+        "jest": "30.5.2"
+      },
+      "problem": null,
+      "checks": {
+        "broken-assertion": true,
+        "unawaited-promise": true,
+        "leaked-timer": false,
+        "empty-file": true,
+        "global-leak": true
+      },
+      "why": {
+        "leaked-timer": "did not exit within 30 s"
+      },
+      "tests": 300,
+      "files": 30,
+      "rounds": 9,
+      "dropped": 0,
+      "cold": 444.8,
+      "whole": 1550.9,
+      "one": 465.8,
+      "memory": 588,
+      "noise": 0.01,
+      "missed": [
+        "exits within 30 s in our one-file probe when a test leaves a timer running"
+      ],
+      "costs": 0.15,
+      "right": true,
+      "speed": 0.08,
+      "score": 0
+    },
+    {
+      "name": "node",
+      "versions": {
+        "node": "26.15.1"
+      },
+      "problem": null,
+      "checks": {
+        "broken-assertion": true,
+        "unawaited-promise": true,
+        "leaked-timer": false,
+        "empty-file": false,
+        "global-leak": true
+      },
+      "why": {
+        "leaked-timer": "did not exit within 30 s",
+        "empty-file": "passed"
+      },
+      "tests": 300,
+      "files": 30,
+      "rounds": 9,
+      "dropped": 0,
+      "cold": 119.7,
+      "whole": 1482,
+      "one": 140.2,
+      "memory": 342,
+      "noise": 0.03,
+      "missed": [
+        "exits within 30 s in our one-file probe when a test leaves a timer running",
+        "fails on a test file without tests"
+      ],
+      "costs": 0.3,
+      "right": true,
+      "speed": 0.12,
+      "score": 0
+    }
+  ]
+}

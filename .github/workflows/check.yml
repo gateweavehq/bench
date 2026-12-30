@@ -29,3 +29,5 @@ jobs:
       - run: bun run test
       - name: Every race still runs
         run: BENCH_ROUNDS=3 bun run race
+      - name: The test races still run
+        run: BENCH_ROUNDS=3 bun run testing

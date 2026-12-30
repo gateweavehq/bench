@@ -20,7 +20,7 @@ Written by gateweavehq/bench from what was measured. Do not edit it here: change
 - **Types:** TypeScript 7.1, not TypeScript 5 and 6. `strict` on. No `any`, no `@ts-ignore`.
 - **Find faults in code without running it:** Oxlint, with type-aware rules, not ESLint, Biome's linter. Hooks, accessibility and promises nobody waits for are errors, not warnings.
 - **Format code:** Biome, as our apps have it, not Prettier. The formatter decides; nobody discusses spaces.
-- **Tests:** Vitest 5, with @cloudflare/vitest-plugin for code that runs on Workers, not jest, @cloudflare/vitest-pool-workers. A repair comes with a test that fails without it.
+- **Tests:** Vitest 5 for pages, Workers code and files that share globals, with @cloudflare/vitest-plugin on Workers; bun test for suites of plain functions, not jest, node --test, @cloudflare/vitest-pool-workers. A repair comes with a test that fails without it. Code that runs on Workers stays in @cloudflare/vitest-plugin: bun test cannot run there. A page comes from happy-dom, but the size of a box and a modal dialog are tested in a real browser, because happy-dom and jsdom both answer them wrong. bun test runs every file in one process, so a suite whose files set globals stays in Vitest.
 - **Database access:** drizzle-orm on D1, not prisma. A migration only adds; it goes live before the code that needs it, so the code before it keeps working.
 - **Sign-in:** better-auth 1.7, not a sign-in of our own. An email address belongs to somebody only after it is confirmed.
 - **Rules for coding agents:** a short block inside AGENTS.md, not a skill the agent has to open. Keep it short enough to be read every time.

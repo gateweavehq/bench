@@ -39,7 +39,7 @@ Which library, tool and way of building do we choose at Gateweave, and why? This
 | Types | **TypeScript 7.1** | TypeScript 5 and 6 | The native compiler; our checks run in a fraction of the time. | our own use |
 | Find faults in code without running it | **Oxlint, with type-aware rules** | ESLint, Biome's linter | It found all of 14 planted faults, Biome 13: only Oxlint sees a promise nobody waits for. That needs types and costs time: 7.5 s on one of our apps, against 1.1 s for Biome. A race here is on its way. | not measured yet |
 | Format code | **Biome, as our apps have it** | Prettier | Oxfmt was twice as fast, but it is still before version 1 and would rewrite many files. We look again at 1.0. | not measured yet |
-| Tests | **Vitest 5, with @cloudflare/vitest-plugin for code that runs on Workers** | jest, @cloudflare/vitest-pool-workers | Tests run in the runtime the code runs in. | not measured yet |
+| Tests | **Vitest 5 for pages, Workers code and files that share globals, with @cloudflare/vitest-plugin on Workers; bun test for suites of plain functions** | jest, node --test, @cloudflare/vitest-pool-workers | bun test scores highest in our race: in the run of 2026-12-26 it ran the whole suite of 300 tests in 207 ms, Vitest in 2.68 s, about 13 times as long, each with its default command and warm. It passes a file without tests, and a global one file sets reaches the next file, which Vitest does not let happen; a fake clock left installed did not. Jest and node --test did not exit within 30 s in our one-file probe when a test left a timer running. happy-dom answers like the browser in 8 of 10 checks, jsdom in 7, and is quicker. | [race](results/test-runners.json) |
 | Database access | **drizzle-orm on D1** | prisma | Small, typed, and the SQL stays visible. | not measured yet |
 | Sign-in | **better-auth 1.7** | a sign-in of our own | Passkeys and a second factor are part of it. | not measured yet |
 | Rules for coding agents | **a short block inside AGENTS.md** | a skill the agent has to open | In Vercel's test 100 % of the tasks passed with the text in AGENTS.md and at most 79 % with a skill, which was often never opened. | [source](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals) |
@@ -167,6 +167,39 @@ The same model (`@cf/deepseek-ai/deepseek-v4.1-flash-1214`), the same Chrome, th
 | **browser-use** 1.0.12 | 8 of 9 | 10.4 s | 8.6 | 34,358 | 4,711 | 0.344 cents |
 
 Measured 2026-12-26, 3 rounds of each job. The jobs are easy and few, so this shows price and speed, not which tool is the most able. Stagehand 4 has no agent of its own: our loop calls its act and extract, and both kinds of model calls count.
+
+### Run our tests
+
+The same 300 tests in 30 files for each, counted from each runner's own summary: plain functions, a fake clock with mocks, and a page from happy-dom. Two checks come first: a runner that misses one tells you something false, and is shown with its numbers but not scored (fails on a broken assertion; fails on a promise nobody awaits that goes wrong). Three more cost 0.15 each from the score, the same for every runner (exits within 30 s in our one-file probe when a test leaves a timer running; fails on a test file without tests; keeps a global one file sets out of the next file). Each check runs once in a folder of its own; a check counts only when its test left a mark that it ran, and a check that must fail also needs the same file without the bug to pass, so a crash or a file that does not load is not read as a result. Code that runs on Workers is not in this race: `bun test` cannot run there, so @cloudflare/vitest-plugin stays.
+
+| Runner | Score | Speed | Whole suite | One file | A file with one test | Memory | Does not |
+|---|---|---|---|---|---|---|---|
+| **bun** 1.5.0 | 0.7 | 1 | 207 ms | 14 ms | 11 ms | 71 MB | fails on a test file without tests; keeps a global one file sets out of the next file |
+| vitest 5.1.2 | 0.05 | 0.05 | 2.68 s | 500 ms | 488 ms | 435 MB | nothing |
+| jest 30.5.2 | 0 | 0.08 | 1.55 s | 466 ms | 445 ms | 588 MB | exits within 30 s in our one-file probe when a test leaves a timer running |
+| node 26.15.1 | 0 | 0.12 | 1.48 s | 140 ms | 120 ms | 342 MB | exits within 30 s in our one-file probe when a test leaves a timer running; fails on a test file without tests |
+
+The times are the wall time of each tool's default command, warm: in each round a file with one test, the whole suite and one file of it run one after another in the same folders, and what a tool keeps between runs stays. They do not compare equal isolation (node starts a process for each file, bun runs all files in one, Vitest and Jest each load a file their own way), and none of them is a cold start. A round counts only when all three runs pass and ran every test they hold; none was dropped. Speed is 1 for the quickest; the whole suite counts half, one file and a file with one test a quarter each. The score is speed less 0.15 for each miss: that weight is our choice, not a measurement. Memory is what all processes of a whole run hold at most at once. Measured 2026-12-26, 9 rounds in changing order, middle value, Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 26.15.1. bun scores highest, vitest next. bun leads.
+
+### A page to test against without a browser
+
+Ten things our pages do, with the same HTML and code in each; the real browser's answer is the right one.
+
+| Check | happy-dom 21.0.4 | jsdom 31.3.0 | chromium 158.0.8127.88 |
+|---|---|---|---|
+| innerText leaves out a hidden element | same | **undefined** | "ac" |
+| a closed dialog is not shown | same | same | "none" |
+| the size of a box with padding | **0** | **0** | 120 |
+| an email field refuses a word without @ | same | same | false |
+| showModal makes a dialog modal | **[true,false]** | **throws TypeError** | [true,true] |
+| a click on a label ticks its box | same | same | true |
+| a disabled button takes no focus | same | same | false |
+| requestSubmit names the button that sent the form | same | same | "go" |
+| a :has() selector | same | same | true |
+| a media query for the width of the window | same | same | true |
+| Time for all ten | 27 ms | 48 ms | 25 ms |
+
+A bold answer differs from chromium. Measured 2026-12-26, 9 rounds, Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 26.15.1. happy-dom answers like the browser in 8 of 10, jsdom answers like the browser in 7 of 10. Neither does for: box-size, modal-dialog. Test these in a browser.
 <!-- races:end -->
 
 ## CI
@@ -244,6 +277,7 @@ A race does not decide alone. When another candidate is clearly ahead, the weekl
 ```sh
 bun install --frozen-lockfile
 bun run race            # all races, or: bun run race validators
+bun run testing         # test runners and pages, or: bun run testing runners
 bun run readme          # writes the tables and RULES.md
 bun run test
 ```
@@ -252,7 +286,7 @@ It needs Node 24, Bun 1.5 and Chrome.
 
 ## Add a candidate or a race
 
-Add a file to `races/<race>/` that exports `run(input)`, or a React component for `dialog` and `charts`. A new race needs a `race.mjs` with its cases. If your candidate is used in an unfair way, please open a pull request: we want the best version of each.
+Add a file to `races/<race>/` that exports `run(input)`, or a React component for `dialog` and `charts`. A new race needs a `race.mjs` with its cases. A test runner is added in `testing/runners.mjs` with the first lines of a test file in its own words; the suite and what a runner must do are in `testing/suite.mjs`, the page checks in `testing/pages.mjs`. If your candidate is used in an unfair way, please open a pull request: we want the best version of each.
 
 ## Licence
 
