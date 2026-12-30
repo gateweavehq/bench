@@ -29,6 +29,7 @@ Written by gateweavehq/bench from what was measured. Do not edit it here: change
 - **Database access:** drizzle-orm on D1, not prisma. A migration only adds; it goes live before the code that needs it, so the code before it keeps working.
 - **Sign-in:** better-auth 1.7, not a sign-in of our own. An email address belongs to somebody only after it is confirmed.
 - **Rules for coding agents:** a short block inside AGENTS.md, not a skill the agent has to open. Keep it short enough to be read every time.
+- **Build a product documentation site:** Astro + Starlight, not VitePress, Fumadocs. Static export, search out of the box. Do not reach for a React-runtime documentation framework for a static site.
 
 ## Right code
 

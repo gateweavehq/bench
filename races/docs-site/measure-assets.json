@@ -1,0 +1,23 @@
+{
+ "starlight": {
+  "jsBytes": 8976,
+  "cssBytes": 86542,
+  "inlineJsBytes": 4660,
+  "deadInternalLinks": 12,
+  "internalLinksChecked": 1305
+ },
+ "vitepress": {
+  "jsBytes": 177125,
+  "cssBytes": 105790,
+  "inlineJsBytes": 302,
+  "deadInternalLinks": 11,
+  "internalLinksChecked": 1312
+ },
+ "fumadocs": {
+  "jsBytes": 1387297,
+  "cssBytes": 38477,
+  "inlineJsBytes": 45377,
+  "deadInternalLinks": 31,
+  "internalLinksChecked": 693
+ }
+}

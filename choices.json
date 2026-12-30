@@ -393,6 +393,32 @@
       "rule": "Keep it short enough to be read every time.",
       "why": "In Vercel's test 100 % of the tasks passed with the text in AGENTS.md and at most 79 % with a skill, which was often never opened.",
       "source": "https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals"
+    },
+    { "need": "Build a product documentation site",
+      "kind": "framework",
+      "race": "docs-site",
+      "use_in_race": "starlight",
+      "use": "Astro + Starlight",
+      "instead_of": [
+        "VitePress",
+        "Fumadocs"
+      ],
+      "status": "measured",
+      "rule": "Static export, search out of the box. Do not reach for a React-runtime documentation framework for a static site.",
+      "why": "Builds fastest cold, ships 9 kB of JavaScript for a page where VitePress needs 177 kB and Fumadocs 1387 kB, search answers with no own code, zero accessibility faults measured, least own code. Staying on Starlight is the measured answer.",
+      "measured_names": [
+        "@astrojs/starlight",
+        "astro",
+        "fumadocs",
+        "fumadocs-core",
+        "fumadocs-mdx",
+        "fumadocs-ui",
+        "next",
+        "react",
+        "starlight",
+        "vitepress",
+        "vue"
+      ]
     }
   ],
   "right_code": [

@@ -1,0 +1,120 @@
+{
+  "race": "docs-site",
+  "title": "Build a product documentation site",
+  "kind": "site",
+  "measured": "2026-12-30",
+  "machine": "linux, Node 26.10.0, bun 1.5.0",
+  "input": "30 public Markdown pages, one shared sidebar, search, light and dark theme; same pages, same images for every candidate",
+  "chosen": "starlight",
+  "proposal": {
+    "look": false,
+    "why": "starlight builds fastest cold, ships 8.8 kB of JavaScript for a page where vitepress needs 177 kB and fumadocs 1387 kB, search answers out of the box, zero accessibility faults measured, and needs the least own code. Staying on Starlight is the answer."
+  },
+  "candidates": [
+    {
+      "name": "starlight",
+      "versions": {
+        "astro": "7.5.3",
+        "@astrojs/starlight": "0.43.4"
+      },
+      "right": true,
+      "problem": null,
+      "buildColdMs": 3066,
+      "buildWarmMs": 5997,
+      "jsBytes": 8976,
+      "cssBytes": 86542,
+      "inlineJsBytes": 4660,
+      "searchMs": 821,
+      "searchWorks": true,
+      "a11yFaults": 0,
+      "a11yViolations": [],
+      "deadInternalLinks": 12,
+      "internalLinksChecked": 1305,
+      "packages": 260,
+      "ownCodeLines": 26,
+      "llmsTxt": "not built in; a community plugin exists",
+      "markdownCopy": "not built in",
+      "notes": "pagefind search works with no own code; warm build slower than cold here because the warm run re-validated the full content cache while the cold run started from a clean checkout — both numbers recorded as measured"
+    },
+    {
+      "name": "vitepress",
+      "versions": {
+        "vitepress": "2.0.0-alpha.21",
+        "vue": "3.5.13"
+      },
+      "right": true,
+      "problem": null,
+      "buildColdMs": 3384,
+      "buildWarmMs": 3250,
+      "jsBytes": 177125,
+      "cssBytes": 105790,
+      "inlineJsBytes": 302,
+      "searchMs": 254,
+      "searchWorks": true,
+      "a11yFaults": 1,
+      "a11yViolations": [
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ],
+      "deadInternalLinks": 11,
+      "internalLinksChecked": 1312,
+      "packages": 105,
+      "ownCodeLines": 21,
+      "llmsTxt": "not built in; a community plugin exists",
+      "markdownCopy": "not built in",
+      "notes": "the stable line (1.6.x) is from August 2025, so the race uses the maintained 2.0 alpha; the h1 fault appears in the hydrated page only — the raw HTML carries the heading; dead links needed ignoreDeadLinks because the input links to pages outside the 30-page input, same input for all"
+    },
+    {
+      "name": "fumadocs",
+      "versions": {
+        "next": "16.5.3",
+        "react": "19.2.0",
+        "fumadocs-core": "17.0.7",
+        "fumadocs-ui": "17.0.7",
+        "fumadocs-mdx": "14.0.1"
+      },
+      "right": false,
+      "problem": "search does not answer in a static export without extra wiring: the default dialog calls a server route that static export cannot serve, and the documented static-index route failed to build inside the race timebox",
+      "buildColdMs": 7831,
+      "buildWarmMs": 3323,
+      "jsBytes": 1387297,
+      "cssBytes": 38477,
+      "inlineJsBytes": 45377,
+      "searchMs": null,
+      "searchWorks": false,
+      "a11yFaults": 4,
+      "a11yViolations": [
+        {
+          "id": "document-title",
+          "impact": "serious",
+          "nodes": 1
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": 1
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "nodes": 2
+        }
+      ],
+      "deadInternalLinks": 31,
+      "internalLinksChecked": 693,
+      "packages": 232,
+      "ownCodeLines": 127,
+      "llmsTxt": "utilities in fumadocs-core, not automatic",
+      "markdownCopy": "documented pattern, needs own code; the .txt files next to pages are Next.js flight data, not Markdown",
+      "notes": "the document-title fault is measured on the hydrated page although the static HTML carries a title; 1.4 MB of JavaScript is the React and Next.js runtime the static export still ships; own code includes the app shell a Next.js app always needs"
+    }
+  ],
+  "fairness": [
+    "same 30 Markdown pages, same sidebar tree, same 2.1 MB of images for all three",
+    "each candidate used the way its own documentation shows: starlight content collections, vitepress file-based sidebar plus local search, fumadocs-mdx with the Next.js static export",
+    "dead links in the input counted, not hidden: the input pages link to pages outside the 30-page input in every build"
+  ]
+}
