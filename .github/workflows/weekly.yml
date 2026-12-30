@@ -31,6 +31,8 @@ jobs:
       - run: bun run race
         env:
           BENCH_ENGINES: chrome,phone,firefox,webkit
+      - name: Test runners, and pages to test against
+        run: bun run testing
       - name: Browsers that an agent can drive
         run: bun run agents
         env:

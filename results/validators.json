@@ -2,7 +2,7 @@
   "race": "validators",
   "title": "Check data from a form or an API",
   "kind": "function",
-  "measured": "2026-12-29",
+  "measured": "2026-12-30",
   "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1",
   "rounds": 9,
   "chosen": "valibot",
@@ -19,9 +19,9 @@
       "right": true,
       "problem": null,
       "size": 1822,
-      "start": 907.7,
-      "time": 1.5,
-      "noise": 0.13,
+      "start": 1461.4,
+      "time": 2.3,
+      "noise": 0.16,
       "score": 0.85
     },
     {
@@ -32,10 +32,10 @@
       "right": true,
       "problem": null,
       "size": 6328,
-      "start": 4036.7,
-      "time": 3.9,
-      "noise": 0.21,
-      "score": 0.29
+      "start": 7303.9,
+      "time": 6.1,
+      "noise": 0.07,
+      "score": 0.28
     },
     {
       "name": "arktype",
@@ -45,9 +45,9 @@
       "right": true,
       "problem": null,
       "size": 112035,
-      "start": 22142.4,
-      "time": 0.6,
-      "noise": 0.07,
+      "start": 38952.8,
+      "time": 0.9,
+      "noise": 0.03,
       "score": 0.27
     },
     {
@@ -58,22 +58,22 @@
       "right": true,
       "problem": null,
       "size": 12268,
-      "start": 4072.6,
-      "time": 27.8,
-      "noise": 0.26,
+      "start": 6737.6,
+      "time": 41.1,
+      "noise": 0.14,
       "score": 0.17
     },
     {
       "name": "typebox",
       "versions": {
-        "typebox": "1.4.12"
+        "typebox": "1.4.13"
       },
       "right": true,
       "problem": null,
-      "size": 31112,
-      "start": 10245.3,
-      "time": 9.3,
-      "noise": 0.13,
+      "size": 31130,
+      "start": 19284.2,
+      "time": 14.7,
+      "noise": 0.2,
       "score": 0.08
     },
     {
@@ -84,9 +84,9 @@
       "right": true,
       "problem": null,
       "size": 76739,
-      "start": 22145.1,
-      "time": 3.7,
-      "noise": 0.12,
+      "start": 36102.3,
+      "time": 5.9,
+      "noise": 0.1,
       "score": 0.07
     },
     {
@@ -97,9 +97,9 @@
       "right": true,
       "problem": null,
       "size": 48318,
-      "start": 32478.7,
-      "time": 11.1,
-      "noise": 0.04,
+      "start": 49183.6,
+      "time": 15.3,
+      "noise": 0.1,
       "score": 0.05
     }
   ]

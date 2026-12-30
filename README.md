@@ -44,7 +44,7 @@ Which library, tool and way of building do we choose at Gateweave, and why? This
 | Types | **TypeScript 7.1** | TypeScript 5 and 6 | The native compiler; our checks run in a fraction of the time. | our own use |
 | Find faults in code without running it | **Oxlint, with type-aware rules** | ESLint, Biome's linter | It found all of 14 planted faults, Biome 13: only Oxlint sees a promise nobody waits for. That needs types and costs time: 7.5 s on one of our apps, against 1.1 s for Biome. A race here is on its way. | not measured yet |
 | Format code | **Biome, as our apps have it** | Prettier | Oxfmt was twice as fast, but it is still before version 1 and would rewrite many files. We look again at 1.0. | not measured yet |
-| Tests | **Vitest 5, with @cloudflare/vitest-plugin for code that runs on Workers** | jest, @cloudflare/vitest-pool-workers | Tests run in the runtime the code runs in. | not measured yet |
+| Tests | **Vitest 5 for pages, Workers code and files that share globals, with @cloudflare/vitest-plugin on Workers; bun test for suites of plain functions** | jest, node --test, @cloudflare/vitest-pool-workers | bun test scores highest in our race: in the run of 2026-12-26 it ran the whole suite of 300 tests in 207 ms, Vitest in 2.68 s, about 13 times as long, each with its default command and warm. It passes a file without tests, and a global one file sets reaches the next file, which Vitest does not let happen; a fake clock left installed did not. Jest and node --test did not exit within 30 s in our one-file probe when a test left a timer running. happy-dom answers like the browser in 8 of 10 checks, jsdom in 7, and is quicker. | [race](results/test-runners.json) |
 | Database access | **drizzle-orm on D1** | prisma | Small, typed, and the SQL stays visible. | not measured yet |
 | Sign-in | **better-auth 1.7** | a sign-in of our own | Passkeys and a second factor are part of it. | not measured yet |
 | Rules for coding agents | **a short block inside AGENTS.md** | a skill the agent has to open | In Vercel's test 100 % of the tasks passed with the text in AGENTS.md and at most 79 % with a skill, which was often never opened. | [source](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals) |
@@ -114,23 +114,23 @@ Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **native** | 1 | 0.2 kB |  | 6.0 ms | yes |
-| react-modal 3.16.3 | 0.34 | 7.8 kB |  | 8.2 ms | yes |
-| radix-ui 1.9.1 | 0.17 | 15.8 kB |  | 16.0 ms | yes |
-| react-aria 1.23.0 | 0.16 | 25.2 kB |  | 16.2 ms | yes |
-| base-ui 1.10.0 | 0.14 | 22.1 kB |  | 18.7 ms | yes |
+| **native** | 1 | 0.2 kB |  | 10.2 ms | yes |
+| react-modal 3.16.3 | 0.32 | 7.8 kB |  | 15.2 ms | yes |
+| base-ui 1.10.0 | 0.15 | 22.1 kB |  | 31.0 ms | yes |
+| radix-ui 1.10.1 | 0.15 | 18.4 kB |  | 30.9 ms | yes |
+| react-aria 1.23.0 | 0.15 | 25.2 kB |  | 28.7 ms | yes |
 
 The same in other browsers. Phone is Chrome with a processor four times slower, webkit is the engine of Safari.
 
 | Candidate | chrome | phone | firefox | webkit |
 |---|---|---|---|---|
-| native | 6.0 ms | 35.9 ms | 5.0 ms | 3.0 ms |
-| react-modal | 8.2 ms | 53.6 ms | 7.0 ms | 7.0 ms |
-| radix-ui | 16.0 ms | 107.0 ms | 19.0 ms | 18.0 ms |
-| react-aria | 16.2 ms | 106.9 ms | 19.0 ms | 21.0 ms |
-| base-ui | 18.7 ms | 105.6 ms | 17.0 ms | 44.0 ms |
+| native | 10.2 ms | 73.5 ms | 7.0 ms | 6.0 ms |
+| react-modal | 15.2 ms | 90.1 ms | 11.0 ms | 18.0 ms |
+| base-ui | 31.0 ms | 283.2 ms | 29.0 ms | 108.0 ms |
+| radix-ui | 30.9 ms | 226.4 ms | 36.0 ms | 153.0 ms |
+| react-aria | 28.7 ms | 260.7 ms | 29.0 ms | 78.0 ms |
 
-Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. native leads.
+Measured 2026-12-30, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. native leads.
 
 ### Split labels at grapheme boundaries
 
@@ -157,30 +157,30 @@ Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| tabler 3.62.0 | 1 | 1.6 kB |  | 9.2 ms | yes |
-| react-icons 5.7.0 | 0.9 | 2.0 kB |  | 10.1 ms | yes |
-| **lucide-react** 1.96.0 | 0.8 | 2.7 kB |  | 10.0 ms | yes |
+| tabler 3.62.0 | 1 | 1.6 kB |  | 23.7 ms | yes |
+| react-icons 5.7.0 | 0.93 | 2.0 kB |  | 23.2 ms | yes |
+| **lucide-react** 1.96.0 | 0.8 | 2.7 kB |  | 24.6 ms | yes |
 
 The same in other browsers. Phone is Chrome with a processor four times slower, webkit is the engine of Safari.
 
 | Candidate | chrome | phone | firefox | webkit |
 |---|---|---|---|---|
-| tabler | 9.2 ms | 42.0 ms | 6.0 ms | 23.0 ms |
-| react-icons | 10.1 ms | 45.2 ms | 8.0 ms | 23.0 ms |
-| lucide-react | 10.0 ms | 48.3 ms | 8.0 ms | 25.0 ms |
+| tabler | 23.7 ms | 121.9 ms | 9.0 ms | 34.0 ms |
+| react-icons | 23.2 ms | 158.0 ms | 13.0 ms | 44.0 ms |
+| lucide-react | 24.6 ms | 135.3 ms | 14.0 ms | 50.0 ms |
 
-Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. To look at: tabler scores 1, lucide-react 0.8.
+Measured 2026-12-30, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. To look at: tabler scores 1, lucide-react 0.8.
 
 ### Turn Markdown into HTML
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **marked** 18.4.4 | 0.78 | 18.8 kB | 15.6 ms | 12.5 µs | yes |
-| micromark 4.0.3 | 0.68 | 23.4 kB | 3.7 ms | 133.4 µs | yes |
-| markdown-it 15.2.1 | 0.66 | 36.8 kB | 6.2 ms | 11.2 µs | yes |
-| react-markdown 10.1.0 | 0.26 | 42.0 kB | 39.5 ms | 265.8 µs | yes |
+| **marked** 18.4.4 | 0.82 | 18.8 kB | 25.4 ms | 22.5 µs | yes |
+| markdown-it 15.2.2 | 0.69 | 36.8 kB | 9.7 ms | 20.4 µs | yes |
+| micromark 4.0.3 | 0.68 | 23.4 kB | 7.0 ms | 195.7 µs | yes |
+| react-markdown 10.1.0 | 0.27 | 42.0 kB | 66.1 ms | 526.6 µs | yes |
 
-Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. marked leads.
+Measured 2026-12-30, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. marked leads.
 
 ### Read a repeated URL filter
 
@@ -196,15 +196,15 @@ Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32
 
 | Candidate | Score | Sent to a visitor | Start | One run | Right? |
 |---|---|---|---|---|---|
-| **valibot** 1.6.0 | 0.85 | 1.8 kB | 907.7 µs | 1.5 µs | yes |
-| zod-mini 4.6.7 | 0.29 | 6.2 kB | 4.0 ms | 3.9 µs | yes |
-| arktype 3.0.11 | 0.27 | 109.4 kB | 22.1 ms | 0.6 µs | yes |
-| yup 1.7.1 | 0.17 | 12.0 kB | 4.1 ms | 27.8 µs | yes |
-| typebox 1.4.12 | 0.08 | 30.4 kB | 10.2 ms | 9.3 µs | yes |
-| zod 4.6.7 | 0.07 | 74.9 kB | 22.1 ms | 3.7 µs | yes |
-| joi 18.3.2 | 0.05 | 47.2 kB | 32.5 ms | 11.1 µs | yes |
+| **valibot** 1.6.0 | 0.85 | 1.8 kB | 1.5 ms | 2.3 µs | yes |
+| zod-mini 4.6.7 | 0.28 | 6.2 kB | 7.3 ms | 6.1 µs | yes |
+| arktype 3.0.11 | 0.27 | 109.4 kB | 39.0 ms | 0.9 µs | yes |
+| yup 1.7.1 | 0.17 | 12.0 kB | 6.7 ms | 41.1 µs | yes |
+| typebox 1.4.13 | 0.08 | 30.4 kB | 19.3 ms | 14.7 µs | yes |
+| zod 4.6.7 | 0.07 | 74.9 kB | 36.1 ms | 5.9 µs | yes |
+| joi 18.3.2 | 0.05 | 47.2 kB | 49.2 ms | 15.3 µs | yes |
 
-Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. valibot leads.
+Measured 2026-12-30, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. valibot leads.
 
 ### Compare two complete release versions
 
@@ -247,6 +247,39 @@ The same model (`@cf/deepseek-ai/deepseek-v4.1-flash-1214`), the same Chrome, th
 | **browser-use** 1.0.12 | 8 of 9 | 10.4 s | 8.6 | 34,358 | 4,711 | 0.344 cents |
 
 Measured 2026-12-26, 3 rounds of each job. The jobs are easy and few, so this shows price and speed, not which tool is the most able. Stagehand 4 has no agent of its own: our loop calls its act and extract, and both kinds of model calls count.
+
+### Run our tests
+
+The same 300 tests in 30 files for each, counted from each runner's own summary: plain functions, a fake clock with mocks, and a page from happy-dom. Two checks come first: a runner that misses one tells you something false, and is shown with its numbers but not scored (fails on a broken assertion; fails on a promise nobody awaits that goes wrong). Three more cost 0.15 each from the score, the same for every runner (exits within 30 s in our one-file probe when a test leaves a timer running; fails on a test file without tests; keeps a global one file sets out of the next file). Each check runs once in a folder of its own; a check counts only when its test left a mark that it ran, and a check that must fail also needs the same file without the bug to pass, so a crash or a file that does not load is not read as a result. Code that runs on Workers is not in this race: `bun test` cannot run there, so @cloudflare/vitest-plugin stays.
+
+| Runner | Score | Speed | Whole suite | One file | A file with one test | Memory | Does not |
+|---|---|---|---|---|---|---|---|
+| **bun** 1.5.0 | 0.7 | 1 | 207 ms | 14 ms | 11 ms | 71 MB | fails on a test file without tests; keeps a global one file sets out of the next file |
+| vitest 5.1.2 | 0.05 | 0.05 | 2.68 s | 500 ms | 488 ms | 435 MB | nothing |
+| jest 30.5.2 | 0 | 0.08 | 1.55 s | 466 ms | 445 ms | 588 MB | exits within 30 s in our one-file probe when a test leaves a timer running |
+| node 26.15.1 | 0 | 0.12 | 1.48 s | 140 ms | 120 ms | 342 MB | exits within 30 s in our one-file probe when a test leaves a timer running; fails on a test file without tests |
+
+The times are the wall time of each tool's default command, warm: in each round a file with one test, the whole suite and one file of it run one after another in the same folders, and what a tool keeps between runs stays. They do not compare equal isolation (node starts a process for each file, bun runs all files in one, Vitest and Jest each load a file their own way), and none of them is a cold start. A round counts only when all three runs pass and ran every test they hold; none was dropped. Speed is 1 for the quickest; the whole suite counts half, one file and a file with one test a quarter each. The score is speed less 0.15 for each miss: that weight is our choice, not a measurement. Memory is what all processes of a whole run hold at most at once. Measured 2026-12-26, 9 rounds in changing order, middle value, Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 26.15.1. bun scores highest, vitest next. bun leads.
+
+### A page to test against without a browser
+
+Ten things our pages do, with the same HTML and code in each; the real browser's answer is the right one.
+
+| Check | happy-dom 21.0.4 | jsdom 31.3.0 | chromium 158.0.8127.88 |
+|---|---|---|---|
+| innerText leaves out a hidden element | same | **undefined** | "ac" |
+| a closed dialog is not shown | same | same | "none" |
+| the size of a box with padding | **0** | **0** | 120 |
+| an email field refuses a word without @ | same | same | false |
+| showModal makes a dialog modal | **[true,false]** | **throws TypeError** | [true,true] |
+| a click on a label ticks its box | same | same | true |
+| a disabled button takes no focus | same | same | false |
+| requestSubmit names the button that sent the form | same | same | "go" |
+| a :has() selector | same | same | true |
+| a media query for the width of the window | same | same | true |
+| Time for all ten | 27 ms | 48 ms | 25 ms |
+
+A bold answer differs from chromium. Measured 2026-12-26, 9 rounds, Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 26.15.1. happy-dom answers like the browser in 8 of 10, jsdom answers like the browser in 7 of 10. Neither does for: box-size, modal-dialog. Test these in a browser.
 <!-- races:end -->
 
 ## CI
@@ -324,6 +357,7 @@ A race does not decide alone. When another candidate is clearly ahead, the weekl
 ```sh
 bun install --frozen-lockfile
 bun run race            # all races, or: bun run race validators
+bun run testing         # test runners and pages, or: bun run testing runners
 bun run readme          # writes the tables and RULES.md
 bun run test
 ```
@@ -332,7 +366,7 @@ It needs Node 24, Bun 1.5 and Chrome.
 
 ## Add a candidate or a race
 
-Add a file to `races/<race>/` that exports `run(input)`, or a React component for `dialog` and `charts`. A new race needs a `race.mjs` with its cases. If your candidate is used in an unfair way, please open a pull request: we want the best version of each.
+Add a file to `races/<race>/` that exports `run(input)`, or a React component for `dialog` and `charts`. A new race needs a `race.mjs` with its cases. A test runner is added in `testing/runners.mjs` with the first lines of a test file in its own words; the suite and what a runner must do are in `testing/suite.mjs`, the page checks in `testing/pages.mjs`. If your candidate is used in an unfair way, please open a pull request: we want the best version of each.
 
 ## Licence
 

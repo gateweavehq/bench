@@ -1,0 +1,140 @@
+{
+  "race": "test-pages",
+  "title": "A page to test against without a browser",
+  "kind": "test-page",
+  "measured": "2026-12-26",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 26.15.1",
+  "rounds": 9,
+  "checks": [
+    {
+      "id": "hidden-text",
+      "what": "innerText leaves out a hidden element"
+    },
+    {
+      "id": "closed-dialog",
+      "what": "a closed dialog is not shown"
+    },
+    {
+      "id": "box-size",
+      "what": "the size of a box with padding"
+    },
+    {
+      "id": "email-field",
+      "what": "an email field refuses a word without @"
+    },
+    {
+      "id": "modal-dialog",
+      "what": "showModal makes a dialog modal"
+    },
+    {
+      "id": "label-click",
+      "what": "a click on a label ticks its box"
+    },
+    {
+      "id": "disabled-focus",
+      "what": "a disabled button takes no focus"
+    },
+    {
+      "id": "submitter",
+      "what": "requestSubmit names the button that sent the form"
+    },
+    {
+      "id": "has-selector",
+      "what": "a :has() selector"
+    },
+    {
+      "id": "media-query",
+      "what": "a media query for the width of the window"
+    }
+  ],
+  "proposal": null,
+  "summary": "happy-dom answers like the browser in 8 of 10, jsdom answers like the browser in 7 of 10. Neither does for: box-size, modal-dialog. Test these in a browser.",
+  "candidates": [
+    {
+      "name": "happy-dom",
+      "versions": {
+        "happy-dom": "21.0.4"
+      },
+      "answers": {
+        "hidden-text": "\"ac\"",
+        "closed-dialog": "\"none\"",
+        "box-size": "0",
+        "email-field": "false",
+        "modal-dialog": "[true,false]",
+        "label-click": "true",
+        "disabled-focus": "false",
+        "submitter": "\"go\"",
+        "has-selector": "true",
+        "media-query": "true"
+      },
+      "time": 27.2,
+      "noise": 0.04,
+      "same": 8,
+      "of": 10,
+      "differs": [
+        "box-size",
+        "modal-dialog"
+      ],
+      "right": true,
+      "problem": null,
+      "score": 0.8
+    },
+    {
+      "name": "jsdom",
+      "versions": {
+        "jsdom": "31.3.0"
+      },
+      "answers": {
+        "hidden-text": "undefined",
+        "closed-dialog": "\"none\"",
+        "box-size": "0",
+        "email-field": "false",
+        "modal-dialog": "throws TypeError",
+        "label-click": "true",
+        "disabled-focus": "false",
+        "submitter": "\"go\"",
+        "has-selector": "true",
+        "media-query": "true"
+      },
+      "time": 47.8,
+      "noise": 0.11,
+      "same": 7,
+      "of": 10,
+      "differs": [
+        "hidden-text",
+        "box-size",
+        "modal-dialog"
+      ],
+      "right": true,
+      "problem": null,
+      "score": 0.7
+    },
+    {
+      "name": "chromium",
+      "versions": {
+        "chromium": "158.0.8127.88"
+      },
+      "answers": {
+        "hidden-text": "\"ac\"",
+        "closed-dialog": "\"none\"",
+        "box-size": "120",
+        "email-field": "false",
+        "modal-dialog": "[true,true]",
+        "label-click": "true",
+        "disabled-focus": "false",
+        "submitter": "\"go\"",
+        "has-selector": "true",
+        "media-query": "true"
+      },
+      "time": 25,
+      "noise": 0.05,
+      "reference": true,
+      "same": 10,
+      "of": 10,
+      "differs": [],
+      "right": true,
+      "problem": null,
+      "score": 1
+    }
+  ]
+}

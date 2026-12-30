@@ -2,7 +2,7 @@
   "race": "dialog",
   "title": "Open a dialog",
   "kind": "dialog",
-  "measured": "2026-12-29",
+  "measured": "2026-12-30",
   "machine": "Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1",
   "rounds": 9,
   "chosen": "native",
@@ -17,13 +17,13 @@
       "right": true,
       "problem": null,
       "size": 246,
-      "time": 6000,
-      "noise": 0.1,
+      "time": 10200,
+      "noise": 0.01,
       "engines": {
-        "chrome": 6000,
-        "phone": 35900,
-        "firefox": 5000,
-        "webkit": 3000
+        "chrome": 10200,
+        "phone": 73500,
+        "firefox": 7000,
+        "webkit": 6000
       },
       "score": 1
     },
@@ -35,51 +35,15 @@
       "right": true,
       "problem": null,
       "size": 7979,
-      "time": 8200,
-      "noise": 0.07,
+      "time": 15200,
+      "noise": 0.02,
       "engines": {
-        "chrome": 8200,
-        "phone": 53600,
-        "firefox": 7000,
-        "webkit": 7000
-      },
-      "score": 0.34
-    },
-    {
-      "name": "radix-ui",
-      "versions": {
-        "radix-ui": "1.9.1"
-      },
-      "right": true,
-      "problem": null,
-      "size": 16161,
-      "time": 16000,
-      "noise": 0.13,
-      "engines": {
-        "chrome": 16000,
-        "phone": 107000,
-        "firefox": 19000,
+        "chrome": 15200,
+        "phone": 90100,
+        "firefox": 11000,
         "webkit": 18000
       },
-      "score": 0.17
-    },
-    {
-      "name": "react-aria",
-      "versions": {
-        "react-aria-components": "1.23.0"
-      },
-      "right": true,
-      "problem": null,
-      "size": 25766,
-      "time": 16200,
-      "noise": 0.07,
-      "engines": {
-        "chrome": 16200,
-        "phone": 106900,
-        "firefox": 19000,
-        "webkit": 21000
-      },
-      "score": 0.16
+      "score": 0.32
     },
     {
       "name": "base-ui",
@@ -89,15 +53,51 @@
       "right": true,
       "problem": null,
       "size": 22629,
-      "time": 18700,
-      "noise": 0.09,
+      "time": 31000,
+      "noise": 0.03,
       "engines": {
-        "chrome": 18700,
-        "phone": 105600,
-        "firefox": 17000,
-        "webkit": 44000
+        "chrome": 31000,
+        "phone": 283200,
+        "firefox": 29000,
+        "webkit": 108000
       },
-      "score": 0.14
+      "score": 0.15
+    },
+    {
+      "name": "radix-ui",
+      "versions": {
+        "radix-ui": "1.10.1"
+      },
+      "right": true,
+      "problem": null,
+      "size": 18813,
+      "time": 30900,
+      "noise": 0.02,
+      "engines": {
+        "chrome": 30900,
+        "phone": 226400,
+        "firefox": 36000,
+        "webkit": 153000
+      },
+      "score": 0.15
+    },
+    {
+      "name": "react-aria",
+      "versions": {
+        "react-aria-components": "1.23.0"
+      },
+      "right": true,
+      "problem": null,
+      "size": 25766,
+      "time": 28700,
+      "noise": 0.02,
+      "engines": {
+        "chrome": 28700,
+        "phone": 260700,
+        "firefox": 29000,
+        "webkit": 78000
+      },
+      "score": 0.15
     }
   ]
 }

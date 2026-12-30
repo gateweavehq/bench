@@ -1,0 +1,40 @@
+version: 2
+updates:
+  # Workflow actions are pinned; keep them current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Waits 3 days after a release. Security updates come at once.
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      # A major version comes by hand, in a reviewed pull request of its own.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  # One pull request for the packages and bun.lock.
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    # Waits 3 days, as bunfig.toml does. Security updates come at once.
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: chore
+    groups:
+      dependencies:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      # A major version comes by hand, in a reviewed pull request of its own.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    open-pull-requests-limit: 5

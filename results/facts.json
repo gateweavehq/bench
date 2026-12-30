@@ -1,5 +1,5 @@
 {
-  "read": "2026-12-29",
+  "read": "2026-12-30",
   "packages": {
     "@base-ui/react": {
       "version": "1.10.0",
@@ -8,7 +8,40 @@
       "newest": "2026-12-18",
       "licence": "MIT",
       "needs": 5,
-      "downloads": 36645025,
+      "downloads": 35903090,
+      "deprecated": false,
+      "faults": []
+    },
+    "@happy-dom/global-registrator": {
+      "version": "21.0.4",
+      "latest": "21.0.4",
+      "released": "2026-10-20",
+      "newest": "2026-10-20",
+      "licence": "MIT",
+      "needs": 2,
+      "downloads": 7424829,
+      "deprecated": false,
+      "faults": []
+    },
+    "@happy-dom/jest-environment": {
+      "version": "21.0.4",
+      "latest": "21.0.4",
+      "released": "2026-10-20",
+      "newest": "2026-10-20",
+      "licence": "MIT",
+      "needs": 1,
+      "downloads": 194464,
+      "deprecated": false,
+      "faults": []
+    },
+    "@jest/globals": {
+      "version": "30.5.2",
+      "latest": "30.5.2",
+      "released": "2026-09-18",
+      "newest": "2026-09-18",
+      "licence": "MIT",
+      "needs": 4,
+      "downloads": 51432042,
       "deprecated": false,
       "faults": []
     },
@@ -19,7 +52,7 @@
       "newest": "2026-07-11",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 159814810,
+      "downloads": 153395455,
       "deprecated": false,
       "faults": []
     },
@@ -30,7 +63,7 @@
       "newest": "2026-12-29",
       "licence": "MIT",
       "needs": 1,
-      "downloads": 6280117,
+      "downloads": 6017745,
       "deprecated": false,
       "faults": []
     },
@@ -41,7 +74,7 @@
       "newest": "2026-06-11",
       "licence": "MIT",
       "needs": 1,
-      "downloads": 13080419,
+      "downloads": 12603156,
       "deprecated": false,
       "faults": []
     },
@@ -52,7 +85,7 @@
       "newest": "2026-06-11",
       "licence": "MIT",
       "needs": 5,
-      "downloads": 12896680,
+      "downloads": 12426512,
       "deprecated": false,
       "faults": []
     },
@@ -63,7 +96,7 @@
       "newest": "2026-12-18",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 3124715,
+      "downloads": 3058857,
       "deprecated": false,
       "faults": []
     },
@@ -74,7 +107,7 @@
       "newest": "2026-12-24",
       "licence": "MIT",
       "needs": 1,
-      "downloads": 15785667,
+      "downloads": 15009285,
       "deprecated": false,
       "faults": []
     },
@@ -85,7 +118,7 @@
       "newest": "2024-11-26",
       "licence": "Apache-2.0",
       "needs": 1,
-      "downloads": 92761352,
+      "downloads": 90429010,
       "deprecated": false,
       "faults": []
     },
@@ -96,7 +129,7 @@
       "newest": "2023-12-29",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 44771729,
+      "downloads": 42413404,
       "deprecated": false,
       "faults": []
     },
@@ -107,7 +140,7 @@
       "newest": "2024-04-23",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 178101305,
+      "downloads": 171796009,
       "deprecated": false,
       "faults": []
     },
@@ -118,7 +151,7 @@
       "newest": "2026-09-01",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 1177386,
+      "downloads": 1165672,
       "deprecated": false,
       "faults": []
     },
@@ -129,7 +162,7 @@
       "newest": "2024-07-13",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 24668438,
+      "downloads": 23436458,
       "deprecated": false,
       "faults": []
     },
@@ -140,7 +173,7 @@
       "newest": "2026-11-03",
       "licence": "ISC",
       "needs": 1,
-      "downloads": 159291793,
+      "downloads": 153630997,
       "deprecated": false,
       "faults": []
     },
@@ -151,7 +184,7 @@
       "newest": "2026-11-03",
       "licence": "ISC",
       "needs": 3,
-      "downloads": 36398920,
+      "downloads": 34653377,
       "deprecated": false,
       "faults": []
     },
@@ -162,7 +195,7 @@
       "newest": "2026-05-29",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 112246657,
+      "downloads": 107153183,
       "deprecated": false,
       "faults": []
     },
@@ -173,7 +206,7 @@
       "newest": "2026-08-17",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 108460703,
+      "downloads": 103635549,
       "deprecated": false,
       "faults": []
     },
@@ -184,7 +217,7 @@
       "newest": "2026-08-08",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 460819574,
+      "downloads": 448844170,
       "deprecated": false,
       "faults": []
     },
@@ -195,7 +228,29 @@
       "newest": "2022-09-19",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 36974297,
+      "downloads": 35269851,
+      "deprecated": false,
+      "faults": []
+    },
+    "happy-dom": {
+      "version": "21.0.4",
+      "latest": "21.0.4",
+      "released": "2026-10-20",
+      "newest": "2026-10-20",
+      "licence": "MIT",
+      "needs": 7,
+      "downloads": 41800541,
+      "deprecated": false,
+      "faults": []
+    },
+    "jest": {
+      "version": "30.5.2",
+      "latest": "30.5.2",
+      "released": "2026-09-18",
+      "newest": "2026-09-18",
+      "licence": "MIT",
+      "needs": 4,
+      "downloads": 49559129,
       "deprecated": false,
       "faults": []
     },
@@ -206,7 +261,18 @@
       "newest": "2026-11-04",
       "licence": "BSD-3-Clause",
       "needs": 7,
-      "downloads": 28598148,
+      "downloads": 27074481,
+      "deprecated": false,
+      "faults": []
+    },
+    "jsdom": {
+      "version": "31.3.0",
+      "latest": "31.3.0",
+      "released": "2026-12-13",
+      "newest": "2026-12-13",
+      "licence": "MIT",
+      "needs": 19,
+      "downloads": 160032780,
       "deprecated": false,
       "faults": []
     },
@@ -217,18 +283,18 @@
       "newest": "2026-04-01",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 65609631,
+      "downloads": 62474186,
       "deprecated": false,
       "faults": []
     },
     "lucide-react": {
       "version": "1.96.0",
-      "latest": "1.96.0",
+      "latest": "1.97.0",
       "released": "2026-12-23",
-      "newest": "2026-12-23",
+      "newest": "2026-12-30",
       "licence": "ISC",
       "needs": 0,
-      "downloads": 153646629,
+      "downloads": 150840096,
       "deprecated": false,
       "faults": []
     },
@@ -239,18 +305,18 @@
       "newest": "2025-09-05",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 57073454,
+      "downloads": 54533948,
       "deprecated": false,
       "faults": []
     },
     "markdown-it": {
-      "version": "15.2.1",
-      "latest": "15.2.2",
-      "released": "2026-12-23",
-      "newest": "2026-12-27",
+      "version": "15.2.2",
+      "latest": "15.3.0",
+      "released": "2026-12-27",
+      "newest": "2026-12-30",
       "licence": "MIT",
       "needs": 6,
-      "downloads": 39046684,
+      "downloads": 37408570,
       "deprecated": false,
       "faults": []
     },
@@ -261,7 +327,7 @@
       "newest": "2026-12-29",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 139771846,
+      "downloads": 134899134,
       "deprecated": false,
       "faults": []
     },
@@ -272,7 +338,7 @@
       "newest": "2026-09-26",
       "licence": "MIT",
       "needs": 18,
-      "downloads": 104695499,
+      "downloads": 100942762,
       "deprecated": false,
       "faults": []
     },
@@ -283,7 +349,7 @@
       "newest": "2026-09-15",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 42719129,
+      "downloads": 40548105,
       "deprecated": false,
       "faults": []
     },
@@ -294,7 +360,7 @@
       "newest": "2026-12-14",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 24404774,
+      "downloads": 23116646,
       "deprecated": false,
       "faults": []
     },
@@ -305,7 +371,7 @@
       "newest": "2026-12-17",
       "licence": "Apache-2.0",
       "needs": 0,
-      "downloads": 234710473,
+      "downloads": 228905356,
       "deprecated": false,
       "faults": []
     },
@@ -316,7 +382,7 @@
       "newest": "2026-12-17",
       "licence": "Apache-2.0",
       "needs": 6,
-      "downloads": 35161872,
+      "downloads": 33735129,
       "deprecated": false,
       "faults": []
     },
@@ -327,7 +393,7 @@
       "newest": "2026-12-10",
       "licence": "BSD-3-Clause",
       "needs": 2,
-      "downloads": 268953834,
+      "downloads": 258656601,
       "deprecated": false,
       "faults": []
     },
@@ -338,18 +404,18 @@
       "newest": "2026-12-09",
       "licence": "MIT",
       "needs": 2,
-      "downloads": 24117582,
+      "downloads": 22929956,
       "deprecated": false,
       "faults": []
     },
     "radix-ui": {
-      "version": "1.9.1",
+      "version": "1.10.1",
       "latest": "1.10.1",
-      "released": "2026-12-17",
+      "released": "2026-12-27",
       "newest": "2026-12-27",
       "licence": "MIT",
-      "needs": 55,
-      "downloads": 32826615,
+      "needs": 56,
+      "downloads": 32157693,
       "deprecated": false,
       "faults": []
     },
@@ -360,7 +426,7 @@
       "newest": "2026-10-14",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 295045991,
+      "downloads": 287227787,
       "deprecated": false,
       "faults": []
     },
@@ -371,7 +437,7 @@
       "newest": "2026-12-02",
       "licence": "Apache-2.0",
       "needs": 8,
-      "downloads": 8285692,
+      "downloads": 7968827,
       "deprecated": false,
       "faults": []
     },
@@ -382,7 +448,7 @@
       "newest": "2026-10-14",
       "licence": "MIT",
       "needs": 1,
-      "downloads": 280039259,
+      "downloads": null,
       "deprecated": false,
       "faults": []
     },
@@ -393,7 +459,7 @@
       "newest": "2026-06-30",
       "licence": "MIT",
       "needs": 0,
-      "downloads": 11374359,
+      "downloads": null,
       "deprecated": false,
       "faults": []
     },
@@ -404,7 +470,7 @@
       "newest": "2025-03-07",
       "licence": "MIT",
       "needs": 11,
-      "downloads": 59381156,
+      "downloads": null,
       "deprecated": false,
       "faults": []
     },
@@ -415,7 +481,7 @@
       "newest": "2024-12-17",
       "licence": "MIT",
       "needs": 4,
-      "downloads": 2506222,
+      "downloads": null,
       "deprecated": false,
       "faults": []
     },
@@ -426,7 +492,7 @@
       "newest": "2026-11-29",
       "licence": "MIT",
       "needs": 10,
-      "downloads": 69847968,
+      "downloads": null,
       "deprecated": false,
       "faults": []
     },
@@ -437,7 +503,7 @@
       "newest": "2026-11-02",
       "licence": "ISC",
       "needs": 0,
-      "downloads": 1186252916,
+      "downloads": null,
       "deprecated": false,
       "faults": []
     },
@@ -464,9 +530,9 @@
       "faults": []
     },
     "typebox": {
-      "version": "1.4.12",
+      "version": "1.4.13",
       "latest": "1.4.13",
-      "released": "2026-12-22",
+      "released": "2026-12-27",
       "newest": "2026-12-27",
       "licence": "MIT",
       "needs": 0,
@@ -514,6 +580,17 @@
       "newest": "2026-12-24",
       "licence": "MIT",
       "needs": 5,
+      "downloads": null,
+      "deprecated": false,
+      "faults": []
+    },
+    "vitest": {
+      "version": "5.1.2",
+      "latest": "5.1.2",
+      "released": "2026-11-25",
+      "newest": "2026-11-25",
+      "licence": "MIT",
+      "needs": 13,
       "downloads": null,
       "deprecated": false,
       "faults": []

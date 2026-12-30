@@ -1,4 +1,4 @@
 [install]
-# A new version waits fourteen days before we take it.
-minimumReleaseAge = 1209600
+# A new version waits three days before we take it.
+minimumReleaseAge = 259200
 ignoreScripts = true
