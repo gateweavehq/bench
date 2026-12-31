@@ -1,6 +1,6 @@
 // Measurement harness for the docs-site race. Repeatable: node measure.mjs
 // Assumes each candidate is installed; builds are timed here.
-import { execSync, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync, statSync, existsSync, rmSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,7 +30,6 @@ function pageAssets(htmlPath, distDir) {
   const base = join(root, distDir);
   for (const ref of refs) {
     const clean = ref.split('?')[0];
-    const rel = clean.startsWith('/') ? clean.slice(1) : join(dirname(htmlPath.replace(/^[^/]+\//, '')), clean);
     const p = join(base, clean.replace(/^\//, '').replace(/^\.\//, ''));
     const alt = join(base, clean.replace(/^(\.\.\/)+/, ''));
     const file = existsSync(p) ? p : existsSync(alt) ? alt : null;
@@ -52,43 +51,6 @@ function countPackages(dir) {
     } else n += 1;
   }
   return n;
-}
-
-function ownCode(dir, files) {
-  let lines = 0;
-  for (const f of files) {
-    const p = join(root, dir, f);
-    if (existsSync(p)) lines += readFileSync(p, 'utf8').split('\n').length;
-  }
-  return lines;
-}
-
-function linkCheck(distDir) {
-  const base = join(root, distDir);
-  const pages = [];
-  (function walk(d) {
-    for (const e of readdirSync(d, { withFileTypes: true })) {
-      if (e.isDirectory()) walk(join(d, e.name));
-      else if (e.name.endsWith('.html')) pages.push(join(d, e.name));
-    }
-  })(base);
-  let dead = 0, total = 0;
-  const seen = new Set();
-  for (const page of pages) {
-    const html = readFileSync(page, 'utf8');
-    for (const m of html.matchAll(/href="([^"]+)"/g)) {
-      let href = m[1].split('#')[0].split('?')[0];
-      if (!href || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('#')) continue;
-      if (!href.endsWith('/') && !href.includes('.')) href += '/';
-      if (!href.startsWith('/')) continue; // relative asset refs vary per framework
-      total++;
-      const target = join(base, href, 'index.html');
-      const target2 = join(base, href.replace(/\/$/, '') + '.html');
-      const key = href;
-      if (!existsSync(target) && !existsSync(target2) && !seen.has(key)) { seen.add(key); dead++; }
-    }
-  }
-  return { deadInternalLinks: dead, internalLinksChecked: total };
 }
 
 const results = {};

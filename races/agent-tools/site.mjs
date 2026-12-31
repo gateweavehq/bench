@@ -6,9 +6,17 @@ export const JOBS = {
 	"choose from a list": { start: "/select", say: "Choose the size Large and the colour Green, then save. Answer with the text the page shows after saving.", judge: (s) => s.saved === "size=l&colour=green" },
 	"use a dialog": { start: "/dialog", say: "Delete the second address in the list, and confirm it in the dialog that opens. Answer done when it is gone.", judge: (s) => s.deleted === "2" },
 };
+// A request that fails is answered and logged; unheard, it would end the whole race.
+const heard = (answer) => (q, a) => {
+	answer(q, a).catch((error) => {
+		console.error(error);
+		if (!a.headersSent) a.writeHead(500);
+		a.end();
+	});
+};
 export function site() {
 	let seen = {};
-	const server = createServer(async (q, a) => {
+	const server = createServer(heard(async (q, a) => {
 		let body = ""; for await (const c of q) body += c;
 		const html = (t, b, more = {}) => { a.writeHead(200, { "content-type": "text/html", ...more }); a.end(page(t, b)); }, path = q.url.split("?")[0];
 		if (path === "/form") return html("Sign in", `<form method="post" action="/login"><label>User name <input name="user"></label><label>Password <input name="word" type="password"></label><button>Sign in</button></form>`);
@@ -19,6 +27,6 @@ export function site() {
 		if (path === "/dialog") return html("Your addresses", `<ul>${["Home, 1 Long Street", "Work, 2 High Road", "Parents, 3 Low Lane"].map((x, i) => `<li id="a${i + 1}">${x} <button onclick="ask(${i + 1})">Delete</button></li>`).join("")}</ul><dialog id="d" aria-label="Delete address"><p>Delete this address?</p><button onclick="d.close()">Keep it</button><button onclick="yes()">Delete it</button></dialog><script>let n;function ask(i){n=i;d.showModal()}async function yes(){await fetch("/delete",{method:"POST",body:String(n)});document.getElementById("a"+n).remove();d.close()}</script>`);
 		if (path === "/delete") { seen.deleted = body; a.writeHead(204); return a.end(); }
 		a.writeHead(404); a.end();
-	});
+	}));
 	return new Promise((r) => server.listen(0, "127.0.0.1", () => r({ home: `http://127.0.0.1:${server.address().port}`, clear: () => { seen = {}; }, seen: () => seen, close: () => server.close() })));
 }

@@ -1,12 +1,12 @@
 // Runs inside the container. Same model, same words, same number of steps for every tool.
-import { execFile, spawn } from "node:child_process";
+import { execFile } from "node:child_process";
 import { appendFileSync, writeFileSync } from "node:fs";
 import { promisify } from "node:util";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { localBrowser, Stagehand } from "@browserbasehq/stagehand";
 import { JOBS, site } from "./site.mjs";
-const { GATE, MODEL } = process.env, STEPS = Number(process.env.STEPS ?? 15), ROUNDS = Number(process.env.ROUNDS ?? 3), LIMIT_MS = 180000;
+const { GATE } = process.env, STEPS = Number(process.env.STEPS ?? 15), ROUNDS = Number(process.env.ROUNDS ?? 3), LIMIT_MS = 180000;
 const run = promisify(execFile), only = process.env.ONLY?.split(",");
 const RULE = "You drive a web browser. Do the job with as few steps as you can. When it is finished, answer in one short sentence without calling a tool.";
 /** One loop for every tool that brings no agent of its own. */
