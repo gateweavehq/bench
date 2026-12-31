@@ -290,6 +290,18 @@ Ten things our pages do, with the same HTML and code in each; the real browser's
 | Time for all ten | 27 ms | 48 ms | 25 ms |
 
 A bold answer differs from chromium. Measured 2026-12-26, 9 rounds, Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 26.15.1. happy-dom answers like the browser in 8 of 10, jsdom answers like the browser in 7 of 10. Neither does for: box-size, modal-dialog. Test these in a browser.
+
+### Who calls this function?
+
+20 functions in [hono](https://github.com/honojs/hono/tree/e5918fd32b515eae9fdc6660b2213e301ff51aaf) (429 files) and [query](https://github.com/TanStack/query/tree/2729d8771db4a75558ecacb68cbf365fdeea5039) (2349 files), with 86 callers found by reading the code before any tool ran: [the lists](code-map/truth), open for corrections. **One of the three is ours** (`code-map/map.mjs`). Missed means the tool did not say a word about a caller. Unresolved means it named the caller as possible, not as proven. Imports are taken out of every answer alike. Build figures are hono / query.
+
+| Way | Functions exactly right | Callers missed | Unresolved | Wrong lines | Offered as possible, but none | Build | Memory | File | One question |
+|---|---|---|---|---|---|---|---|---|---|
+| ours, on scip-typescript 0.6.2 (ours) | 16 of 20 | 3 | 0 | 11 | 75 | 29.9 / 268.3 s | 1157 / 1636 MB | 3.7 / 14.9 MB | 5 ms |
+| ripgrep for the name 16.0.0 | 4 of 20 | 7 | 0 | 106 | 0 | none | none | none | 52 ms |
+| CodeGraph 1.6.7 | 12 of 20 | 11 | 0 | 3 | 0 | 7.1 / 17.8 s | 649 / 1053 MB | 31.5 / 96.2 MB | 185 ms |
+
+Measured 2026-12-31, 3 builds each, win32 Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, Node 26.15.1. Few functions, chosen to be hard: this shows where a way fails, not how often. Callers count by line; [what that means for each way](code-map/README.md#what-the-map-does-not-see). [Every fault by name](results/code-map.json).
 <!-- races:end -->
 
 ## CI

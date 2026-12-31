@@ -7,7 +7,8 @@
     "race": "node lib/race.mjs",
     "facts": "node lib/facts.mjs",
     "readme": "node lib/readme.mjs",
-    "test": "node --test lib/*.test.mjs",
+    "test": "node --test lib/*.test.mjs code-map/*.test.mjs",
+    "code-map": "node --disable-warning=ExperimentalWarning code-map/race.mjs",
     "testing": "node lib/testing.mjs",
     "agents": "node lib/get-browsers.mjs && node lib/agents.mjs",
     "index:names": "node lib/measured-names.mjs"
