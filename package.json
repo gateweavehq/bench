@@ -8,6 +8,7 @@
     "facts": "node lib/facts.mjs",
     "readme": "node lib/readme.mjs",
     "test": "node --test lib/*.test.mjs code-map/*.test.mjs",
+    "lint": "oxlint --deny-warnings",
     "code-map": "node --disable-warning=ExperimentalWarning code-map/race.mjs",
     "testing": "node lib/testing.mjs",
     "agents": "node lib/get-browsers.mjs && node lib/agents.mjs",
@@ -70,5 +71,9 @@
     "vitest": "^5.1.2",
     "yup": "1.7.1",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "oxlint": "1.100.0",
+    "oxlint-tsgolint": "7.1.2000"
   }
 }

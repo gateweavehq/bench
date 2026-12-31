@@ -4,7 +4,15 @@ import { createServer } from "node:http";
 import { appendFileSync } from "node:fs";
 const { ACCOUNT, TOKEN, MODEL, PRICE_IN, PRICE_CACHED, PRICE_OUT, LIMIT = "1", LOG, WORD } = process.env;
 let spent = 0;
-createServer(async (q, a) => {
+// A request that fails is answered and logged; unheard, it would end the whole race.
+const heard = (answer) => (q, a) => {
+	answer(q, a).catch((error) => {
+		console.error(error);
+		if (!a.headersSent) a.writeHead(500);
+		a.end();
+	});
+};
+createServer(heard(async (q, a) => {
 	const send = (code, body) => { a.writeHead(code, { "content-type": "application/json" }); a.end(JSON.stringify(body)); };
 	const [, word, run, ...rest] = q.url.split("/");
 	if (word !== WORD) return send(404, {});
@@ -27,4 +35,4 @@ createServer(async (q, a) => {
 	const m = body.choices[0].message; const base = { id: body.id, object: "chat.completion.chunk", created: body.created, model: MODEL };
 	a.write(`data: ${JSON.stringify({ ...base, choices: [{ index: 0, delta: { ...m, tool_calls: m.tool_calls?.map((c, index) => ({ index, ...c })) }, finish_reason: null }] })}\n\n`);
 	a.write(`data: ${JSON.stringify({ ...base, choices: [{ index: 0, delta: {}, finish_reason: body.choices[0].finish_reason }], usage: body.usage })}\n\n`); a.end("data: [DONE]\n\n");
-}).listen(Number(process.env.PORT ?? 8799), "127.0.0.1", () => console.log("ready"));
+})).listen(Number(process.env.PORT ?? 8799), "127.0.0.1", () => console.log("ready"));
