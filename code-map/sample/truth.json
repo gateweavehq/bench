@@ -1,0 +1,7 @@
+{
+	"functions": [
+		{ "kind": "re-export, dynamic import, passed as a value", "name": "total", "at": "src/price.ts:1", "callers": ["src/price.ts:5", "src/basket.ts:9", "src/desk.ts:9"] },
+		{ "kind": "call through an interface", "name": "count", "at": "src/basket.ts:8", "callers": ["src/desk.ts:3"] },
+		{ "kind": "route reached by a string", "name": "look", "at": "src/desk.ts:3", "callers": ["src/routes.ts:1"] }
+	]
+}

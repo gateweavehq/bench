@@ -1,0 +1,127 @@
+{
+	"repository": "https://github.com/honojs/hono",
+	"commit": "e5918fd32b515eae9fdc6660b2213e301ff51aaf",
+	"functions": [
+		{
+			"kind": "exported",
+			"name": "timingSafeEqual",
+			"at": "src/utils/buffer.ts:44",
+			"callers": [
+				"src/middleware/basic-auth/index.ts:127",
+				"src/middleware/basic-auth/index.ts:128",
+				"src/middleware/bearer-auth/index.ts:184",
+				"src/middleware/bearer-auth/index.ts:187",
+				"src/utils/buffer.test.ts:33",
+				"src/utils/buffer.test.ts:38",
+				"src/utils/buffer.test.ts:39",
+				"src/utils/buffer.test.ts:43",
+				"src/utils/buffer.test.ts:45",
+				"src/utils/buffer.test.ts:48",
+				"src/utils/buffer.test.ts:50",
+				"src/utils/buffer.test.ts:53"
+			]
+		},
+		{
+			"kind": "exported",
+			"name": "getColorEnabled",
+			"at": "src/utils/color.ts:15",
+			"callers": [
+				"runtime-tests/workerd/index.ts:16",
+				"src/helper/dev/index.ts:40",
+				"src/middleware/logger/index.ts:78",
+				"src/utils/color.test.ts:6",
+				"src/utils/color.test.ts:20",
+				"src/utils/color.test.ts:21",
+				"src/utils/color.test.ts:38",
+				"src/utils/color.test.ts:43",
+				"src/utils/color.test.ts:49",
+				"src/utils/color.test.ts:50",
+				"src/utils/color.test.ts:55",
+				"src/utils/color.test.ts:56"
+			]
+		},
+		{
+			"kind": "local",
+			"name": "mergeBuffers",
+			"at": "src/middleware/etag/digest.ts:1",
+			"callers": [
+				"src/middleware/etag/digest.ts:31"
+			]
+		},
+		{
+			"kind": "exported, an option has the same name",
+			"name": "generateDigest",
+			"at": "src/middleware/etag/digest.ts:18",
+			"callers": [
+				"src/middleware/etag/digest.test.ts:17",
+				"src/middleware/etag/index.ts:104"
+			]
+		},
+		{
+			"kind": "local, a method of Date has the same name",
+			"name": "getTime",
+			"at": "src/middleware/timing/timing.ts:30",
+			"callers": [
+				"src/middleware/timing/timing.ts:198",
+				"src/middleware/timing/timing.ts:226"
+			]
+		},
+		{
+			"kind": "re-export",
+			"name": "setMetric",
+			"at": "src/middleware/timing/timing.ts:152",
+			"callers": [
+				"src/middleware/timing/index.test.ts:41",
+				"src/middleware/timing/index.test.ts:154",
+				"src/middleware/timing/index.test.ts:276",
+				"src/middleware/timing/index.test.ts:297",
+				"src/middleware/timing/index.test.ts:314",
+				"src/middleware/timing/index.test.ts:325",
+				"src/middleware/timing/index.test.ts:336",
+				"src/middleware/timing/index.test.ts:362",
+				"src/middleware/timing/index.test.ts:377",
+				"src/middleware/timing/index.test.ts:392",
+				"src/middleware/timing/timing.ts:228"
+			]
+		},
+		{
+			"kind": "re-export under another name",
+			"name": "jsxDEV",
+			"at": "src/jsx/dom/jsx-dev-runtime.ts:10",
+			"callers": [
+				"src/jsx/dom/jsx-dev-runtime.ts:23",
+				"src/jsx/dom/components.ts:36",
+				"src/jsx/dom/index.ts:57",
+				"src/jsx/dom/index.ts:65",
+				"benchmarks/jsx-dom/benchmark.ts:18",
+				"benchmarks/jsx-dom/benchmark.ts:20",
+				"benchmarks/jsx-dom/benchmark.ts:35"
+			]
+		},
+		{
+			"kind": "call through an abstract method",
+			"name": "getQueryString",
+			"at": "adapters/aws-lambda/src/handler.ts:428",
+			"callers": [
+				"adapters/aws-lambda/src/handler.ts:329"
+			]
+		},
+		{
+			"kind": "callback passed in",
+			"name": "generateWord",
+			"at": "src/middleware/request-id/index.test.ts:59",
+			"callers": [
+				"src/middleware/request-id/index.test.ts:71"
+			]
+		},
+		{
+			"kind": "call on a value of type any",
+			"name": "buildAllMatchers",
+			"at": "src/router/reg-exp-router/router.ts:94",
+			"callers": [
+				"src/router/reg-exp-router/matcher.ts:12",
+				"src/router/reg-exp-router/prepared-router.ts:100"
+			]
+		}
+	]
+}

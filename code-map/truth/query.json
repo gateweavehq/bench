@@ -1,0 +1,111 @@
+{
+	"repository": "https://github.com/TanStack/query",
+	"commit": "2729d8771db4a75558ecacb68cbf365fdeea5039",
+	"functions": [
+		{
+			"kind": "exported, a twin in another package",
+			"name": "ensurePreventErrorBoundaryRetry",
+			"at": "packages/react-query/src/errorBoundaryUtils.ts:21",
+			"callers": [
+				"packages/react-query/src/useBaseQuery.ts:92",
+				"packages/react-query/src/useQueries.ts:412"
+			]
+		},
+		{
+			"kind": "exported, a twin in another package",
+			"name": "getHasError",
+			"at": "packages/preact-query/src/errorBoundaryUtils.ts:75",
+			"callers": [
+				"packages/preact-query/src/useBaseQuery.ts:137",
+				"packages/preact-query/src/useQueries.ts:424"
+			]
+		},
+		{
+			"kind": "exported",
+			"name": "infiniteQueryBehavior",
+			"at": "packages/query-core/src/infiniteQueryBehavior.ts:25",
+			"callers": [
+				"packages/query-core/src/__tests__/infiniteQueryBehavior.test.tsx:357",
+				"packages/query-core/src/query.ts:830"
+			]
+		},
+		{
+			"kind": "exported",
+			"name": "canFetch",
+			"at": "packages/query-core/src/retryer.ts:96",
+			"callers": [
+				"packages/query-core/src/__tests__/retryer.test-d.tsx:577",
+				"packages/query-core/src/__tests__/retryer.test-d.tsx:584",
+				"packages/query-core/src/__tests__/retryer.test-d.tsx:586",
+				"packages/query-core/src/__tests__/retryer.test-d.tsx:587",
+				"packages/query-core/src/__tests__/retryer.test-d.tsx:592",
+				"packages/query-core/src/__tests__/retryer.test-d.tsx:594",
+				"packages/query-core/src/__tests__/retryer.test.tsx:301",
+				"packages/query-core/src/__tests__/retryer.test.tsx:302",
+				"packages/query-core/src/query.ts:1068",
+				"packages/query-core/src/retryer.ts:188"
+			]
+		},
+		{
+			"kind": "exported",
+			"name": "isPlainArray",
+			"at": "packages/query-core/src/utils.ts:469",
+			"callers": [
+				"packages/query-core/src/__tests__/utils.test-d.tsx:481",
+				"packages/query-core/src/__tests__/utils.test-d.tsx:489",
+				"packages/query-core/src/__tests__/utils.test.tsx:152",
+				"packages/query-core/src/__tests__/utils.test.tsx:156",
+				"packages/query-core/src/utils.ts:400"
+			]
+		},
+		{
+			"kind": "re-export",
+			"name": "matchMutation",
+			"at": "packages/query-core/src/utils.ts:269",
+			"callers": [
+				"packages/query-core/src/__tests__/utils.test-d.tsx:624",
+				"packages/query-core/src/__tests__/utils.test-d.tsx:625",
+				"packages/query-core/src/__tests__/utils.test-d.tsx:628",
+				"packages/query-core/src/__tests__/utils.test.tsx:523",
+				"packages/query-core/src/mutationCache.ts:330",
+				"packages/query-core/src/mutationCache.ts:351"
+			]
+		},
+		{
+			"kind": "local, same name elsewhere",
+			"name": "getQueryClient",
+			"at": "examples/react/suspense-streaming-nextjs-app-router/src/app/providers.tsx:24",
+			"callers": [
+				"examples/react/suspense-streaming-nextjs-app-router/src/app/providers.tsx:34"
+			]
+		},
+		{
+			"kind": "callback passed on as a value",
+			"name": "defaultRetryDelay",
+			"at": "packages/query-core/src/retryer.ts:87",
+			"callers": [
+				"packages/query-core/src/retryer.ts:252"
+			]
+		},
+		{
+			"kind": "call through an interface",
+			"name": "restoreClient",
+			"at": "packages/query-sync-storage-persister/src/index.ts:88",
+			"callers": [
+				"packages/query-persist-client-core/src/persist.ts:133",
+				"packages/query-sync-storage-persister/src/__tests__/storageIsFull.test.ts:94",
+				"packages/query-sync-storage-persister/src/__tests__/storageIsFull.test.ts:153",
+				"packages/query-sync-storage-persister/src/__tests__/storageIsFull.test.ts:176",
+				"packages/query-sync-storage-persister/src/__tests__/storageIsFull.test.ts:214"
+			]
+		},
+		{
+			"kind": "route reached by a string",
+			"name": "GET",
+			"at": "examples/react/suspense-streaming-nextjs-app-router/src/app/api/wait/route.ts:3",
+			"callers": [
+				"examples/react/suspense-streaming-nextjs-app-router/src/services/wait/api.ts:16"
+			]
+		}
+	]
+}

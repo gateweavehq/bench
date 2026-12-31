@@ -1,0 +1,515 @@
+{
+	"race": "code-map",
+	"kind": "code-map",
+	"title": "Who calls this function?",
+	"measured": "2026-12-31",
+	"rounds": 3,
+	"machine": "win32 Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, Node 26.15.1",
+	"projects": [
+		{
+			"name": "hono",
+			"repository": "https://github.com/honojs/hono",
+			"commit": "e5918fd32b515eae9fdc6660b2213e301ff51aaf",
+			"files": 429,
+			"functions": 10,
+			"callers": 51
+		},
+		{
+			"name": "query",
+			"repository": "https://github.com/TanStack/query",
+			"commit": "2729d8771db4a75558ecacb68cbf365fdeea5039",
+			"files": 2349,
+			"functions": 10,
+			"callers": 35
+		}
+	],
+	"candidates": [
+		{
+			"name": "ripgrep for the name",
+			"version": "16.0.0",
+			"ours": false,
+			"exact": 4,
+			"silent": 2,
+			"missed": 7,
+			"unresolved": 0,
+			"wrong": 106,
+			"doubtful": 0,
+			"askMs": 52,
+			"builds": null
+		},
+		{
+			"name": "CodeGraph",
+			"version": "1.6.7",
+			"ours": false,
+			"exact": 12,
+			"silent": 6,
+			"missed": 11,
+			"unresolved": 0,
+			"wrong": 3,
+			"doubtful": 0,
+			"askMs": 185,
+			"builds": {
+				"hono": {
+					"seconds": 7.1,
+					"peakMB": 649,
+					"fileMB": 31.5
+				},
+				"query": {
+					"seconds": 17.8,
+					"peakMB": 1053,
+					"fileMB": 96.2
+				}
+			}
+		},
+		{
+			"name": "ours, on scip-typescript",
+			"version": "0.6.2",
+			"ours": true,
+			"exact": 16,
+			"silent": 3,
+			"missed": 3,
+			"unresolved": 0,
+			"wrong": 11,
+			"doubtful": 75,
+			"askMs": 5,
+			"builds": {
+				"hono": {
+					"seconds": 29.9,
+					"peakMB": 1157,
+					"fileMB": 3.7
+				},
+				"query": {
+					"seconds": 268.3,
+					"peakMB": 1636,
+					"fileMB": 14.9
+				}
+			}
+		}
+	],
+	"faults": [
+		{
+			"project": "hono",
+			"way": "ripgrep",
+			"name": "getColorEnabled",
+			"kind": "exported",
+			"missed": [],
+			"unresolved": [],
+			"wrong": [
+				"src/utils/color.ts:9",
+				"src/utils/color.test.ts:4",
+				"src/utils/color.test.ts:10",
+				"src/utils/color.test.ts:25"
+			]
+		},
+		{
+			"project": "hono",
+			"way": "codegraph",
+			"name": "getColorEnabled",
+			"kind": "exported",
+			"missed": [],
+			"unresolved": [],
+			"wrong": [
+				"runtime-tests/workerd/index.ts:15"
+			]
+		},
+		{
+			"project": "hono",
+			"way": "ripgrep",
+			"name": "generateDigest",
+			"kind": "exported, an option has the same name",
+			"missed": [],
+			"unresolved": [],
+			"wrong": [
+				"src/middleware/etag/index.ts:12",
+				"src/middleware/etag/index.ts:38",
+				"src/middleware/etag/index.ts:39",
+				"src/middleware/etag/index.ts:63",
+				"src/middleware/etag/index.ts:83",
+				"src/middleware/etag/digest.test.ts:3",
+				"src/middleware/etag/index.test.ts:37"
+			]
+		},
+		{
+			"project": "hono",
+			"way": "ripgrep",
+			"name": "getTime",
+			"kind": "local, a method of Date has the same name",
+			"missed": [],
+			"unresolved": [],
+			"wrong": [
+				"src/utils/cookie.ts:239"
+			]
+		},
+		{
+			"project": "hono",
+			"way": "ripgrep",
+			"name": "setMetric",
+			"kind": "re-export",
+			"missed": [],
+			"unresolved": [],
+			"wrong": [
+				"src/middleware/timing/timing.ts:59",
+				"src/middleware/timing/timing.ts:62",
+				"src/middleware/timing/timing.ts:148",
+				"src/middleware/timing/timing.ts:149"
+			]
+		},
+		{
+			"project": "hono",
+			"way": "codegraph",
+			"name": "setMetric",
+			"kind": "re-export",
+			"missed": [],
+			"unresolved": [],
+			"wrong": [
+				"src/middleware/timing/index.test.ts:40"
+			]
+		},
+		{
+			"project": "hono",
+			"way": "ripgrep",
+			"name": "jsxDEV",
+			"kind": "re-export under another name",
+			"missed": [
+				"src/jsx/dom/components.ts:36",
+				"src/jsx/dom/index.ts:57",
+				"src/jsx/dom/index.ts:65",
+				"benchmarks/jsx-dom/benchmark.ts:18",
+				"benchmarks/jsx-dom/benchmark.ts:20",
+				"benchmarks/jsx-dom/benchmark.ts:35"
+			],
+			"unresolved": [],
+			"wrong": [
+				"src/jsx/jsx-dev-runtime.ts:12"
+			]
+		},
+		{
+			"project": "hono",
+			"way": "ripgrep",
+			"name": "getQueryString",
+			"kind": "call through an abstract method",
+			"missed": [],
+			"unresolved": [],
+			"wrong": [
+				"adapters/aws-lambda/src/handler.ts:293",
+				"adapters/aws-lambda/src/handler.ts:467",
+				"adapters/aws-lambda/src/handler.ts:549",
+				"adapters/aws-lambda/src/handler.ts:608"
+			]
+		},
+		{
+			"project": "hono",
+			"way": "codegraph",
+			"name": "getQueryString",
+			"kind": "call through an abstract method",
+			"missed": [
+				"adapters/aws-lambda/src/handler.ts:329"
+			],
+			"unresolved": [],
+			"wrong": [
+				"adapters/aws-lambda/src/handler.ts:293"
+			]
+		},
+		{
+			"project": "hono",
+			"way": "ours",
+			"name": "generateWord",
+			"kind": "callback passed in",
+			"missed": [
+				"src/middleware/request-id/index.test.ts:71"
+			],
+			"unresolved": [],
+			"wrong": []
+		},
+		{
+			"project": "hono",
+			"way": "ripgrep",
+			"name": "buildAllMatchers",
+			"kind": "call on a value of type any",
+			"missed": [],
+			"unresolved": [],
+			"wrong": [
+				"src/router/reg-exp-router/prepared-router.ts:88"
+			]
+		},
+		{
+			"project": "hono",
+			"way": "codegraph",
+			"name": "buildAllMatchers",
+			"kind": "call on a value of type any",
+			"missed": [
+				"src/router/reg-exp-router/matcher.ts:12",
+				"src/router/reg-exp-router/prepared-router.ts:100"
+			],
+			"unresolved": [],
+			"wrong": []
+		},
+		{
+			"project": "hono",
+			"way": "ours",
+			"name": "buildAllMatchers",
+			"kind": "call on a value of type any",
+			"missed": [
+				"src/router/reg-exp-router/matcher.ts:12"
+			],
+			"unresolved": [],
+			"wrong": []
+		},
+		{
+			"project": "query",
+			"way": "ripgrep",
+			"name": "ensurePreventErrorBoundaryRetry",
+			"kind": "exported, a twin in another package",
+			"missed": [],
+			"unresolved": [],
+			"wrong": [
+				"packages/preact-query/src/useQueries.ts:360",
+				"packages/preact-query/src/useBaseQuery.ts:92",
+				"packages/preact-query/src/errorBoundaryUtils.ts:20"
+			]
+		},
+		{
+			"project": "query",
+			"way": "ripgrep",
+			"name": "getHasError",
+			"kind": "exported, a twin in another package",
+			"missed": [],
+			"unresolved": [],
+			"wrong": [
+				"packages/react-query/src/useQueries.ts:477",
+				"packages/react-query/src/useBaseQuery.ts:137",
+				"packages/react-query/src/errorBoundaryUtils.ts:76"
+			]
+		},
+		{
+			"project": "query",
+			"way": "ripgrep",
+			"name": "infiniteQueryBehavior",
+			"kind": "exported",
+			"missed": [],
+			"unresolved": [],
+			"wrong": [
+				"packages/query-core/src/__tests__/hydration.test.tsx:1578"
+			]
+		},
+		{
+			"project": "query",
+			"way": "ripgrep",
+			"name": "canFetch",
+			"kind": "exported",
+			"missed": [],
+			"unresolved": [],
+			"wrong": [
+				"packages/query-core/src/__tests__/retryer.test.tsx:298",
+				"packages/query-core/src/__tests__/retryer.test-d.tsx:575"
+			]
+		},
+		{
+			"project": "query",
+			"way": "ripgrep",
+			"name": "isPlainArray",
+			"kind": "exported",
+			"missed": [],
+			"unresolved": [],
+			"wrong": [
+				"packages/query-core/src/__tests__/utils.test.tsx:150",
+				"packages/query-core/src/__tests__/utils.test-d.tsx:477"
+			]
+		},
+		{
+			"project": "query",
+			"way": "ripgrep",
+			"name": "matchMutation",
+			"kind": "re-export",
+			"missed": [],
+			"unresolved": [],
+			"wrong": [
+				"packages/query-core/src/__tests__/utils.test.tsx:512",
+				"packages/query-core/src/__tests__/utils.test-d.tsx:622",
+				"packages/query-core/src/utils.ts:266"
+			]
+		},
+		{
+			"project": "query",
+			"way": "codegraph",
+			"name": "matchMutation",
+			"kind": "re-export",
+			"missed": [
+				"packages/query-core/src/__tests__/utils.test-d.tsx:625"
+			],
+			"unresolved": [],
+			"wrong": []
+		},
+		{
+			"project": "query",
+			"way": "ripgrep",
+			"name": "getQueryClient",
+			"kind": "local, same name elsewhere",
+			"missed": [],
+			"unresolved": [],
+			"wrong": [
+				"packages/lit-query/src/controllers/BaseController.ts:161",
+				"integrations/react/next-16/app/providers.tsx:12",
+				"integrations/react/next-16/app/providers.tsx:31",
+				"integrations/react/next-15/app/providers.tsx:12",
+				"integrations/react/next-15/app/providers.tsx:31",
+				"packages/react-query/src/HydrationBoundary.tsx:67",
+				"examples/react/prefetching-nextjs-app-router/app/providers.tsx:8",
+				"examples/react/prefetching-nextjs-app-router/app/page.tsx:8",
+				"examples/react/prefetching-nextjs-app-router/app/get-query-client.ts:27",
+				"packages/preact-query/src/HydrationBoundary.tsx:68",
+				"examples/react/optimistic-updates-nextjs-app-router/app/providers.tsx:8",
+				"examples/react/optimistic-updates-nextjs-app-router/app/page.tsx:9",
+				"examples/react/optimistic-updates-nextjs-app-router/app/get-query-client.ts:24"
+			]
+		},
+		{
+			"project": "query",
+			"way": "codegraph",
+			"name": "defaultRetryDelay",
+			"kind": "callback passed on as a value",
+			"missed": [
+				"packages/query-core/src/retryer.ts:252"
+			],
+			"unresolved": [],
+			"wrong": []
+		},
+		{
+			"project": "query",
+			"way": "ripgrep",
+			"name": "restoreClient",
+			"kind": "call through an interface",
+			"missed": [],
+			"unresolved": [],
+			"wrong": [
+				"scripts/angular-types/consumer.ts:21",
+				"packages/query-persist-client-core/src/__tests__/utils.ts:12",
+				"packages/query-persist-client-core/src/__tests__/utils.ts:25",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:40",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:173",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:184",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:198",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:210",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:229",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:252",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:268",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:284",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:300",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:318",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:341",
+				"packages/query-persist-client-core/src/persist.ts:26",
+				"packages/query-persist-client-core/src/persist.ts:116",
+				"packages/query-async-storage-persister/src/index.ts:99",
+				"packages/query-async-storage-persister/src/index.ts:114",
+				"packages/preact-query-persist-client/src/__tests__/use-queries-with-persist.test.tsx:55",
+				"packages/preact-query-persist-client/src/__tests__/PersistQueryClientProvider.test.tsx:21",
+				"packages/svelte-query-persist-client/tests/PersistQueryClientProvider.svelte.test.ts:28",
+				"packages/svelte-query-persist-client/tests/PersistQueryClientProvider.svelte.test.ts:47",
+				"packages/react-query-persist-client/src/__tests__/use-queries-with-persist.test.tsx:55",
+				"packages/react-query-persist-client/src/__tests__/PersistQueryClientProvider.test.tsx:25",
+				"packages/react-query-persist-client/src/__tests__/PersistQueryClientProvider.test.tsx:44",
+				"packages/react-query-persist-client/src/__tests__/PersistQueryClientProvider.test.tsx:196",
+				"packages/react-query-persist-client/src/__tests__/PersistQueryClientProvider.test.tsx:723",
+				"packages/query-sync-storage-persister/src/index.ts:105",
+				"packages/solid-query-persist-client/src/__tests__/PersistQueryClientProvider.test.tsx:21",
+				"packages/solid-query-persist-client/src/__tests__/PersistQueryClientProvider.test.tsx:40",
+				"packages/angular-query-persist-client/src/__tests__/with-persist-query-client.test.ts:38",
+				"packages/angular-query-persist-client/src/__tests__/with-persist-query-client.test.ts:57",
+				"packages/angular-query-persist-client/src/__tests__/with-persist-query-client.test.ts:860"
+			]
+		},
+		{
+			"project": "query",
+			"way": "codegraph",
+			"name": "restoreClient",
+			"kind": "call through an interface",
+			"missed": [
+				"packages/query-persist-client-core/src/persist.ts:133",
+				"packages/query-sync-storage-persister/src/__tests__/storageIsFull.test.ts:94",
+				"packages/query-sync-storage-persister/src/__tests__/storageIsFull.test.ts:153",
+				"packages/query-sync-storage-persister/src/__tests__/storageIsFull.test.ts:176",
+				"packages/query-sync-storage-persister/src/__tests__/storageIsFull.test.ts:214"
+			],
+			"unresolved": [],
+			"wrong": []
+		},
+		{
+			"project": "query",
+			"way": "ours",
+			"name": "restoreClient",
+			"kind": "call through an interface",
+			"missed": [],
+			"unresolved": [],
+			"wrong": [
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:40",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:184",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:210",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:229",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:252",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:268",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:284",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:300",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:318",
+				"packages/query-persist-client-core/src/__tests__/persist.test.ts:341",
+				"packages/react-query-persist-client/src/__tests__/PersistQueryClientProvider.test.tsx:196"
+			]
+		},
+		{
+			"project": "query",
+			"way": "ripgrep",
+			"name": "GET",
+			"kind": "route reached by a string",
+			"missed": [
+				"examples/react/suspense-streaming-nextjs-app-router/src/services/wait/api.ts:16"
+			],
+			"unresolved": [],
+			"wrong": [
+				"integrations/react/next-16/app/count/route.ts:3",
+				"integrations/react/next-15/app/count/route.ts:3",
+				"examples/lit/ssr/server/index.mjs:40",
+				"examples/lit/ssr/server/index.mjs:223",
+				"examples/lit/ssr/server/index.mjs:234",
+				"examples/lit/ssr/server/index.mjs:246",
+				"examples/lit/ssr/server/index.mjs:278",
+				"examples/lit/ssr/server/index.mjs:292",
+				"examples/lit/pagination/server/index.mjs:30",
+				"examples/lit/pagination/server/index.mjs:194",
+				"examples/lit/pagination/server/index.mjs:209",
+				"examples/react/optimistic-updates-nextjs-app-router/app/api/todos/route.ts:5",
+				"examples/svelte/auto-refetching-sveltekit/src/routes/api/data/+server.ts:7",
+				"examples/angular/optimistic-updates/src/app/interceptor/tasks-mock.interceptor.ts:4",
+				"examples/angular/optimistic-updates/src/app/interceptor/tasks-mock.interceptor.ts:26",
+				"examples/svelte/pagination-sveltekit/src/routes/api/projects/+server.ts:4",
+				"examples/svelte/infinite-query-with-max-pages-sveltekit/src/routes/api/projects/+server.ts:4",
+				"examples/svelte/optimistic-updates-sveltekit/src/routes/api/data/+server.ts:12",
+				"examples/svelte/contacts-sveltekit/src/routes/api/contacts/[contactId]/+server.ts:5",
+				"examples/svelte/contacts-sveltekit/src/routes/api/contacts/+server.ts:5",
+				"examples/solid/default-query-function/src/index.tsx:24",
+				"examples/angular/auto-refetching/src/app/interceptor/tasks-mock.interceptor.ts:4",
+				"examples/angular/auto-refetching/src/app/interceptor/tasks-mock.interceptor.ts:27"
+			]
+		},
+		{
+			"project": "query",
+			"way": "codegraph",
+			"name": "GET",
+			"kind": "route reached by a string",
+			"missed": [
+				"examples/react/suspense-streaming-nextjs-app-router/src/services/wait/api.ts:16"
+			],
+			"unresolved": [],
+			"wrong": []
+		},
+		{
+			"project": "query",
+			"way": "ours",
+			"name": "GET",
+			"kind": "route reached by a string",
+			"missed": [
+				"examples/react/suspense-streaming-nextjs-app-router/src/services/wait/api.ts:16"
+			],
+			"unresolved": [],
+			"wrong": []
+		}
+	]
+}
