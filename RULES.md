@@ -17,7 +17,7 @@ Written by gateweavehq/bench from what was measured. Do not edit it here: change
 - **A dialog:** the browser's own <dialog>, not react-modal. `showModal()`, a heading named by `aria-labelledby`, focus back to the button. In an app that already loads Radix for menus and selects, use its Dialog.
 - **Menus, selects, comboboxes, tooltips:** radix-ui, as our apps have it; Base UI in a new app, not hand-made menus, headlessui. Never build a menu or a select from div elements. Do not mix two of these libraries in one app.
 - **Charts:** an SVG path of our own; visx parts when axes get hard, not recharts. A line, bars or a sparkline need no library. Load a chart only on the page that shows it.
-- **Motion:** CSS transitions and view transitions, not motion, gsap. Move only `transform` and `opacity`, and respect `prefers-reduced-motion`.
+- **Motion:** CSS transitions and view transitions, not motion, gsap. Move only `transform` and `opacity`, and respect `prefers-reduced-motion`. For a long list that has to start moving at once on a slow phone, measure old and new places and animate `transform`, as races/motion/motion-mini.js does.
 - **Icons:** lucide-react, not font icons, react-icons. Import each icon by its name. An icon alone in a button needs an `aria-label`.
 - **Styling:** Tailwind CSS 4 with colours as CSS variables, not Tailwind 3, styled-components. Colours, spacing and type come from the tokens of the app, never as loose values.
 - **Web framework:** TanStack Start on Cloudflare Workers, not Create React App. Load data in the route, not in an effect after the page is there.
