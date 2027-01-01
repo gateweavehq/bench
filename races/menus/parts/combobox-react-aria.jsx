@@ -1,0 +1,2 @@
+import { ComboBox, Input, Label, ListBox, ListBoxItem, Popover, useFilter } from "react-aria-components";
+export default ({ items, onPick }) => { const { contains } = useFilter({ sensitivity: "base" }); return <ComboBox defaultFilter={contains} onChange={onPick}><Label>City</Label><Input data-t="combobox" /><Popover className="list"><ListBox>{items.map((item) => <ListBoxItem key={item} id={item} data-t="item">{item}</ListBoxItem>)}</ListBox></Popover></ComboBox>; };

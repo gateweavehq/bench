@@ -31,7 +31,7 @@ Which library, tool and way of building do we choose at Gateweave, and why? This
 | Need | We use | Instead of | Why | Decided by |
 |---|---|---|---|---|
 | A dialog | **the browser's own `<dialog>`** | react-modal | All four pass the keyboard and screen reader checks; this one costs nothing to load. | [race](results/dialog.json) |
-| Menus, selects, comboboxes, tooltips | **radix-ui, as our apps have it; Base UI in a new app** | hand-made menus, headlessui | shadcn/ui starts new projects with Base UI since July 2026; Radix is still looked after, so nothing has to move. | [source](https://blog.openreplay.com/shadcn-ui-radix-base-ui-switch/) |
+| Menus, selects, comboboxes | **radix-ui, as our apps have it; Base UI in a new app** | hand-made menus, headlessui, react-aria-components | Radix, Base UI and React Aria pass every menu and select case. Base UI opens 1,000 entries in about 105 ms against 180 ms but sends 64 kB against 41 kB, so a running Radix app does not move. A new app gets Base UI: it also has a combobox. | [race](results/menus.json) |
 | Charts | **an SVG path of our own; visx parts when axes get hard** | recharts | recharts is by far the heaviest and the slowest of the five. | [race](results/charts.json) |
 | Motion | **CSS transitions and view transitions** | motion, gsap | All four end right when turned around and keep reduced motion. CSS sends 0.4 kB, GSAP 33 kB, motion 43 kB. Its weak point: on a processor four times slower, with 40 rows and no graphics processor, its longest frame was 133 to 183 ms; motion's small entry with our own measuring had 33 to 67 ms. | [race](results/motion.json) |
 | Icons | **lucide-react** | font icons, react-icons | Keep a consistent set in existing apps. Check the twelve-button comparison before choosing a set for a new app. | [race](results/icons.json) |
@@ -206,6 +206,26 @@ Measured 2026-12-30, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32
 | react-markdown 10.1.0 | 0.27 | 42.0 kB | 66.1 ms | 526.6 µs | yes |
 
 Measured 2026-12-30, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. marked leads.
+
+### A menu and a select, with a list of 1,000 entries
+
+| Candidate | Score | Sent to a visitor | Start | One run | Right? |
+|---|---|---|---|---|---|
+| base-ui 1.10.0 | 0.82 | 63.8 kB | 18.0 ms | 109.6 ms | yes |
+| **radix-ui** 1.10.1 | 0.68 | 40.8 kB | 144.0 ms | 181.2 ms | yes |
+| react-aria 1.23.0 | 0.59 | 52.1 kB | 37.0 ms | 361.1 ms | yes |
+| native | 0 | 0.4 kB | 19.0 ms | 30.5 ms | menu: Enter does not open it onto the first entry; menu: arrow keys do not move between the entries; menu: typing a letter does not go to the entry; menu: Enter on an entry does not choose it; menu: a screen reader is not told it is a menu |
+
+The same in other browsers. Phone is Chrome with a processor four times slower, webkit is the engine of Safari.
+
+| Candidate | chrome | phone |
+|---|---|---|
+| base-ui | 109.6 ms | 498.1 ms |
+| radix-ui | 181.2 ms | 778.6 ms |
+| react-aria | 361.1 ms | 1528.9 ms |
+| native | 30.5 ms | 144.6 ms |
+
+Measured 2027-01-01, 9 rounds, Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 22.24.0, Chrome 159.0.8154.112. base-ui leads by too little to move.
 
 ### Move rows, open a panel, change the page
 

@@ -1,0 +1,2 @@
+import { Combobox as C } from "@base-ui/react/combobox";
+export default ({ items, onPick }) => <C.Root items={items} onValueChange={onPick}><label>City<C.Input data-t="combobox" /></label><C.Portal><C.Positioner><C.Popup className="list"><C.Empty>Nothing found</C.Empty><C.List>{(item) => <C.Item key={item} value={item} data-t="item">{item}</C.Item>}</C.List></C.Popup></C.Positioner></C.Portal></C.Root>;

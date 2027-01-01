@@ -7,7 +7,7 @@
     "race": "node lib/race.mjs",
     "facts": "node lib/facts.mjs",
     "readme": "node lib/readme.mjs",
-    "test": "node --test lib/*.test.mjs code-map/*.test.mjs",
+    "test": "node --test lib/*.test.mjs code-map/*.test.mjs races/menus/*.test.mjs",
     "lint": "oxlint --deny-warnings",
     "code-map": "node --disable-warning=ExperimentalWarning code-map/race.mjs",
     "testing": "node lib/testing.mjs",

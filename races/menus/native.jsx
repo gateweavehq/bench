@@ -1,0 +1,5 @@
+// The platform: a popover for the menu, a customizable select where the browser has one.
+const css = `[popover].list{position:fixed;inset:auto;margin:0;position-area:block-end span-inline-end;position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline}
+select,::picker(select){appearance:base-select}`;
+export const Menu = ({ items, onPick }) => <><style>{css}</style><button type="button" data-t="menu" popoverTarget="actions">Actions</button><div id="actions" popover="auto" className="list">{items.map((item) => <button type="button" key={item} data-t="item" popoverTarget="actions" popoverTargetAction="hide" onClick={() => onPick(item)}>{item}</button>)}</div></>;
+export const Select = ({ items, value, onPick }) => <><style>{css}</style><label htmlFor="country">Country</label><select id="country" data-t="select" value={value} onChange={(e) => onPick(e.target.value)}><button><selectedcontent /></button>{items.map((item) => <option key={item} value={item} data-t="item">{item}</option>)}</select></>;

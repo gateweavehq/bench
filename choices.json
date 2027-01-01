@@ -224,17 +224,30 @@
         "react-modal"
       ]
     },
-    { "need": "Menus, selects, comboboxes, tooltips",
+    { "need": "Menus, selects, comboboxes",
       "kind": "ui",
+      "race": "menus",
+      "use_in_race": "radix-ui",
       "use": "radix-ui, as our apps have it; Base UI in a new app",
       "instead_of": [
         "hand-made menus",
-        "headlessui"
+        "headlessui",
+        "react-aria-components"
       ],
-      "status": "read",
-      "rule": "Never build a menu or a select from div elements. Do not mix two of these libraries in one app.",
-      "why": "shadcn/ui starts new projects with Base UI since July 2026; Radix is still looked after, so nothing has to move.",
-      "source": "https://blog.openreplay.com/shadcn-ui-radix-base-ui-switch/"
+      "unmeasured": {
+        "headlessui": "Not raced: none of our apps uses it and it was not on the list of candidates."
+      },
+      "status": "measured",
+      "rule": "Never build a menu or a select from div elements, and do not use a popover of buttons as a menu: arrow keys and letters do nothing in it. The browser's customizable select passes where the browser has it. Tooltips come from the same library (not measured). Do not mix two of these libraries in one app.",
+      "why": "Radix, Base UI and React Aria pass every menu and select case. Base UI opens 1,000 entries in about 105 ms against 180 ms but sends 64 kB against 41 kB, so a running Radix app does not move. A new app gets Base UI: it also has a combobox.",
+      "measured_names": [
+        "@base-ui/react",
+        "base-ui",
+        "native",
+        "radix-ui",
+        "react-aria",
+        "react-aria-components"
+      ]
     },
     { "need": "Charts",
       "kind": "ui",
