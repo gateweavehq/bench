@@ -126,6 +126,29 @@
         "papaparse"
       ]
     },
+    { "need": "Read an uploaded CSV file",
+      "kind": "library",
+      "race": "csv-read",
+      "use_in_race": "local",
+      "use": "a small reader of our own",
+      "instead_of": [
+        "@fast-csv/parse",
+        "csv-parse",
+        "d3-dsv",
+        "papaparse"
+      ],
+      "status": "measured",
+      "rule": "Copy races/csv-read/local.js and give it the separator. It refuses a file with a quote that never closes. Use csv-parse for a file too large to hold in memory. If Papa Parse stays, decode the bytes before it gets them.",
+      "why": "It answers all 13 cases in 0.5 kB and reads them three times as fast as csv-parse (7.5 kB), which also answers all. Papa Parse breaks a character cut between two parts of a byte stream; d3-dsv keeps a byte order mark and accepts a quote that never closes.",
+      "measured_names": [
+        "@fast-csv/parse",
+        "csv-parse",
+        "d3-dsv",
+        "fast-csv",
+        "local",
+        "papaparse"
+      ]
+    },
     { "need": "Group records by string key",
       "kind": "library",
       "race": "group-records",

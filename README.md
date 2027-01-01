@@ -19,6 +19,7 @@ Which library, tool and way of building do we choose at Gateweave, and why? This
 | Turn Markdown into HTML | **marked, on the server** | showdown, markdown-it | The smallest of four measured renderers. Only use it with team-authored text. Showdown has no direct measurement. | [race](results/markdown.json) |
 | Read repeated URL filters | **URLSearchParams.getAll** | query-string, qs | The platform already handles flat form encoding and repeated keys. | [race](results/query-values.json) |
 | Write CSV from string rows | **a small text row encoder** | d3-dsv, papaparse | Commas, quotes and line breaks need escaping. This narrow writer keeps the full parser out of the bundle. | [race](results/csv-rows.json) |
+| Read an uploaded CSV file | **a small reader of our own** | @fast-csv/parse, csv-parse, d3-dsv, papaparse | It answers all 13 cases in 0.5 kB and reads them three times as fast as csv-parse (7.5 kB), which also answers all. Papa Parse breaks a character cut between two parts of a byte stream; d3-dsv keeps a byte order mark and accepts a quote that never closes. | [race](results/csv-read.json) |
 | Group records by string key | **Map.groupBy** | d3-array, lodash-es | A map keeps arbitrary keys out of the object prototype and avoids a dependency. | [race](results/group-records.json) |
 | Split user-visible text | **Intl.Segmenter** | graphemer, unicode-segmenter | The platform covers the tested scripts with no Unicode tables to ship. Compare startup cost and throughput separately for text-heavy paths. | [race](results/graphemes.json) |
 | Compare release versions | **exact ordering for validated SemVer strings** | compare-versions | The two package comparisons tie adjacent large prerelease numbers in this sample. Compare decimal lengths and digits without rounding. | [race](results/version-order.json) |
@@ -87,6 +88,18 @@ Measured 2026-12-28, 9 rounds, AMD EPYC 9V74 80-Core Processor, linux, Node 26.1
 | tailwind-variants 4.2.1 | 0.59 | 15.4 kB | 5.7 ms | 0.1 µs | yes |
 
 Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. clsx+tailwind-merge leads.
+
+### Read an uploaded CSV file
+
+| Candidate | Score | Sent to a visitor | Start | One run | Right? |
+|---|---|---|---|---|---|
+| **local** | 1 | 0.5 kB | 2.3 ms | 1.6 ms | yes |
+| csv-parse 7.0.3 | 0.28 | 7.5 kB | 4.8 ms | 5.3 ms | yes |
+| fast-csv 6.2.3 | 0.26 | 5.4 kB | 5.5 ms | 11.0 ms | yes |
+| d3-dsv 3.0.2 | 0 | 1.1 kB | 2.7 ms |  | case 7: "[[\"﻿\\\"Ad\\\"\",\"Şehir\"],[\"Işıl\",\"Muğla\"]]" |
+| papaparse 5.7.2 | 0 | 7.3 kB | 4.2 ms |  | case 12: "[[\"id\",\"name\"],[\"1\",\"��eşme\"],[\"2\",\"��ทย ��� \\\"x\\\"\"],[\"3\",\"son\"]]" |
+
+Measured 2027-01-01, 9 rounds, Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 26.15.1. local leads.
 
 ### Write CSV from rows of text
 
