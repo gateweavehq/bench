@@ -1,0 +1,74 @@
+{
+  "race": "csv-read",
+  "title": "Read an uploaded CSV file",
+  "kind": "function",
+  "measured": "2027-01-01",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 26.15.1",
+  "rounds": 9,
+  "chosen": "local",
+  "proposal": {
+    "look": false,
+    "why": "local leads"
+  },
+  "candidates": [
+    {
+      "name": "local",
+      "versions": {},
+      "right": true,
+      "problem": null,
+      "size": 506,
+      "start": 2293.4,
+      "time": 1616.6,
+      "noise": 0.02,
+      "score": 1
+    },
+    {
+      "name": "csv-parse",
+      "versions": {
+        "csv-parse": "7.0.3"
+      },
+      "right": true,
+      "problem": null,
+      "size": 7660,
+      "start": 4805.5,
+      "time": 5348.9,
+      "noise": 0.06,
+      "score": 0.28
+    },
+    {
+      "name": "fast-csv",
+      "versions": {
+        "@fast-csv/parse": "6.2.3"
+      },
+      "right": true,
+      "problem": null,
+      "size": 5501,
+      "start": 5527.7,
+      "time": 11011.2,
+      "noise": 0.02,
+      "score": 0.26
+    },
+    {
+      "name": "d3-dsv",
+      "versions": {
+        "d3-dsv": "3.0.2"
+      },
+      "right": false,
+      "problem": "case 7: \"[[\\\"﻿\\\\\\\"Ad\\\\\\\"\\\",\\\"Şehir\\\"],[\\\"Işıl\\\",\\\"Muğla\\\"]]\"",
+      "size": 1160,
+      "start": 2746.7,
+      "score": 0
+    },
+    {
+      "name": "papaparse",
+      "versions": {
+        "papaparse": "5.7.2"
+      },
+      "right": false,
+      "problem": "case 12: \"[[\\\"id\\\",\\\"name\\\"],[\\\"1\\\",\\\"��eşme\\\"],[\\\"2\\\",\\\"��ทย ��� \\\\\\\"x\\\\\\\"\\\"],[\\\"3\\\",\\\"son\\\"]]\"",
+      "size": 7450,
+      "start": 4171,
+      "score": 0
+    }
+  ]
+}
