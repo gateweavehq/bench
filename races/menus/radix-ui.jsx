@@ -1,0 +1,4 @@
+import { Direction, DropdownMenu as M, Select as S } from "radix-ui";
+export const Provider = ({ dir, children }) => <Direction.Provider dir={dir}>{children}</Direction.Provider>;
+export const Menu = ({ items, onPick }) => <M.Root><M.Trigger data-t="menu">Actions</M.Trigger><M.Portal><M.Content className="list">{items.map((item) => <M.Item key={item} data-t="item" onSelect={() => onPick(item)}>{item}</M.Item>)}</M.Content></M.Portal></M.Root>;
+export const Select = ({ items, value, onPick }) => <><label htmlFor="country">Country</label><S.Root value={value} onValueChange={onPick}><S.Trigger id="country" data-t="select"><S.Value /></S.Trigger><S.Portal><S.Content className="list"><S.Viewport>{items.map((item) => <S.Item key={item} value={item} data-t="item"><S.ItemText>{item}</S.ItemText></S.Item>)}</S.Viewport></S.Content></S.Portal></S.Root></>;

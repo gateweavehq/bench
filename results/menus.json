@@ -1,0 +1,101 @@
+{
+  "race": "menus",
+  "title": "A menu and a select, with a list of 1,000 entries",
+  "kind": "menus",
+  "measured": "2027-01-01",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 22.24.0, Chrome 159.0.8154.112",
+  "rounds": 9,
+  "chosen": "radix-ui",
+  "proposal": {
+    "look": false,
+    "why": "base-ui leads by too little to move"
+  },
+  "candidates": [
+    {
+      "name": "base-ui",
+      "versions": {
+        "@base-ui/react": "1.10.0"
+      },
+      "right": true,
+      "problem": null,
+      "size": 65353,
+      "start": 18000,
+      "time": 109600,
+      "noise": 0.02,
+      "engines": {
+        "chrome": 109600,
+        "phone": 498100
+      },
+      "score": 0.82
+    },
+    {
+      "name": "radix-ui",
+      "versions": {
+        "radix-ui": "1.10.1"
+      },
+      "right": true,
+      "problem": null,
+      "size": 41808,
+      "start": 144000,
+      "time": 181200,
+      "noise": 0.02,
+      "engines": {
+        "chrome": 181200,
+        "phone": 778600
+      },
+      "score": 0.68
+    },
+    {
+      "name": "react-aria",
+      "versions": {
+        "react-aria-components": "1.23.0"
+      },
+      "right": true,
+      "problem": null,
+      "size": 53370,
+      "start": 37000,
+      "time": 361100,
+      "noise": 0.01,
+      "engines": {
+        "chrome": 361100,
+        "phone": 1528900
+      },
+      "score": 0.59
+    },
+    {
+      "name": "native",
+      "versions": {},
+      "right": false,
+      "problem": "menu: Enter does not open it onto the first entry; menu: arrow keys do not move between the entries; menu: typing a letter does not go to the entry; menu: Enter on an entry does not choose it; menu: a screen reader is not told it is a menu",
+      "size": 425,
+      "start": 19000,
+      "time": 30500,
+      "noise": 0.02,
+      "engines": {
+        "chrome": 30500,
+        "phone": 144600
+      },
+      "score": 0
+    }
+  ],
+  "combobox": [
+    {
+      "name": "base-ui",
+      "versions": {
+        "@base-ui/react": "1.10.0"
+      },
+      "right": true,
+      "problem": null,
+      "size": 48122
+    },
+    {
+      "name": "react-aria",
+      "versions": {
+        "react-aria-components": "1.23.0"
+      },
+      "right": true,
+      "problem": null,
+      "size": 53529
+    }
+  ]
+}
