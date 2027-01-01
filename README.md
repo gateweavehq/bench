@@ -23,6 +23,7 @@ Which library, tool and way of building do we choose at Gateweave, and why? This
 | Group records by string key | **Map.groupBy** | d3-array, lodash-es | A map keeps arbitrary keys out of the object prototype and avoids a dependency. | [race](results/group-records.json) |
 | Split user-visible text | **Intl.Segmenter** | graphemer, unicode-segmenter | The platform covers the tested scripts with no Unicode tables to ship. Compare startup cost and throughput separately for text-heavy paths. | [race](results/graphemes.json) |
 | Compare release versions | **exact ordering for validated SemVer strings** | compare-versions | The two package comparisons tie adjacent large prerelease numbers in this sample. Compare decimal lengths and digits without rounding. | [race](results/version-order.json) |
+| Answer web requests on a new small Worker | **itty-router** | hono | A fifth of Hono's size for the same answers, the fastest start, and no request slower. Hono 5 measures no better than Hono 4. | [race](results/routers.json) |
 
 ### Interface
 
@@ -225,6 +226,17 @@ Measured 2027-01-01, 9 rounds, Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node
 | qs 6.17.2 | 0.1 | 17.4 kB | 5.3 ms | 4.8 µs | yes |
 
 Measured 2026-12-29, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. native leads.
+
+### Answer web requests on a Worker
+
+| Candidate | Score | Sent to a visitor | Start | One run | Right? |
+|---|---|---|---|---|---|
+| platform | 0.87 | 1.2 kB | 3.4 ms | 71.6 µs | yes |
+| **itty** 5.0.24 | 0.85 | 2.2 kB | 1.6 ms | 71 µs | yes |
+| hono4 4.13.28 | 0.53 | 10.2 kB | 2.2 ms | 81.6 µs | yes |
+| hono5 5.0.6 | 0.48 | 9.9 kB | 2.3 ms | 87.2 µs | yes |
+
+Measured 2027-01-01, 9 rounds, Intel(R) Xeon(R) Processor, linux, Node 26.10.0. platform leads by too little to move.
 
 ### Check data from a form or an API
 

@@ -1,0 +1,65 @@
+{
+  "race": "routers",
+  "title": "Answer web requests on a Worker",
+  "kind": "function",
+  "measured": "2027-01-01",
+  "machine": "Intel(R) Xeon(R) Processor, linux, Node 26.10.0",
+  "rounds": 9,
+  "chosen": "itty",
+  "proposal": {
+    "look": false,
+    "why": "platform leads by too little to move"
+  },
+  "candidates": [
+    {
+      "name": "platform",
+      "versions": {},
+      "right": true,
+      "problem": null,
+      "size": 1268,
+      "start": 3369.8,
+      "time": 71.6,
+      "noise": 0.05,
+      "score": 0.87
+    },
+    {
+      "name": "itty",
+      "versions": {
+        "itty-router": "5.0.24"
+      },
+      "right": true,
+      "problem": null,
+      "size": 2260,
+      "start": 1572.2,
+      "time": 71,
+      "noise": 0.09,
+      "score": 0.85
+    },
+    {
+      "name": "hono4",
+      "versions": {
+        "hono": "4.13.28"
+      },
+      "right": true,
+      "problem": null,
+      "size": 10419,
+      "start": 2238.6,
+      "time": 81.6,
+      "noise": 0.1,
+      "score": 0.53
+    },
+    {
+      "name": "hono5",
+      "versions": {
+        "hono": "5.0.6"
+      },
+      "right": true,
+      "problem": null,
+      "size": 10119,
+      "start": 2290.4,
+      "time": 87.2,
+      "noise": 0.07,
+      "score": 0.48
+    }
+  ]
+}

@@ -450,6 +450,26 @@
         "vitepress",
         "vue"
       ]
+    },
+    { "need": "Answer web requests on a new small Worker",
+      "kind": "library",
+      "race": "routers",
+      "use_in_race": "itty",
+      "use": "itty-router",
+      "instead_of": [
+        "hono"
+      ],
+      "status": "measured",
+      "rule": "For a new, small Worker. An API that runs on Hono stays on Hono: its middleware, typed client and tests were not part of this race. AutoRouter with the cors helper, as its own documentation shows; read the body's size limit before the body. The platform alone (URLPattern and a switch) measures the same and needs no router where cookies, CORS, 405 and error answers are written by hand already.",
+      "why": "A fifth of Hono's size for the same answers, the fastest start, and no request slower. Hono 5 measures no better than Hono 4.",
+      "measured_names": [
+        "hono",
+        "hono4",
+        "hono5",
+        "itty",
+        "itty-router",
+        "platform"
+      ]
     }
   ],
   "right_code": [
