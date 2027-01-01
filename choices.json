@@ -259,14 +259,22 @@
     },
     { "need": "Motion",
       "kind": "ui",
+      "race": "motion",
+      "use_in_race": "css",
       "use": "CSS transitions and view transitions",
       "instead_of": [
         "motion",
         "gsap"
       ],
-      "status": "open",
-      "rule": "Move only `transform` and `opacity`, and respect `prefers-reduced-motion`.",
-      "why": "Needs no script; a library must first show what CSS cannot do."
+      "status": "measured",
+      "rule": "Move only `transform` and `opacity`, and respect `prefers-reduced-motion`. For a long list that has to start moving at once on a slow phone, measure old and new places and animate `transform`, as races/motion/motion-mini.js does.",
+      "why": "All four end right when turned around and keep reduced motion. CSS sends 0.4 kB, GSAP 33 kB, motion 43 kB. Its weak point: on a processor four times slower, with 40 rows and no graphics processor, its longest frame was 133 to 183 ms; motion's small entry with our own measuring had 33 to 67 ms.",
+      "measured_names": [
+        "css",
+        "gsap",
+        "motion",
+        "motion-mini"
+      ]
     },
     { "need": "Icons",
       "kind": "ui",

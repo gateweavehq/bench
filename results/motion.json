@@ -1,0 +1,77 @@
+{
+  "race": "motion",
+  "title": "Move rows, open a panel, change the page",
+  "kind": "motion",
+  "measured": "2027-01-01",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 26.15.1",
+  "rounds": 9,
+  "chosen": "css",
+  "proposal": {
+    "look": false,
+    "why": "css leads"
+  },
+  "candidates": [
+    {
+      "name": "css",
+      "versions": {},
+      "right": true,
+      "problem": null,
+      "size": 440,
+      "time": 150000,
+      "noise": 0.11,
+      "engines": {
+        "chrome": 150000
+      },
+      "late": 6,
+      "score": 0.74
+    },
+    {
+      "name": "motion-mini",
+      "versions": {
+        "motion": "15.0.3"
+      },
+      "right": true,
+      "problem": null,
+      "size": 3468,
+      "time": 33400,
+      "noise": 0.25,
+      "engines": {
+        "chrome": 33400
+      },
+      "late": 1,
+      "score": 0.55
+    },
+    {
+      "name": "motion",
+      "versions": {
+        "motion": "15.0.3"
+      },
+      "right": true,
+      "problem": null,
+      "size": 44308,
+      "time": 66700,
+      "noise": 0.12,
+      "engines": {
+        "chrome": 66700
+      },
+      "late": 3,
+      "score": 0.19
+    },
+    {
+      "name": "gsap",
+      "versions": {
+        "gsap": "3.15.1"
+      },
+      "right": true,
+      "problem": null,
+      "size": 33231,
+      "time": 83400,
+      "noise": 0.1,
+      "engines": {
+        "chrome": 83400
+      },
+      "late": 2,
+      "score": 0.16
+    }
+  ]
+}

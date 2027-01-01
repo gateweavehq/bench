@@ -31,7 +31,7 @@ Which library, tool and way of building do we choose at Gateweave, and why? This
 | A dialog | **the browser's own `<dialog>`** | react-modal | All four pass the keyboard and screen reader checks; this one costs nothing to load. | [race](results/dialog.json) |
 | Menus, selects, comboboxes, tooltips | **radix-ui, as our apps have it; Base UI in a new app** | hand-made menus, headlessui | shadcn/ui starts new projects with Base UI since July 2026; Radix is still looked after, so nothing has to move. | [source](https://blog.openreplay.com/shadcn-ui-radix-base-ui-switch/) |
 | Charts | **an SVG path of our own; visx parts when axes get hard** | recharts | recharts is by far the heaviest and the slowest of the five. | [race](results/charts.json) |
-| Motion | **CSS transitions and view transitions** | motion, gsap | Needs no script; a library must first show what CSS cannot do. | not measured yet |
+| Motion | **CSS transitions and view transitions** | motion, gsap | All four end right when turned around and keep reduced motion. CSS sends 0.4 kB, GSAP 33 kB, motion 43 kB. Its weak point: on a processor four times slower, with 40 rows and no graphics processor, its longest frame was 133 to 183 ms; motion's small entry with our own measuring had 33 to 67 ms. | [race](results/motion.json) |
 | Icons | **lucide-react** | font icons, react-icons | Keep a consistent set in existing apps. Check the twelve-button comparison before choosing a set for a new app. | [race](results/icons.json) |
 | Styling | **Tailwind CSS 4 with colours as CSS variables** | Tailwind 3, styled-components | No script at run time. | not measured yet |
 
@@ -204,6 +204,17 @@ Measured 2026-12-30, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32
 | react-markdown 10.1.0 | 0.27 | 42.0 kB | 66.1 ms | 526.6 µs | yes |
 
 Measured 2026-12-30, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32, Node 26.15.1. marked leads.
+
+### Move rows, open a panel, change the page
+
+| Candidate | Score | Sent to a visitor | Start | One run | Right? |
+|---|---|---|---|---|---|
+| **css** | 0.74 | 0.4 kB |  | 150.0 ms | yes |
+| motion-mini 15.0.3 | 0.55 | 3.4 kB |  | 33.4 ms | yes |
+| motion 15.0.3 | 0.19 | 43.3 kB |  | 66.7 ms | yes |
+| gsap 3.15.1 | 0.16 | 32.5 kB |  | 83.4 ms | yes |
+
+Measured 2027-01-01, 9 rounds, Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 26.15.1. css leads.
 
 ### Read a repeated URL filter
 
