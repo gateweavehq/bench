@@ -74,7 +74,10 @@
     "vite": "^8.4.6",
     "vitest": "^5.1.2",
     "yup": "1.7.1",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "hono4": "npm:hono@4.13.28",
+    "hono5": "npm:hono@5.0.6",
+    "itty-router": "5.0.24"
   },
   "devDependencies": {
     "oxlint": "1.100.0",

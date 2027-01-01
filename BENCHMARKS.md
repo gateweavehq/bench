@@ -5,7 +5,7 @@ From a clean checkout run the following commands. Use the same Node release, bro
 ```sh
 bun install --frozen-lockfile
 ./node_modules/.bin/playwright-core install firefox webkit
-BENCH_ENGINES=chrome,phone,firefox,webkit bun run race csv-rows query-values group-records graphemes version-order icons validators class-names dates markdown dialog
+BENCH_ENGINES=chrome,phone,firefox,webkit bun run race csv-rows query-values group-records graphemes version-order icons validators class-names dates markdown dialog routers
 bun run readme
 bun run test
 ```
@@ -22,6 +22,7 @@ The initial sample used Node 26.15.1 and nine rounds. A Chrome installation is r
 | [Graphemes](races/graphemes/race.mjs) | Split labels into extended grapheme clusters. Include combining marks, flags, joined emoji, Thai text, a Devanagari conjunct and Hangul. | Reuse the segmenter across calls. These examples cannot establish full Unicode conformance. |
 | [Version order](races/version-order/race.mjs) | Compare two valid complete [SemVer versions](https://semver.org/#spec-item-11). Exercise numeric prereleases, identifiers, prefix length and build metadata. | This sample requires exact order above the safe integer limit. The two package comparisons tie adjacent numeric prereleases there. A sole correct result establishes no speed lead. Input validation, ranges and package resolution remain separate operations. |
 | [Icons](races/icons/race.mjs) | Mount the same twelve named actions with static imports. Check visible and distinct SVGs, decorative semantics, accessible button names and keyboard activation. | Mount time excludes the interaction checks. React is already present. The sample covers twelve icons and cannot measure the cost of changing an existing visual system. |
+| [Routers](races/routers/race.mjs) | Answer web requests for one API of sixty routes with parameters. Parameters arrive decoded, a trailing slash answers as the path without it, a method the route does not allow is a 405, two cookies set both arrive, a CORS preflight is a 204, an error thrown in a handler is a plain 500, a body over one megabyte is a 413, HEAD answers as GET with nobody home, and an unclaimed path is a 404. | Requests are constructed inside the timed run, so the cost of undici is in every number the same way. What a browser or a proxy does before the Worker is outside the contract. Streaming bodies, uploads without a content length and WebSocket answers need separate tests. |
 
 For function tasks the child process checks each expected answer before timing repeated batches. Startup includes module evaluation. Only a complete measurement qualifies. For browser tasks Chrome supplies the scored time. Every requested engine must pass the same correctness requirements.
 
