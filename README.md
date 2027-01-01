@@ -24,6 +24,7 @@ Which library, tool and way of building do we choose at Gateweave, and why? This
 | Split user-visible text | **Intl.Segmenter** | graphemer, unicode-segmenter | The platform covers the tested scripts with no Unicode tables to ship. Compare startup cost and throughput separately for text-heavy paths. | [race](results/graphemes.json) |
 | Compare release versions | **exact ordering for validated SemVer strings** | compare-versions | The two package comparisons tie adjacent large prerelease numbers in this sample. Compare decimal lengths and digits without rounding. | [race](results/version-order.json) |
 | Answer web requests on a new small Worker | **itty-router** | hono | A fifth of Hono's size for the same answers, the fastest start, and no request slower. Hono 5 measures no better than Hono 4. | [race](results/routers.json) |
+| Draw a QR code | **uqr** | lean-qr, qr-code-styling, qrcode, qrcode-generator | It reads back right in all 11 cases, sends a visitor the least (3.7 kB, qrcode 8.4 kB) and starts three times as fast as qrcode. qrcode draws a short link sooner (0.3 ms against 0.7 ms), which nobody notices. qr-code-styling, used as documented, garbles Turkish, Thai and emoji text. | [race](results/qr-code.json) |
 
 ### Interface
 
@@ -216,6 +217,18 @@ Measured 2026-12-30, 9 rounds, Intel(R) Core(TM) i9-10980HK CPU @ 2.40GHz, win32
 | gsap 3.15.1 | 0.16 | 32.5 kB |  | 83.4 ms | yes |
 
 Measured 2027-01-01, 9 rounds, Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 26.15.1. css leads.
+
+### Draw a QR code as SVG from text
+
+| Candidate | Score | Sent to a visitor | Start | One run | Right? |
+|---|---|---|---|---|---|
+| **uqr** 0.1.3 | 0.84 | 3.7 kB | 943.3 µs | 5.6 ms | yes |
+| lean-qr 2.7.4 | 0.71 | 3.8 kB | 1.5 ms | 7.3 ms | yes |
+| qrcode 1.5.4 | 0.59 | 8.4 kB | 2.7 ms | 1.9 ms | yes |
+| qrcode-generator 2.0.4 | 0.56 | 6.6 kB | 1.2 ms | 10.0 ms | yes |
+| qr-code-styling 1.9.2 | 0 | 12.9 kB | 4.0 ms |  | case 3: "bytes that are not UTF-8" |
+
+Measured 2027-01-01, 9 rounds, Intel(R) Xeon(R) Processor @ 2.10GHz, linux, Node 26.15.1. uqr leads.
 
 ### Read a repeated URL filter
 

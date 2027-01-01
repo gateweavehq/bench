@@ -470,6 +470,28 @@
         "itty-router",
         "platform"
       ]
+    },
+    { "need": "Draw a QR code",
+      "kind": "library",
+      "race": "qr-code",
+      "use_in_race": "uqr",
+      "use": "uqr",
+      "instead_of": [
+        "lean-qr",
+        "qr-code-styling",
+        "qrcode",
+        "qrcode-generator"
+      ],
+      "status": "measured",
+      "rule": "`renderSVG(text, { ecc, border: 4 })`: its border is 1 module unless asked, and a code needs 4 around it. It throws when the text does not fit. Code that already uses qrcode need not move.",
+      "why": "It reads back right in all 11 cases, sends a visitor the least (3.7 kB, qrcode 8.4 kB) and starts three times as fast as qrcode. qrcode draws a short link sooner (0.3 ms against 0.7 ms), which nobody notices. qr-code-styling, used as documented, garbles Turkish, Thai and emoji text.",
+      "measured_names": [
+        "lean-qr",
+        "qr-code-styling",
+        "qrcode",
+        "qrcode-generator",
+        "uqr"
+      ]
     }
   ],
   "right_code": [

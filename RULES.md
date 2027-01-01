@@ -32,6 +32,7 @@ Written by gateweavehq/bench from what was measured. Do not edit it here: change
 - **Rules for coding agents:** a short block inside AGENTS.md, not a skill the agent has to open. Keep it short enough to be read every time.
 - **Build a product documentation site:** Astro + Starlight, not VitePress, Fumadocs. Static export, search out of the box. Do not reach for a React-runtime documentation framework for a static site.
 - **Answer web requests on a new small Worker:** itty-router, not hono. For a new, small Worker. An API that runs on Hono stays on Hono: its middleware, typed client and tests were not part of this race. AutoRouter with the cors helper, as its own documentation shows; read the body's size limit before the body. The platform alone (URLPattern and a switch) measures the same and needs no router where cookies, CORS, 405 and error answers are written by hand already.
+- **Draw a QR code:** uqr, not lean-qr, qr-code-styling, qrcode, qrcode-generator. `renderSVG(text, { ecc, border: 4 })`: its border is 1 module unless asked, and a code needs 4 around it. It throws when the text does not fit. Code that already uses qrcode need not move.
 
 ## Right code
 
