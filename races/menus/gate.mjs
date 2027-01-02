@@ -90,8 +90,8 @@ const AROUND = [
 	["1,000 entries: End does not reach the last one and show it", { widget: "select", items: LONG }, async (tab) => { await openByKey(tab, "select"); await tab.keyboard.press("End"); return (await onIs(tab, "Entry 1000")) && until(tab, () => { const e = [...document.querySelectorAll("[data-t=item]")].find((x) => x.textContent === "Entry 1000"); const r = e.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest("[data-t=item]") === e; }); }],
 	["in a dialog: an entry cannot be clicked, or the dialog closes", { widget: "select", items: COUNTRIES, dialog: true }, async (tab) => { await trigger(tab, "select").click(); if (!(await opened(tab))) return false; await settle(tab); await tab.locator("[data-t=item]", { hasText: "Denmark" }).click({ timeout: WAIT }); await settle(tab); return (await until(tab, () => window.picked === "Denmark")) && (await trigger(tab, "select").isVisible()); }],
 	["in a dialog: Escape closes more than the list", { widget: "menu", items: ACTIONS, dialog: true }, async (tab) => { if (!(await openByKey(tab, "menu"))) return false; await tab.keyboard.press("Escape"); const list = await closed(tab); await settle(tab); return list && (await trigger(tab, "menu").isVisible()); }],
-	["right to left: the menu is not right to left or not in the window", { widget: "menu", items: ACTIONS, dir: "rtl" }, async (tab) => { await openByKey(tab, "menu"); return (await tab.locator("[data-t=item]").first().evaluate((e) => getComputedStyle(e).direction)) === "rtl" && inside(tab); }],
-	["right to left: the select is not right to left or not in the window", { widget: "select", items: COUNTRIES, dir: "rtl" }, async (tab) => { await openByKey(tab, "select"); return (await tab.locator("[data-t=item]").first().evaluate((e) => getComputedStyle(e).direction)) === "rtl" && inside(tab); }],
+	["right to left: the menu is not right to left or not in the window", { widget: "menu", items: ACTIONS, dir: "rtl" }, async (tab) => { await openByKey(tab, "menu"); return (await tab.locator("[data-t=item]").first().evaluate((e) => getComputedStyle(e).direction, null, { timeout: WAIT })) === "rtl" && inside(tab); }],
+	["right to left: the select is not right to left or not in the window", { widget: "select", items: COUNTRIES, dir: "rtl" }, async (tab) => { await openByKey(tab, "select"); return (await tab.locator("[data-t=item]").first().evaluate((e) => getComputedStyle(e).direction, null, { timeout: WAIT })) === "rtl" && inside(tab); }],
 	["phone: the menu is cut off or a tap does not choose", { widget: "menu", items: ACTIONS, phone: true }, async (tab) => { await trigger(tab, "menu").tap(); if (!(await opened(tab))) return false; await settle(tab); if (!(await inside(tab))) return false; await tab.locator("[data-t=item]", { hasText: "Duplicate" }).tap({ timeout: WAIT }); return until(tab, () => window.picked === "Duplicate"); }],
 	["phone: the long select is cut off or a tap does not choose", { widget: "select", items: LONG, phone: true }, async (tab) => { await trigger(tab, "select").tap(); if (!(await opened(tab))) return false; await settle(tab); if (!(await inside(tab))) return false; await tab.locator("[data-t=item]").nth(2).tap({ timeout: WAIT }); return until(tab, () => window.picked === "Entry 3"); }],
 ];
@@ -118,20 +118,26 @@ async function one(browser, script, setup, test) {
 	}
 }
 
-/** The names of the cases a candidate fails. */
-export async function cases(browser, script) {
-	const failed = [];
-	const ask = async (widget, set, items) => { for (const [what, test] of Object.entries(set)) if (!(await one(browser, script, { widget, items }, test))) failed.push(`${widget}: ${what}`); };
-	await ask("menu", MENU, ACTIONS);
-	await ask("select", SELECT, COUNTRIES);
-	for (const [what, setup, test] of AROUND) if (!(await one(browser, script, setup, test))) failed.push(what);
-	return failed;
+/** Asks `atOnce` cases at a time, each in a browser context of its own, and gives the names of those that fail. */
+async function failing(asked, atOnce) {
+	const ok = [];
+	let next = 0;
+	await Promise.all(Array.from({ length: atOnce }, async () => { while (next < asked.length) { const i = next++; ok[i] = await asked[i].ask(); } }));
+	return asked.filter((_, i) => !ok[i]).map(({ what }) => what);
 }
 
-export async function comboboxCases(browser, script) {
-	const failed = [];
-	for (const [what, test] of COMBOBOX) if (!(await one(browser, script, { widget: "combobox", items: CITIES }, async (tab) => { await tab.locator("[data-t=combobox]").focus(); return test(tab); }))) failed.push(what);
-	return failed;
+/** The names of the cases a candidate fails. A race asks one at a time, so no case waits for a busy machine. */
+export async function cases(browser, script, atOnce = 1) {
+	const plain = (widget, set, items) => Object.entries(set).map(([what, test]) => ({ what: `${widget}: ${what}`, ask: () => one(browser, script, { widget, items }, test) }));
+	return failing([
+		...plain("menu", MENU, ACTIONS),
+		...plain("select", SELECT, COUNTRIES),
+		...AROUND.map(([what, setup, test]) => ({ what, ask: () => one(browser, script, setup, test) })),
+	], atOnce);
+}
+
+export async function comboboxCases(browser, script, atOnce = 1) {
+	return failing(COMBOBOX.map(([what, test]) => ({ what, ask: () => one(browser, script, { widget: "combobox", items: CITIES }, async (tab) => { await tab.locator("[data-t=combobox]").focus(); return test(tab); }) })), atOnce);
 }
 
 export const COUNT = Object.keys(MENU).length + Object.keys(SELECT).length + AROUND.length;

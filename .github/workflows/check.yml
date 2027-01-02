@@ -10,12 +10,14 @@ concurrency:
   cancel-in-progress: true
 jobs:
   check:
-    runs-on: ${{ vars.CI_RUNNER == 'depot' && github.event.pull_request.head.repo.fork != true && 'depot-ubuntu-24.04-4' || 'ubuntu-latest' }}
+    runs-on: ${{ vars.CI_RUNNER == 'depot' && github.event.pull_request.head.repo.fork != true && 'depot-ubuntu-24.04' || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # A pull request checks out the merge GitHub made; its first parent is the base.
+          fetch-depth: 2
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
@@ -28,7 +30,21 @@ jobs:
         run: bun audit --audit-level=high
       - run: bun run lint
       - run: bun run test
-      - name: Every race still runs
-        run: BENCH_ROUNDS=3 bun run race
+      # On main all of them; in a pull request those its files and its locked versions can break.
+      - name: Which races this change can break
+        id: touched
+        # Not piped: a pipe would hide that it failed, and nothing would run.
+        run: |
+          node lib/touched.mjs $BASE > "$RUNNER_TEMP/touched"
+          tee -a "$GITHUB_OUTPUT" < "$RUNNER_TEMP/touched"
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
+      - name: Every race it can break still runs
+        if: steps.touched.outputs.races != ''
+        run: bun run race $RACES
+        env:
+          BENCH_ROUNDS: 3
+          RACES: ${{ steps.touched.outputs.races }}
       - name: The test races still run
+        if: steps.touched.outputs.testing != 'false'
         run: BENCH_ROUNDS=3 bun run testing
