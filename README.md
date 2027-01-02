@@ -48,6 +48,7 @@ Which library, tool and way of building do we choose at Gateweave, and why? This
 | Find faults in code without running it | **Oxlint, with type-aware rules** | ESLint, Biome's linter | It found all of 14 planted faults, Biome 13: only Oxlint sees a promise nobody waits for. That needs types and costs time: 7.5 s on one of our apps, against 1.1 s for Biome. A race here is on its way. | not measured yet |
 | Format code | **Biome, as our apps have it** | Prettier | Oxfmt was twice as fast, but it is still before version 1 and would rewrite many files. We look again at 1.0. | not measured yet |
 | Tests | **Vitest 5 for pages, Workers code and files that share globals, with @cloudflare/vitest-plugin on Workers; bun test for suites of plain functions** | jest, node --test, @cloudflare/vitest-pool-workers | bun test scores highest in our race: in the run of 2026-12-26 it ran the whole suite of 300 tests in 207 ms, Vitest in 2.68 s, about 13 times as long, each with its default command and warm. It passes a file without tests, and a global one file sets reaches the next file, which Vitest does not let happen; a fake clock left installed did not. Jest and node --test did not exit within 30 s in our one-file probe when a test left a timer running. happy-dom answers like the browser in 8 of 10 checks, jsdom in 7, and is quicker. | [race](results/test-runners.json) |
+| Browser for our tests | **Chromium's headless shell** | whole Chromium | results/test-browsers.json: all twelve jobs, less than half the disk of the whole browser and about half the time. WebKit and Firefox are slower; Obscura and Lightpanda cannot take a picture or keep the page's security policy. | our own use |
 | Database access | **drizzle-orm on D1** | prisma | Small, typed, and the SQL stays visible. | not measured yet |
 | Sign-in | **better-auth 1.7** | a sign-in of our own | Passkeys and a second factor are part of it. | not measured yet |
 | Rules for coding agents | **a short block inside AGENTS.md** | a skill the agent has to open | In Vercel's test 100 % of the tasks passed with the text in AGENTS.md and at most 79 % with a skill, which was often never opened. | [source](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals) |
@@ -312,6 +313,21 @@ The same small site and the same 10 jobs for all, driven by puppeteer-core 26.3.
 | puppeteer-core 26.3.0 | 163.9 ms |
 
 Measured 2026-12-28, 5 rounds, AMD EPYC 9V74 80-Core Processor, linux, Node 26.15.0. Whether a browser gets past a bot check is not measured here.
+
+### A browser for our own tests
+
+The same 12 jobs for all, driven by playwright-core 1.66.1, then 80 short tests with so many at once. Only a browser that can do every job runs the tests.
+
+| Browser | Jobs it can do | On disk | Start | 1 at once | 4 at once | 8 at once | 16 at once | Cannot |
+|---|---|---|---|---|---|---|---|---|
+| **chromium, small one only** 161.0.8219.4 | 12 of 12 | 309 MB | 49 ms | 9.4 s | 2.8 s | 2.2 s | 2.1 s |  |
+| webkit 27.2 | 12 of 12 | 320 MB | 120 ms | 14.1 s | 4.7 s | 4.0 s | 4.0 s |  |
+| chromium, whole 161.0.8219.4 | 12 of 12 | 755 MB | 107 ms | 12.3 s | 4.8 s | 4.4 s | 4.9 s |  |
+| firefox 162.0.1 | 12 of 12 | 342 MB | 712 ms | 31.2 s | 11.6 s | 11.0 s | 11.9 s |  |
+| obscura v0.3.0 | 8 of 12 | 82 MB | - ms | - | - | - | - | keep a visitor inside an open dialog; take a picture; save a file; keep the page's security policy |
+| lightpanda 1.0.11 | 7 of 12 | 78 MB | - ms | - | - | - | - | read a page inside a page; be a phone; take a picture; keep the page's security policy; keep two visitors apart |
+
+Measured 2027-01-02, 3 rounds, AMD EPYC 9R45, 8 cores, linux, Node 26.15.1.
 
 ### Tools an agent uses a browser with, a first trial
 

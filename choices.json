@@ -407,6 +407,16 @@
         "vitest"
       ]
     },
+    { "need": "Browser for our tests",
+      "kind": "architecture",
+      "use": "Chromium's headless shell",
+      "instead_of": [
+        "whole Chromium"
+      ],
+      "status": "read",
+      "rule": "Install with `--only-shell`; `workers: \"50%\"`.",
+      "why": "results/test-browsers.json: all twelve jobs, less than half the disk of the whole browser and about half the time. WebKit and Firefox are slower; Obscura and Lightpanda cannot take a picture or keep the page's security policy."
+    },
     { "need": "Database access",
       "kind": "architecture",
       "use": "drizzle-orm on D1",

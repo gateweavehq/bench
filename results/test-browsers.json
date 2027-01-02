@@ -1,0 +1,158 @@
+{
+  "race": "test-browsers",
+  "kind": "test-browser",
+  "title": "A browser for our own tests",
+  "measured": "2027-01-02",
+  "machine": "AMD EPYC 9R45, 8 cores, linux, Node 26.15.1",
+  "cores": 8,
+  "rounds": 3,
+  "tests": 80,
+  "driver": "playwright-core 1.66.1",
+  "checks": [
+    "read text that a script loads",
+    "sign in, finding fields by their labels",
+    "choose from a list",
+    "keep a visitor inside an open dialog",
+    "read a page inside a page",
+    "know what a style sheet hides, and how wide a box is",
+    "be a phone",
+    "take a picture",
+    "answer in place of the server",
+    "save a file",
+    "keep the page's security policy",
+    "keep two visitors apart"
+  ],
+  "candidates": [
+    {
+      "name": "chromium, small one only",
+      "version": "161.0.8219.4",
+      "can": 12,
+      "of": 12,
+      "size": 309,
+      "load": 1.8,
+      "start": 49,
+      "suite": {
+        "1": 9376,
+        "4": 2780,
+        "8": 2152,
+        "16": 2149
+      },
+      "missing": [],
+      "problem": null
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "can": 12,
+      "of": 12,
+      "size": 320,
+      "load": 1.7,
+      "start": 120,
+      "suite": {
+        "1": 14114,
+        "4": 4713,
+        "8": 4009,
+        "16": 4024
+      },
+      "missing": [],
+      "problem": null
+    },
+    {
+      "name": "chromium, whole",
+      "version": "161.0.8219.4",
+      "can": 12,
+      "of": 12,
+      "size": 755,
+      "load": 3.6,
+      "start": 107,
+      "suite": {
+        "1": 12260,
+        "4": 4836,
+        "8": 4440,
+        "16": 4915
+      },
+      "missing": [],
+      "problem": null
+    },
+    {
+      "name": "firefox",
+      "version": "162.0.1",
+      "can": 12,
+      "of": 12,
+      "size": 342,
+      "load": 2.1,
+      "start": 712,
+      "suite": {
+        "1": 31228,
+        "4": 11616,
+        "8": 10952,
+        "16": 11944
+      },
+      "missing": [],
+      "problem": null
+    },
+    {
+      "name": "obscura",
+      "version": "v0.3.0",
+      "can": 8,
+      "of": 12,
+      "size": 82,
+      "load": null,
+      "start": null,
+      "suite": {},
+      "missing": [
+        {
+          "what": "keep a visitor inside an open dialog",
+          "why": "the page behind takes the focus"
+        },
+        {
+          "what": "take a picture",
+          "why": "the picture is 0,0,0,0"
+        },
+        {
+          "what": "save a file",
+          "why": "page.waitForEvent: Timeout 4000ms exceeded while waiting for event \"download\""
+        },
+        {
+          "what": "keep the page's security policy",
+          "why": "read \"ran\""
+        }
+      ],
+      "problem": null
+    },
+    {
+      "name": "lightpanda",
+      "version": "1.0.11",
+      "can": 7,
+      "of": 12,
+      "size": 78,
+      "load": null,
+      "start": null,
+      "suite": {},
+      "missing": [
+        {
+          "what": "read a page inside a page",
+          "why": "locator.textContent: Timeout 4000ms exceeded."
+        },
+        {
+          "what": "be a phone",
+          "why": "browser.newContext: Protocol error (Target.createBrowserContext): Cannot have more than one browser context at a time"
+        },
+        {
+          "what": "take a picture",
+          "why": "the picture is 0,0,0,0"
+        },
+        {
+          "what": "keep the page's security policy",
+          "why": "read \"ran\""
+        },
+        {
+          "what": "keep two visitors apart",
+          "why": "browser.newContext: Protocol error (Target.createBrowserContext): Cannot have more than one browser context at a time"
+        }
+      ],
+      "problem": null
+    }
+  ],
+  "chosen": "chromium, small one only"
+}
