@@ -12,6 +12,7 @@
     "code-map": "node --disable-warning=ExperimentalWarning code-map/race.mjs",
     "testing": "node lib/testing.mjs",
     "agents": "node lib/get-browsers.mjs && node lib/agents.mjs",
+    "test-browsers": "node lib/get-browsers.mjs && node lib/test-browsers.mjs",
     "index:names": "node lib/measured-names.mjs"
   },
   "dependencies": {
