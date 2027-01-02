@@ -471,6 +471,8 @@ bun run test
 
 It needs Node 24, Bun 1.5 and Chrome.
 
+A pull request runs the races its files and its locked versions can break (`lib/touched.mjs` says which), and `main` runs them all.
+
 ## Add a candidate or a race
 
 Add a file to `races/<race>/` that exports `run(input)`, or a React component for `dialog` and `charts`. A new race needs a `race.mjs` with its cases. A test runner is added in `testing/runners.mjs` with the first lines of a test file in its own words; the suite and what a runner must do are in `testing/suite.mjs`, the page checks in `testing/pages.mjs`. If your candidate is used in an unfair way, please open a pull request: we want the best version of each.
